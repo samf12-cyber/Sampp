@@ -1,0 +1,26 @@
+# Data analysis + AI in Sam++
+let scores = [442, 510, 580, 640, 700];
+print vec_sum(scores);
+print vec_mean(scores);
+print vec_std(scores);
+print vec_min(scores);
+print vec_max(scores);
+print dot([1, 2, 3], [4, 5, 6]);
+let xs = linspace(0, 100, 5);
+print get(xs, 4);
+plot_ascii(scores);
+svg_plot("scores.svg", scores);
+print "svg done";
+let x = [1, 2, 3, 4, 5];
+let y = [3, 5, 7, 9, 11];
+linreg_fit(x, y);
+print linreg_slope();
+print linreg_intercept();
+print linreg_predict(10);
+let labels = kmeans([1, 2, 3, 90, 95, 100], 2);
+print get(labels, 0);
+print get(labels, 5);
+print mlp_xor(3000);
+write_file("data.csv", "name,score\nsam,700\nasad,650\n");
+let col = csv_column("data.csv", 1);
+print vec_mean(col);
