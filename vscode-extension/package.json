@@ -73,6 +73,6 @@
   "main": "./extension.js",
   "name": "sampp",
   "publisher": "samf12-cyber",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "icon": "icons/icon.png"
 }

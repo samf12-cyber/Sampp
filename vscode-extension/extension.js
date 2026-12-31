@@ -1,7 +1,6 @@
 const vscode = require('vscode');
 const path = require('path');
 const fs = require('fs');
-const os = require('os');
 
 function installDir() {
   const cfg = vscode.workspace.getConfiguration('sampp').get('installPath');
@@ -18,9 +17,8 @@ function activate(context) {
     if (!editor) return;
     await editor.document.save();
     const file = editor.document.fileName;
-    const keepExe = vscode.workspace.getConfiguration('sampp').get('keepExe');
-    const exe = keepExe ? file.replace(/\.spp$/i, '.exe')
-      : path.join(os.tmpdir(), 'sampp-' + path.basename(file).replace(/\.spp$/i, '') + '-' + process.pid + '.exe');
+    const keepExe = vscode.workspace.getConfiguration('sampp').get('keepExe'); // default false
+    const exe = file.replace(/\.spp$/i, '.exe'); // only used when keepExe is true
     const dir = installDir();
     const python = path.join(dir, 'python', 'python.exe');
     const compiler = path.join(dir, 'sampp.py');
@@ -31,8 +29,13 @@ function activate(context) {
     }
     const t = terminal();
     t.show();
-    const cleanup = keepExe ? '' : `; Remove-Item "${exe}" -ErrorAction SilentlyContinue`;
-    t.sendText(`$env:SAMPP_CC="${cc}"; & "${python}" "${compiler}" "${file}" -o "${exe}" --target windows; if ($?) { & "${exe}" }${cleanup}`);
+    // keepExe=false: --run compiles to a temp folder, runs, deletes the exe.
+    // Nothing is ever left beside the .spp source.
+    if (keepExe) {
+      t.sendText(`$env:SAMPP_CC="${cc}"; & "${python}" "${compiler}" "${file}" -o "${exe}" --target windows; if ($?) { & "${exe}" }`);
+    } else {
+      t.sendText(`$env:SAMPP_CC="${cc}"; & "${python}" "${compiler}" "${file}" --run --target windows`);
+    }
   }));
 
   context.subscriptions.push(vscode.commands.registerCommand('sampp.checkUpdate', () => {
