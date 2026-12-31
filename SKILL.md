@@ -161,10 +161,8 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 
 ## Not yet implemented
 
-- Strings/floats inside vectors (int64 only; pointers fit but print as numbers)
-- Classes/methods
-- String input, string compare/index
-- Modules/imports, error line numbers
+- Inheritance/interfaces, method return types other than int
+- Package manager / remote packages (stdlib folder only, see v1.4)
 
 ## Windows, app, VS Code, update
 - Windows target: `python sampp.py program.spp -o program --target windows` makes `program.exe`
@@ -218,9 +216,10 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 - Index syntax: `x[1]` works like `get(x, 1)`.
 - Fuzz: 60 random arithmetic expressions matched Python exactly.
 - Regression example: `hardening.spp` (in test_all.sh).
-- Known limits: int64 overflow wraps (like C), factorial(100) overflows,
-  string buffers cap at ~8KB (truncated, never overflow), file paths are the
-  program's own responsibility (native program, like C/Python).
+- Known limits (updated v1.4): int64 overflow wraps by default (like C);
+  use checked_add/sub/mul or --checked to panic instead. String buffers
+  cap at 128KB (concat 256KB, file read 1MB), truncated, never overflow.
+  File paths are the program's own responsibility (native program).
 
 ## Hardening round 2 (v1.3.1, morning brutal tests)
 - Comment stripping is string-aware: `print "http://x/#y";` works
@@ -237,3 +236,31 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
   `vec_min/vec_max` of empty vec -> 0.
 - Chunk cache hash includes compiler VERSION, so compiler fixes invalidate
   stale cached chunks. Regression: `hardening2.spp` (in test_all.sh).
+
+## Weakness fixes (v1.4)
+- Compile errors carry the source line: `Compile error: unknown variable zzz (line 3)`
+  (line = start line of the top-level chunk/statement; imports report their line too).
+- Classes/methods (C++ style, struct still works):
+  `class Player { hp; score; fn init(h, s) { this.hp = h; this.score = s; }
+  fn heal(n) { this.hp += n; return this.hp; } }`
+  then `let p = Player(100, 442); print p.heal(10); print p.hp;`
+  No `init` -> constructor takes all fields in order (like struct).
+  Methods return int; receiver must be a variable or `this`. No inheritance yet.
+- Typed vectors: `let names = str_vec(); names = push_str(names, "Sam");
+  print get_str(names, 0); print names[0]; foreach n in names { print n; }`
+  and `float_vec()` / `push_f(v, 1.5)` (int auto-converts) / `get_f(v, i)` /
+  `set_f(v, i, x)` / `set_str(v, i, s)`. `len(v)` works for all.
+- String buffers raised: most string ops 128KB, concat 256KB (truncates
+  safely), `read_file` 1MB. Long-string test in `classes.spp` (80000 chars).
+- Overflow: `checked_add(a,b)` `checked_sub` `checked_mul` always panic
+  (`Sam++ panic: integer overflow`); compile flag `--checked` makes
+  `+ - *`, `++`/`--`, compound assign and unary `-` panic on int64
+  overflow (constant overflow is a compile error). Default still wraps.
+- Stdlib: `import "std/math.spp";` resolves relative to the source file,
+  then the compiler folder, then compiler `std/`. Shipped modules in
+  `std/`: `math.spp` (square/cube/sum_to/is_even/is_odd/percent/digit_sum/
+  reverse_int), `data.spp` (vec_avg_int/vec_range/count_positive/
+  count_negative), `game.spp` (classes Vec2, Health). Installer copies `std/`.
+- Bug fix found by stdlib: operator precedence `1 + x % 10` now parses as
+  `1 + (x % 10)` (simple-operand fast path respects precedence).
+- Example: `classes.spp` (in test_all.sh, incl. error-line and --checked tests).

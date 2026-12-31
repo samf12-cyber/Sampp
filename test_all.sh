@@ -30,4 +30,18 @@ grep -qx "http://example.com/a#b" /tmp/out.txt
 grep -qx -- "-9223372036854775808" /tmp/out.txt
 grep -qx "inf" /tmp/out.txt
 grep -qx "nan" /tmp/out.txt
+python3 sampp.py classes.spp -o classes >/dev/null && ./classes > /tmp/out.txt
+grep -qx "110" /tmp/out.txt
+grep -qx "700" /tmp/out.txt
+grep -qx "Lucy" /tmp/out.txt
+grep -qx "4" /tmp/out.txt
+grep -qx "144" /tmp/out.txt
+grep -qx "80000" /tmp/out.txt
+printf 'let x = 1;\nprint zzz;\n' > /tmp/sampp_err.spp
+python3 sampp.py /tmp/sampp_err.spp -o /tmp/sampp_err 2>/tmp/err.txt || true
+grep -q "(line 2)" /tmp/err.txt
+printf 'let x = 9223372036854775807;\nprint x + 1;\n' > /tmp/sampp_ov.spp
+python3 sampp.py /tmp/sampp_ov.spp -o /tmp/sampp_ov --checked >/dev/null
+if /tmp/sampp_ov 2>/tmp/err.txt; then exit 1; fi
+grep -q "integer overflow" /tmp/err.txt
 echo ALL TESTS PASS

@@ -23,4 +23,8 @@ sampp --update
 `sampp --update` or **Check for updates** in Sam++ Studio / VS Code.
 The repo is private, so set `SAMPP_GITHUB_TOKEN` with a token that can read releases.
 
+Standard library: `import "std/math.spp";` (also `std/data.spp`, `std/game.spp`).
+Classes, typed vectors (`str_vec`/`float_vec`), `--checked` overflow mode and
+compile-error line numbers since v1.4.
+
 Syntax guide: [SYNTAX-fa.md](SYNTAX-fa.md) · Agent skill: [SKILL.md](SKILL.md)

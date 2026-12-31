@@ -237,3 +237,30 @@ match score {
 - تقسیم و باقیمانده بر ‎-۱‎ دیگر کرش نمی‌کند؛ `random(0)` و `pow_mod(2, 10, 0)` صفر می‌دهند و `sleep` منفی فوری برمی‌گردد.
 - چاپ اعشاری خاص: `inf` و `-inf` و `nan` با همین اسم چاپ می‌شوند.
 - `const` واقعی شد: تغییر دادن مقدار ثابت خطای کامپایل می‌دهد.
+
+## کلاس، وکتور تایپ‌دار و کتابخانه استاندارد (۱.۴)
+```
+import "std/math.spp";
+class Player {
+    hp;
+    score;
+    fn init(h, s) { this.hp = h; this.score = s; }
+    fn heal(n) { this.hp += n; return this.hp; }
+}
+let p = Player(100, 442);
+print p.heal(10);
+let names = str_vec();
+names = push_str(names, "Sam");
+print get_str(names, 0);
+let xs = float_vec();
+xs = push_f(xs, 1.5);
+print get_f(xs, 0);
+print square(12);
+print checked_add(40, 2);
+```
+- کلاس با `class` و متد با `fn` داخلش؛ `this` یعنی خود آبجکت و `init` سازنده است. اگر `init` نباشد، سازنده همه فیلدها را به ترتیب می‌گیرد (مثل استراکت).
+- وکتور رشته‌ای: `str_vec` و `push_str` و `get_str` و `set_str`؛ وکتور اعشاری: `float_vec` و `push_f` و `get_f` و `set_f`. ایندکس `names[0]` و `foreach` هم تایپ درست می‌دهند.
+- خطای کامپایل شماره خط دارد: `Compile error: unknown variable zzz (line 3)`.
+- بافر رشته‌ها بزرگ شد: بیشتر عملیات رشته‌ای ۱۲۸KB، چسباندن رشته‌ها ۲۵۶KB و خواندن فایل ۱MB؛ بیشتر از آن بریده می‌شود، سرریز نمی‌کند.
+- سرریز عدد صحیح: پیش‌فرض مثل C می‌پیچد؛ `checked_add` و `checked_sub` و `checked_mul` هنگام سرریز panic می‌دهند و فلگ `--checked` همین را برای `+` و `-` و `*` فعال می‌کند.
+- کتابخانه استاندارد: `import "std/math.spp";` و `import "std/data.spp";` و `import "std/game.spp";` (کلاس‌های Vec2 و Health)؛ اول کنار فایل برنامه، بعد کنار کامپایلر جستجو می‌شود.
