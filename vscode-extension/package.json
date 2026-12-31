@@ -22,6 +22,11 @@
           "default": "",
           "description": "Sam++ install folder (default: %LOCALAPPDATA%\\SamPlusPlus)",
           "type": "string"
+        },
+        "sampp.keepExe": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep the compiled .exe beside the .spp file after Compile & Run (default: run from temp and delete it)"
         }
       },
       "title": "Sam++"
@@ -68,6 +73,6 @@
   "main": "./extension.js",
   "name": "sampp",
   "publisher": "samf12-cyber",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "icon": "icons/icon.png"
 }

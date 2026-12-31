@@ -1,6 +1,7 @@
 const vscode = require('vscode');
 const path = require('path');
 const fs = require('fs');
+const os = require('os');
 
 function installDir() {
   const cfg = vscode.workspace.getConfiguration('sampp').get('installPath');
@@ -17,7 +18,9 @@ function activate(context) {
     if (!editor) return;
     await editor.document.save();
     const file = editor.document.fileName;
-    const exe = file.replace(/\.spp$/i, '.exe');
+    const keepExe = vscode.workspace.getConfiguration('sampp').get('keepExe');
+    const exe = keepExe ? file.replace(/\.spp$/i, '.exe')
+      : path.join(os.tmpdir(), 'sampp-' + path.basename(file).replace(/\.spp$/i, '') + '-' + process.pid + '.exe');
     const dir = installDir();
     const python = path.join(dir, 'python', 'python.exe');
     const compiler = path.join(dir, 'sampp.py');
@@ -28,7 +31,8 @@ function activate(context) {
     }
     const t = terminal();
     t.show();
-    t.sendText(`$env:SAMPP_CC="${cc}"; & "${python}" "${compiler}" "${file}" -o "${exe}" --target windows; if ($?) { & "${exe}" }`);
+    const cleanup = keepExe ? '' : `; Remove-Item "${exe}" -ErrorAction SilentlyContinue`;
+    t.sendText(`$env:SAMPP_CC="${cc}"; & "${python}" "${compiler}" "${file}" -o "${exe}" --target windows; if ($?) { & "${exe}" }${cleanup}`);
   }));
 
   context.subscriptions.push(vscode.commands.registerCommand('sampp.checkUpdate', () => {

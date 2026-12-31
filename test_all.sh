@@ -61,4 +61,11 @@ python3 sampp.py list | grep -qx "hello_pkg"
 printf 'import "pkg/hello_pkg.spp";\nprint hello_pkg();\n' > /tmp/sampp_usepkg.spp
 python3 sampp.py /tmp/sampp_usepkg.spp -o /tmp/sampp_usepkg >/dev/null && /tmp/sampp_usepkg > /tmp/out.txt
 grep -qx "hello from package" /tmp/out.txt
+printf 'print "a";\nend;\nprint "b";\n' > /tmp/sampp_run.spp
+python3 sampp.py /tmp/sampp_run.spp --run > /tmp/out.txt
+grep -qx "a" /tmp/out.txt
+[ ! -e /tmp/sampp_run ] && [ ! -e /tmp/sampp_run.exe ]
+python3 sampp.py /tmp/sampp_run.spp --check > /tmp/out.txt
+grep -q "check ok" /tmp/out.txt
+[ ! -e /tmp/sampp_run ] && [ ! -e /tmp/sampp_run.exe ]
 echo ALL TESTS PASS
