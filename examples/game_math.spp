@@ -1,0 +1,13 @@
+# Game + olympiad math
+print math_sin(90);
+print math_cos(0);
+print lerp(0, 100, 500);
+print dist(0, 0, 3, 4);
+print circle_hit(0, 0, 5, 3, 4, 1);
+print rect_hit(0, 0, 10, 10, 5, 5);
+print bit_and(12, 10);
+print shift_left(1, 10);
+print lcm(4, 6);
+print pow_mod(2, 10, 1000);
+print chess_knight_moves(0, 0);
+print noise1d(150);
