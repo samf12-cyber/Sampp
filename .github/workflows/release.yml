@@ -14,11 +14,19 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Build Sam++ Studio
         run: dotnet publish studio/SamPlusPlusStudio.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist
+      - name: Build VS Code extension
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force vsix/extension/syntaxes | Out-Null
+          Copy-Item vscode-extension/package.json, vscode-extension/extension.js, vscode-extension/language-configuration.json vsix/extension/
+          Copy-Item vscode-extension/syntaxes/sampp.tmLanguage.json vsix/extension/syntaxes/
+          Copy-Item "vscode-extension/[Content_Types].xml", vscode-extension/extension.vsixmanifest vsix/
+          Compress-Archive vsix/* sampp-vscode.vsix -Force
       - name: Build installer payload
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force installer/setup/payload/examples, installer/setup/payload/std | Out-Null
-          Copy-Item sampp.py, SKILL.md, SYNTAX-fa.md, README.md installer/setup/payload/
+          Copy-Item sampp.py, SKILL.md, SYNTAX-fa.md, README.md, LICENSE, CHANGELOG.md, registry.json installer/setup/payload/
           Copy-Item std/*.spp installer/setup/payload/std/
           Copy-Item examples/*.spp installer/setup/payload/examples/
           Copy-Item dist/SamPlusPlusStudio.exe installer/setup/payload/
@@ -29,7 +37,7 @@ jobs:
       - name: Package
         shell: pwsh
         run: |
-          Copy-Item sampp.py, SKILL.md, SYNTAX-fa.md, README.md dist/
+          Copy-Item sampp.py, SKILL.md, SYNTAX-fa.md, README.md, LICENSE, CHANGELOG.md, CONTRIBUTING.md, registry.json dist/
           Copy-Item std dist/std -Recurse
           if (Test-Path sampp-vscode.vsix) { Copy-Item sampp-vscode.vsix dist/ }
           Copy-Item examples/*.spp dist/
