@@ -44,4 +44,21 @@ printf 'let x = 9223372036854775807;\nprint x + 1;\n' > /tmp/sampp_ov.spp
 python3 sampp.py /tmp/sampp_ov.spp -o /tmp/sampp_ov --checked >/dev/null
 if /tmp/sampp_ov 2>/tmp/err.txt; then exit 1; fi
 grep -q "integer overflow" /tmp/err.txt
+python3 sampp.py oop.spp -o oop >/dev/null && ./oop > /tmp/out.txt
+grep -qx "woof" /tmp/out.txt
+grep -qx "..." /tmp/out.txt
+grep -qx "animal" /tmp/out.txt
+grep -qx "Hello Sam" /tmp/out.txt
+grep -qx "12.56" /tmp/out.txt
+grep -qx "inferred str" /tmp/out.txt
+printf 'let x = 1;\nif x {\n    print x;\n    print zzz;\n}\n' > /tmp/sampp_err2.spp
+python3 sampp.py /tmp/sampp_err2.spp -o /tmp/sampp_err2 2>/tmp/err.txt || true
+grep -q "(line 4)" /tmp/err.txt
+printf '{"packages":{"hello_pkg":{"version":"1.0.0","description":"t","url":"%s/packages/hello_pkg.spp"}}}' "$PWD" > /tmp/sampp_registry.json
+python3 sampp.py install hello_pkg --registry /tmp/sampp_registry.json > /tmp/out.txt
+grep -q "Installed hello_pkg" /tmp/out.txt
+python3 sampp.py list | grep -qx "hello_pkg"
+printf 'import "pkg/hello_pkg.spp";\nprint hello_pkg();\n' > /tmp/sampp_usepkg.spp
+python3 sampp.py /tmp/sampp_usepkg.spp -o /tmp/sampp_usepkg >/dev/null && /tmp/sampp_usepkg > /tmp/out.txt
+grep -qx "hello from package" /tmp/out.txt
 echo ALL TESTS PASS

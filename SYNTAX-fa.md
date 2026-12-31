@@ -264,3 +264,30 @@ print checked_add(40, 2);
 - بافر رشته‌ها بزرگ شد: بیشتر عملیات رشته‌ای ۱۲۸KB، چسباندن رشته‌ها ۲۵۶KB و خواندن فایل ۱MB؛ بیشتر از آن بریده می‌شود، سرریز نمی‌کند.
 - سرریز عدد صحیح: پیش‌فرض مثل C می‌پیچد؛ `checked_add` و `checked_sub` و `checked_mul` هنگام سرریز panic می‌دهند و فلگ `--checked` همین را برای `+` و `-` و `*` فعال می‌کند.
 - کتابخانه استاندارد: `import "std/math.spp";` و `import "std/data.spp";` و `import "std/game.spp";` (کلاس‌های Vec2 و Health)؛ اول کنار فایل برنامه، بعد کنار کامپایلر جستجو می‌شود.
+
+
+## ارث‌بری، اینترفیس، برگشت رشته و اعشار و پکیج (۱.۵)
+```
+interface Speaker { fn speak() -> str; }
+class Animal {
+    name;
+    fn init(n) { this.name = n; }
+    fn speak() -> str { return "..."; }
+}
+class Dog extends Animal implements Speaker {
+    good;
+    fn init(n, g) { super.init(n); this.good = g; }
+    fn speak() -> str { return "woof"; }
+}
+let d = Dog(7, 1);
+print d.speak();
+fn greet(name: str) -> str { return "Hello " + name; }
+fn area(r) -> float { return 3.14 * r * r; }
+print greet("Sam");
+print area(2);
+```
+- `extends` یعنی ارث‌بری: فیلدها و متدهای پدر می‌آیند، متد هم‌نام بازنویسی می‌شود و `super.method(...)` نسخه پدر را صدا می‌زند. سازنده `init` هم اگر بازنویسی نشود به ارث می‌رسد.
+- `implements` یعنی کلاس قول می‌دهد متدهای اینترفیس را داشته باشد؛ اگر نداشته باشد خطای کامپایل می‌گیری.
+- نوع برگشتی با `-> str` و `-> float` مشخص می‌شود؛ بدون آن هم از روی `return` فهمیده می‌شود. پارامتر تایپ‌دار: `name: str`.
+- شماره خط خطا حالا دقیقاً خط همان دستور داخل بلوک چندخطی است.
+- پکیج‌منیجر: `sampp install hello_pkg` و `sampp list` و `sampp remove hello_pkg` و `sampp search`؛ بعد در برنامه: `import "pkg/hello_pkg.spp";`. رجیستری یک فایل ساده `registry.json` است و سرور مرکزی ندارد؛ تا وقتی ریپو خصوصی است با `--registry` فایل محلی بده یا مستقیم فایل `.spp` نصب کن.

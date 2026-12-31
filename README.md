@@ -24,7 +24,17 @@ sampp --update
 The repo is private, so set `SAMPP_GITHUB_TOKEN` with a token that can read releases.
 
 Standard library: `import "std/math.spp";` (also `std/data.spp`, `std/game.spp`).
-Classes, typed vectors (`str_vec`/`float_vec`), `--checked` overflow mode and
-compile-error line numbers since v1.4.
+Classes with inheritance and interfaces, typed returns (`-> str` / `-> float`),
+typed vectors (`str_vec`/`float_vec`), `--checked` overflow mode, exact
+compile-error lines, data analysis + ML builtins, and a package manager:
+
+```
+sampp install hello_pkg
+sampp list
+```
+then `import "pkg/hello_pkg.spp";` in your program.
+
+See [CHANGELOG.md](CHANGELOG.md), [CONTRIBUTING.md](CONTRIBUTING.md) and
+[LICENSE](LICENSE) (MIT).
 
 Syntax guide: [SYNTAX-fa.md](SYNTAX-fa.md) · Agent skill: [SKILL.md](SKILL.md)

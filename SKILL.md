@@ -161,8 +161,10 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 
 ## Not yet implemented
 
-- Inheritance/interfaces, method return types other than int
-- Package manager / remote packages (stdlib folder only, see v1.4)
+- Dynamic dispatch / polymorphism through a parent-typed variable
+  (dispatch is static, by the variable's declared class)
+- Central package registry server (simple registry.json only, see v1.5)
+- Generics/templates
 
 ## Windows, app, VS Code, update
 - Windows target: `python sampp.py program.spp -o program --target windows` makes `program.exe`
@@ -264,3 +266,36 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 - Bug fix found by stdlib: operator precedence `1 + x % 10` now parses as
   `1 + (x % 10)` (simple-operand fast path respects precedence).
 - Example: `classes.spp` (in test_all.sh, incl. error-line and --checked tests).
+
+
+## Weakness fixes (v1.5)
+- Inheritance + interfaces:
+  `interface Speaker { fn speak() -> str; }`
+  `class Dog extends Animal implements Speaker { good;
+    fn init(n, g) { super.init(n); this.good = g; }
+    fn speak() -> str { return "woof"; } }`
+  Parent fields come first, methods are inherited and can be overridden,
+  `super.method(args)` calls the parent implementation, constructor
+  (`init`) is inherited if not overridden. Compile errors for unknown
+  parent, circular inheritance, redeclared inherited field, missing
+  interface method. Dispatch is static (by variable's class).
+- Typed returns: `fn greet(name: str) -> str { return "Hello " + name; }`,
+  `fn area(r) -> float { return 3.14 * r * r; }`, methods too.
+  Typed params: `name: str` or `str name` (also float).
+  Inference without annotation: `fn f() { return "hi"; }` is str,
+  `return x / 2.0;` is float. int auto-converts to declared float return;
+  other mismatches are compile errors.
+- Exact error lines inside multi-line blocks: the error reports the line
+  of the failing statement, not just the top-level chunk start.
+- Package manager: `sampp install <name> [--registry <url-or-path>]`,
+  `sampp install <https://.../pkg.spp | ./local.spp>`, `sampp list`,
+  `sampp remove <name>`, `sampp search [text]`. Registry is a simple
+  `registry.json` (`{"packages": {"name": {"version", "description",
+  "url"}}}`); default `$SAMPP_REGISTRY` or the Sampp repo registry.json
+  (needs the repo public, or pass a local registry file). Packages
+  install to `std/packages/<name>/<name>.spp`, used via
+  `import "pkg/<name>.spp";`. Name validation, 5MB cap, .spp only.
+  Example package: `packages/hello_pkg.spp` + root `registry.json`.
+- Bug fix: f-string transform no longer eats strings ending in f
+  (`print "woof";` was corrupted before v1.5).
+- Example: `oop.spp` (in test_all.sh, incl. exact-line and package tests).
