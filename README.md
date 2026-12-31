@@ -1,0 +1,26 @@
+# Sam++
+
+Sam's own programming language: a compiled language with direct x86-64 assembly backend,
+Blood-style incremental compilation, a dedicated Windows app (Sam++ Studio) and a VS Code extension.
+
+## Install (Windows)
+Download the latest release zip, extract it, and run `install.ps1` in PowerShell:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+It installs to `%LOCALAPPDATA%\SamPlusPlus`, adds the `sampp` command, creates a Desktop
+shortcut for Sam++ Studio, and installs the VS Code extension.
+
+## Use
+```
+sampp hello.spp -o hello --target windows
+.\hello.exe
+sampp --version
+sampp --update
+```
+
+## Update
+`sampp --update` or **Check for updates** in Sam++ Studio / VS Code.
+The repo is private, so set `SAMPP_GITHUB_TOKEN` with a token that can read releases.
+
+Syntax guide: [SYNTAX-fa.md](SYNTAX-fa.md) · Agent skill: [SKILL.md](SKILL.md)
