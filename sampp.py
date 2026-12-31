@@ -25,6 +25,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+import pathlib
 
 CACHE = Path('.sampp-cache')
 STRUCTS = {}  # name -> [field, ...]
@@ -93,6 +94,68 @@ RUNTIME_ASM = r'''
 .globl linreg_predict
 .globl kmeans
 .globl mlp_xor
+.globl clamp
+.globl sign
+.globl factorial
+.globl fib_fast
+.globl sieve_count
+.globl binary_search
+.globl hash_str
+.globl rand_range
+.globl ok_val
+.globl err_val
+.globl is_ok
+.globl unwrap
+.globl try_div
+.globl assert_eq
+.globl date_now
+.globl env_get
+.globl http_get
+.globl base64_encode
+.globl url_encode
+.globl parallel_sum
+.globl group_count
+.globl vec_median
+.globl vec_mode
+.globl vec_percentile
+.globl correlation
+.globl vec_normalize
+.globl mat_mul
+.globl mat_transpose
+.globl mat_vec_mul
+.globl knn_predict
+.globl stump_fit
+.globl stump_predict
+.globl accuracy
+.globl grad_descent
+.globl logistic_fit
+.globl logistic_predict
+.globl shuffle_vec
+.globl vec_contains
+.globl vec_index
+.globl vec_count
+.globl vec_slice
+.globl vec_concat
+.globl range_vec
+.globl set_from
+.globl set_union
+.globl set_intersect
+.globl set_diff
+.globl vec_map
+.globl vec_filter
+.globl vec_reduce
+.globl str_contains
+.globl starts_with
+.globl ends_with
+.globl str_replace
+.globl str_trim
+.globl str_repeat
+.globl split_count
+.globl split_get
+.globl join_vec
+.globl map_to_json
+.globl json_get_int
+.globl regex_match
 .globl mem_alloc
 
 # print_int(rdi = signed integer)
@@ -865,6 +928,449 @@ mlp_xor:
     call mlp_xor_c
     leave
     ret
+.text
+vec_contains:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_contains_c
+    leave
+    ret
+vec_index:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_index_c
+    leave
+    ret
+vec_count:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_count_c
+    leave
+    ret
+vec_slice:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_slice_c
+    leave
+    ret
+vec_concat:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_concat_c
+    leave
+    ret
+range_vec:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call range_vec_c
+    leave
+    ret
+set_from:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call set_from_c
+    leave
+    ret
+set_union:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call set_union_c
+    leave
+    ret
+set_intersect:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call set_intersect_c
+    leave
+    ret
+set_diff:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call set_diff_c
+    leave
+    ret
+vec_map:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_map_c
+    leave
+    ret
+vec_filter:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_filter_c
+    leave
+    ret
+vec_reduce:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_reduce_c
+    leave
+    ret
+str_contains:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call str_contains_c
+    leave
+    ret
+starts_with:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call starts_with_c
+    leave
+    ret
+ends_with:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call ends_with_c
+    leave
+    ret
+str_replace:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call str_replace_c
+    leave
+    ret
+str_trim:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call str_trim_c
+    leave
+    ret
+str_repeat:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call str_repeat_c
+    leave
+    ret
+split_count:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call split_count_c
+    leave
+    ret
+split_get:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call split_get_c
+    leave
+    ret
+join_vec:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call join_vec_c
+    leave
+    ret
+map_to_json:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call map_to_json_c
+    leave
+    ret
+json_get_int:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call json_get_int_c
+    leave
+    ret
+regex_match:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call regex_match_c
+    leave
+    ret
+.text
+vec_median:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_median_c
+    movq rax, xmm0
+    leave
+    ret
+vec_mode:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_mode_c
+    leave
+    ret
+vec_percentile:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_percentile_c
+    movq rax, xmm0
+    leave
+    ret
+correlation:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call correlation_c
+    movq rax, xmm0
+    leave
+    ret
+vec_normalize:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call vec_normalize_c
+    leave
+    ret
+mat_mul:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call mat_mul_c
+    leave
+    ret
+mat_transpose:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call mat_transpose_c
+    leave
+    ret
+mat_vec_mul:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call mat_vec_mul_c
+    leave
+    ret
+knn_predict:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call knn_predict_c
+    leave
+    ret
+stump_fit:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call stump_fit_c
+    leave
+    ret
+stump_predict:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call stump_predict_c
+    leave
+    ret
+accuracy:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call accuracy_c
+    movq rax, xmm0
+    leave
+    ret
+grad_descent:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call grad_descent_c
+    movq rax, xmm0
+    leave
+    ret
+logistic_fit:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call logistic_fit_c
+    leave
+    ret
+logistic_predict:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call logistic_predict_c
+    movq rax, xmm0
+    leave
+    ret
+shuffle_vec:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call shuffle_vec_c
+    leave
+    ret
+.text
+clamp:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call clamp_c
+    leave
+    ret
+sign:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call sign_c
+    leave
+    ret
+factorial:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call factorial_c
+    leave
+    ret
+fib_fast:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call fib_fast_c
+    leave
+    ret
+sieve_count:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call sieve_count_c
+    leave
+    ret
+binary_search:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call binary_search_c
+    leave
+    ret
+hash_str:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call hash_str_c
+    leave
+    ret
+rand_range:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call rand_range_c
+    leave
+    ret
+ok_val:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call ok_val_c
+    leave
+    ret
+err_val:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call err_val_c
+    leave
+    ret
+is_ok:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call is_ok_c
+    leave
+    ret
+unwrap:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call unwrap_c
+    leave
+    ret
+try_div:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call try_div_c
+    leave
+    ret
+assert_eq:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call assert_eq_c
+    leave
+    ret
+date_now:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call date_now_c
+    leave
+    ret
+env_get:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call env_get_c
+    leave
+    ret
+http_get:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call http_get_c
+    leave
+    ret
+base64_encode:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call base64_encode_c
+    leave
+    ret
+url_encode:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call url_encode_c
+    leave
+    ret
+parallel_sum:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call parallel_sum_c
+    leave
+    ret
+group_count:
+    push rbp
+    mov rbp, rsp
+    and rsp, -16
+    call group_count_c
+    leave
+    ret
 .section .bss
 rand_state: .skip 8
 file_buf: .skip 65536
@@ -876,13 +1382,13 @@ concat_buf: .skip 8192
 '''
 
 
-RUNTIME_C = '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <ctype.h>\nlong long vec_push(long long,long long);\nlong long append_file_c(const char*p,const char*t){FILE*f=fopen(p,"a");if(!f)return 1;fputs(t,f);fclose(f);return 0;}\nstatic char inbuf[4096]; const char*input_str_c(void){if(!fgets(inbuf,sizeof inbuf,stdin))inbuf[0]=0;inbuf[strcspn(inbuf,"\\n")]=0;return inbuf;}\nlong long str_eq_c(const char*a,const char*b){return strcmp(a,b)==0;}\nlong long char_at_c(const char*s,long long i){return (unsigned char)s[i];}\nstatic char subbuf[4096]; const char*substr_c(const char*s,long long a,long long n){snprintf(subbuf,sizeof subbuf,"%.*s",(int)n,s+a);return subbuf;}\nstatic char casebuf[4096]; const char*to_upper_c(const char*s){int i;for(i=0;s[i]&&i<4095;i++)casebuf[i]=toupper((unsigned char)s[i]);casebuf[i]=0;return casebuf;}\nconst char*to_lower_c(const char*s){int i;for(i=0;s[i]&&i<4095;i++)casebuf[i]=tolower((unsigned char)s[i]);casebuf[i]=0;return casebuf;}\nstatic char numbuf[32]; const char*to_str_c(long long n){snprintf(numbuf,sizeof numbuf,"%lld",n);return numbuf;}\nlong long to_int_c(const char*s){return atoll(s);}\nstatic int cmp_ll(const void*a,const void*b){long long x=*(long long*)a,y=*(long long*)b;return (x>y)-(x<y);}\nlong long vec_sort_c(long long v){long long*d=(long long*)v;qsort(d+2,d[0],8,cmp_ll);return v;}\nlong long vec_reverse_c(long long v){long long*d=(long long*)v;for(long long i=0,j=d[0]-1;i<j;i++,j--){long long t=d[2+i];d[2+i]=d[2+j];d[2+j]=t;}return v;}\nlong long math_gcd_c(long long a,long long b){while(b){long long t=a%b;a=b;b=t;}return a;}\nlong long math_min_c(long long a,long long b){return a<b?a:b;}\nlong long math_max_c(long long a,long long b){return a>b?a:b;}\nlong long is_prime_c(long long n){if(n<2)return 0;for(long long i=2;i*i<=n;i++)if(n%i==0)return 0;return 1;}\nlong long vec_new(void); long long map_new_c(void){return vec_new();}\nlong long map_set_c(long long m,const char*k,long long val){long long*d=(long long*)m;for(long long i=0;i<d[0];i+=2)if(strcmp((char*)d[2+i],k)==0){d[3+i]=val;return m;}m=vec_push(m,(long long)k);return vec_push(m,val);}\nlong long map_get_c(long long m,const char*k){long long*d=(long long*)m;for(long long i=0;i<d[0];i+=2)if(strcmp((char*)d[2+i],k)==0)return d[3+i];return 0;}\nlong long map_has_c(long long m,const char*k){long long*d=(long long*)m;for(long long i=0;i<d[0];i+=2)if(strcmp((char*)d[2+i],k)==0)return 1;return 0;}\n\n#include <math.h>\ntypedef struct{ long long len,cap,data[]; } DVec;\nlong long vec_new(void); long long vec_push(long long,long long);\nstatic DVec*dv(long long v){ return (DVec*)v; }\nlong long vec_sum_c(long long v){ long long s=0; for(long long i=0;i<dv(v)->len;i++)s+=dv(v)->data[i]; return s; }\ndouble vec_mean_c(long long v){ return dv(v)->len? (double)vec_sum_c(v)/dv(v)->len:0; }\ndouble vec_var_c(long long v){ double m=vec_mean_c(v),s=0; for(long long i=0;i<dv(v)->len;i++){ double d=dv(v)->data[i]-m; s+=d*d; } return dv(v)->len? s/dv(v)->len:0; }\ndouble vec_std_c(long long v){ return sqrt(vec_var_c(v)); }\nlong long vec_min_c(long long v){ long long m=dv(v)->data[0]; for(long long i=1;i<dv(v)->len;i++) if(dv(v)->data[i]<m)m=dv(v)->data[i]; return m; }\nlong long vec_max_c(long long v){ long long m=dv(v)->data[0]; for(long long i=1;i<dv(v)->len;i++) if(dv(v)->data[i]>m)m=dv(v)->data[i]; return m; }\nlong long dot_c(long long a,long long b){ long long s=0,n=dv(a)->len<dv(b)->len?dv(a)->len:dv(b)->len; for(long long i=0;i<n;i++)s+=dv(a)->data[i]*dv(b)->data[i]; return s; }\nlong long linspace_c(long long a,long long b,long long n){ long long v=vec_new(); for(long long i=0;i<n;i++) v=vec_push(v, n>1? a+(b-a)*i/(n-1):a); return v; }\nlong long csv_column_c(const char*path,long long col){ FILE*f=fopen(path,"r"); long long v=vec_new(); if(!f)return v; char line[4096]; int first=1; while(fgets(line,sizeof line,f)){ if(first){first=0; continue;} char*p=line; for(long long i=0;i<col;i++){ p=strchr(p,\',\'); if(!p)break; p++; } if(p) v=vec_push(v,atoll(p)); } fclose(f); return v; }\nlong long plot_ascii_c(long long v){ long long mx=vec_max_c(v); for(long long i=0;i<dv(v)->len;i++){ printf("%4lld |",dv(v)->data[i]); int bars=mx? (int)(dv(v)->data[i]*40/mx):0; for(int j=0;j<bars;j++)putchar(\'#\'); putchar(\'\\n\'); } return 0; }\nlong long svg_plot_c(const char*path,long long v){ FILE*f=fopen(path,"w"); if(!f)return 1; long long mx=vec_max_c(v); fprintf(f,"<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'640\' height=\'400\'><rect width=\'640\' height=\'400\' fill=\'#111\'/><polyline fill=\'none\' stroke=\'#4ade80\' stroke-width=\'3\' points=\'"); for(long long i=0;i<dv(v)->len;i++){ double x=dv(v)->len>1? 20+600.0*i/(dv(v)->len-1):320; double y=mx? 380-340.0*dv(v)->data[i]/mx:380; fprintf(f,"%.1f,%.1f ",x,y); } fprintf(f,"\'/></svg>"); fclose(f); return 0; }\n/* Linear regression y = slope*x + intercept, values x1000 as int */\nstatic double lr_slope, lr_intercept;\nlong long linreg_fit_c(long long xs,long long ys){ double mx=vec_mean_c(xs),my=vec_mean_c(ys),num=0,den=0; long long n=dv(xs)->len<dv(ys)->len?dv(xs)->len:dv(ys)->len; for(long long i=0;i<n;i++){ num+=(dv(xs)->data[i]-mx)*(dv(ys)->data[i]-my); den+=(dv(xs)->data[i]-mx)*(dv(xs)->data[i]-mx); } lr_slope=den?num/den:0; lr_intercept=my-lr_slope*mx; return 0; }\ndouble linreg_slope_c(void){ return lr_slope; }\ndouble linreg_intercept_c(void){ return lr_intercept; }\ndouble linreg_predict_c(long long x){ return lr_slope*x+lr_intercept; }\n/* K-means 1D, returns labels vec */\nlong long kmeans_c(long long v,long long k){ long long n=dv(v)->len; double*c=malloc(k*8); for(long long i=0;i<k;i++)c[i]=dv(v)->data[n*i/k]; long long labels=vec_new(); for(long long i=0;i<n;i++)labels=vec_push(labels,0); for(int it=0;it<100;it++){ double*sum=calloc(k,8); long long*cnt=calloc(k,8); for(long long i=0;i<n;i++){ long long best=0; double bd=1e300; for(long long j=0;j<k;j++){ double d=fabs(dv(v)->data[i]-c[j]); if(d<bd){bd=d;best=j;} } dv(labels)->data[i]=best; sum[best]+=dv(v)->data[i]; cnt[best]++; } for(long long j=0;j<k;j++) if(cnt[j])c[j]=sum[j]/cnt[j]; free(sum); free(cnt); } free(c); return labels; }\n/* Tiny MLP 2-8-1 trained on XOR-style data given as vecs, returns accuracy x100 */\nstatic double sig(double x){ return 1/(1+exp(-x)); }\nlong long mlp_xor_c(long long epochs){ double w1[2][8],b1[8],w2[8],b2=0; unsigned long long s=12345; for(int i=0;i<2;i++)for(int j=0;j<8;j++){ s=s*6364136223846793005ULL+1; w1[i][j]=((s>>33)%2000)/1000.0-1; } for(int j=0;j<8;j++){ b1[j]=0; s=s*6364136223846793005ULL+1; w2[j]=((s>>33)%2000)/1000.0-1; } double X[4][2]={{0,0},{0,1},{1,0},{1,1}},Y[4]={0,1,1,0}; for(long long e=0;e<epochs;e++)for(int n=0;n<4;n++){ double h[8]; for(int j=0;j<8;j++)h[j]=sig(X[n][0]*w1[0][j]+X[n][1]*w1[1][j]+b1[j]); double z=b2; for(int j=0;j<8;j++)z+=h[j]*w2[j]; double o=sig(z),d=(o-Y[n])*o*(1-o); for(int j=0;j<8;j++){ double dh=d*w2[j]*h[j]*(1-h[j]); w2[j]-=0.5*d*h[j]; w1[0][j]-=0.5*dh*X[n][0]; w1[1][j]-=0.5*dh*X[n][1]; b1[j]-=0.5*dh; } b2-=0.5*d; } int ok=0; for(int n=0;n<4;n++){ double h[8]; for(int j=0;j<8;j++)h[j]=sig(X[n][0]*w1[0][j]+X[n][1]*w1[1][j]+b1[j]); double z=b2; for(int j=0;j<8;j++)z+=h[j]*w2[j]; if((sig(z)>0.5)==(Y[n]>0.5))ok++; } return ok*25; }\n'
+RUNTIME_C = '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <ctype.h>\nlong long vec_push(long long,long long);\nlong long append_file_c(const char*p,const char*t){FILE*f=fopen(p,"a");if(!f)return 1;fputs(t,f);fclose(f);return 0;}\nstatic char inbuf[4096]; const char*input_str_c(void){if(!fgets(inbuf,sizeof inbuf,stdin))inbuf[0]=0;inbuf[strcspn(inbuf,"\\n")]=0;return inbuf;}\nlong long str_eq_c(const char*a,const char*b){return strcmp(a,b)==0;}\nlong long char_at_c(const char*s,long long i){return (unsigned char)s[i];}\nstatic char subbuf[4096]; const char*substr_c(const char*s,long long a,long long n){snprintf(subbuf,sizeof subbuf,"%.*s",(int)n,s+a);return subbuf;}\nstatic char casebuf[4096]; const char*to_upper_c(const char*s){int i;for(i=0;s[i]&&i<4095;i++)casebuf[i]=toupper((unsigned char)s[i]);casebuf[i]=0;return casebuf;}\nconst char*to_lower_c(const char*s){int i;for(i=0;s[i]&&i<4095;i++)casebuf[i]=tolower((unsigned char)s[i]);casebuf[i]=0;return casebuf;}\nstatic char numbuf[32]; const char*to_str_c(long long n){snprintf(numbuf,sizeof numbuf,"%lld",n);return numbuf;}\nlong long to_int_c(const char*s){return atoll(s);}\nstatic int cmp_ll(const void*a,const void*b){long long x=*(long long*)a,y=*(long long*)b;return (x>y)-(x<y);}\nlong long vec_sort_c(long long v){long long*d=(long long*)v;qsort(d+2,d[0],8,cmp_ll);return v;}\nlong long vec_reverse_c(long long v){long long*d=(long long*)v;for(long long i=0,j=d[0]-1;i<j;i++,j--){long long t=d[2+i];d[2+i]=d[2+j];d[2+j]=t;}return v;}\nlong long math_gcd_c(long long a,long long b){while(b){long long t=a%b;a=b;b=t;}return a;}\nlong long math_min_c(long long a,long long b){return a<b?a:b;}\nlong long math_max_c(long long a,long long b){return a>b?a:b;}\nlong long is_prime_c(long long n){if(n<2)return 0;for(long long i=2;i*i<=n;i++)if(n%i==0)return 0;return 1;}\nlong long vec_new(void); long long map_new_c(void){return vec_new();}\nlong long map_set_c(long long m,const char*k,long long val){long long*d=(long long*)m;for(long long i=0;i<d[0];i+=2)if(strcmp((char*)d[2+i],k)==0){d[3+i]=val;return m;}m=vec_push(m,(long long)k);return vec_push(m,val);}\nlong long map_get_c(long long m,const char*k){long long*d=(long long*)m;for(long long i=0;i<d[0];i+=2)if(strcmp((char*)d[2+i],k)==0)return d[3+i];return 0;}\nlong long map_has_c(long long m,const char*k){long long*d=(long long*)m;for(long long i=0;i<d[0];i+=2)if(strcmp((char*)d[2+i],k)==0)return 1;return 0;}\n\n#include <math.h>\ntypedef struct{ long long len,cap,data[]; } DVec;\nlong long vec_new(void); long long vec_push(long long,long long);\nstatic DVec*dv(long long v){ return (DVec*)v; }\nlong long vec_sum_c(long long v){ long long s=0; for(long long i=0;i<dv(v)->len;i++)s+=dv(v)->data[i]; return s; }\ndouble vec_mean_c(long long v){ return dv(v)->len? (double)vec_sum_c(v)/dv(v)->len:0; }\ndouble vec_var_c(long long v){ double m=vec_mean_c(v),s=0; for(long long i=0;i<dv(v)->len;i++){ double d=dv(v)->data[i]-m; s+=d*d; } return dv(v)->len? s/dv(v)->len:0; }\ndouble vec_std_c(long long v){ return sqrt(vec_var_c(v)); }\nlong long vec_min_c(long long v){ long long m=dv(v)->data[0]; for(long long i=1;i<dv(v)->len;i++) if(dv(v)->data[i]<m)m=dv(v)->data[i]; return m; }\nlong long vec_max_c(long long v){ long long m=dv(v)->data[0]; for(long long i=1;i<dv(v)->len;i++) if(dv(v)->data[i]>m)m=dv(v)->data[i]; return m; }\nlong long dot_c(long long a,long long b){ long long s=0,n=dv(a)->len<dv(b)->len?dv(a)->len:dv(b)->len; for(long long i=0;i<n;i++)s+=dv(a)->data[i]*dv(b)->data[i]; return s; }\nlong long linspace_c(long long a,long long b,long long n){ long long v=vec_new(); for(long long i=0;i<n;i++) v=vec_push(v, n>1? a+(b-a)*i/(n-1):a); return v; }\nlong long csv_column_c(const char*path,long long col){ FILE*f=fopen(path,"r"); long long v=vec_new(); if(!f)return v; char line[4096]; int first=1; while(fgets(line,sizeof line,f)){ if(first){first=0; continue;} char*p=line; for(long long i=0;i<col;i++){ p=strchr(p,\',\'); if(!p)break; p++; } if(p) v=vec_push(v,atoll(p)); } fclose(f); return v; }\nlong long plot_ascii_c(long long v){ long long mx=vec_max_c(v); for(long long i=0;i<dv(v)->len;i++){ printf("%4lld |",dv(v)->data[i]); int bars=mx? (int)(dv(v)->data[i]*40/mx):0; for(int j=0;j<bars;j++)putchar(\'#\'); putchar(\'\\n\'); } return 0; }\nlong long svg_plot_c(const char*path,long long v){ FILE*f=fopen(path,"w"); if(!f)return 1; long long mx=vec_max_c(v); fprintf(f,"<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'640\' height=\'400\'><rect width=\'640\' height=\'400\' fill=\'#111\'/><polyline fill=\'none\' stroke=\'#4ade80\' stroke-width=\'3\' points=\'"); for(long long i=0;i<dv(v)->len;i++){ double x=dv(v)->len>1? 20+600.0*i/(dv(v)->len-1):320; double y=mx? 380-340.0*dv(v)->data[i]/mx:380; fprintf(f,"%.1f,%.1f ",x,y); } fprintf(f,"\'/></svg>"); fclose(f); return 0; }\n/* Linear regression y = slope*x + intercept, values x1000 as int */\nstatic double lr_slope, lr_intercept;\nlong long linreg_fit_c(long long xs,long long ys){ double mx=vec_mean_c(xs),my=vec_mean_c(ys),num=0,den=0; long long n=dv(xs)->len<dv(ys)->len?dv(xs)->len:dv(ys)->len; for(long long i=0;i<n;i++){ num+=(dv(xs)->data[i]-mx)*(dv(ys)->data[i]-my); den+=(dv(xs)->data[i]-mx)*(dv(xs)->data[i]-mx); } lr_slope=den?num/den:0; lr_intercept=my-lr_slope*mx; return 0; }\ndouble linreg_slope_c(void){ return lr_slope; }\ndouble linreg_intercept_c(void){ return lr_intercept; }\ndouble linreg_predict_c(long long x){ return lr_slope*x+lr_intercept; }\n/* K-means 1D, returns labels vec */\nlong long kmeans_c(long long v,long long k){ long long n=dv(v)->len; double*c=malloc(k*8); for(long long i=0;i<k;i++)c[i]=dv(v)->data[n*i/k]; long long labels=vec_new(); for(long long i=0;i<n;i++)labels=vec_push(labels,0); for(int it=0;it<100;it++){ double*sum=calloc(k,8); long long*cnt=calloc(k,8); for(long long i=0;i<n;i++){ long long best=0; double bd=1e300; for(long long j=0;j<k;j++){ double d=fabs(dv(v)->data[i]-c[j]); if(d<bd){bd=d;best=j;} } dv(labels)->data[i]=best; sum[best]+=dv(v)->data[i]; cnt[best]++; } for(long long j=0;j<k;j++) if(cnt[j])c[j]=sum[j]/cnt[j]; free(sum); free(cnt); } free(c); return labels; }\n/* Tiny MLP 2-8-1 trained on XOR-style data given as vecs, returns accuracy x100 */\nstatic double sig(double x){ return 1/(1+exp(-x)); }\nlong long mlp_xor_c(long long epochs){ double w1[2][8],b1[8],w2[8],b2=0; unsigned long long s=12345; for(int i=0;i<2;i++)for(int j=0;j<8;j++){ s=s*6364136223846793005ULL+1; w1[i][j]=((s>>33)%2000)/1000.0-1; } for(int j=0;j<8;j++){ b1[j]=0; s=s*6364136223846793005ULL+1; w2[j]=((s>>33)%2000)/1000.0-1; } double X[4][2]={{0,0},{0,1},{1,0},{1,1}},Y[4]={0,1,1,0}; for(long long e=0;e<epochs;e++)for(int n=0;n<4;n++){ double h[8]; for(int j=0;j<8;j++)h[j]=sig(X[n][0]*w1[0][j]+X[n][1]*w1[1][j]+b1[j]); double z=b2; for(int j=0;j<8;j++)z+=h[j]*w2[j]; double o=sig(z),d=(o-Y[n])*o*(1-o); for(int j=0;j<8;j++){ double dh=d*w2[j]*h[j]*(1-h[j]); w2[j]-=0.5*d*h[j]; w1[0][j]-=0.5*dh*X[n][0]; w1[1][j]-=0.5*dh*X[n][1]; b1[j]-=0.5*dh; } b2-=0.5*d; } int ok=0; for(int n=0;n<4;n++){ double h[8]; for(int j=0;j<8;j++)h[j]=sig(X[n][0]*w1[0][j]+X[n][1]*w1[1][j]+b1[j]); double z=b2; for(int j=0;j<8;j++)z+=h[j]*w2[j]; if((sig(z)>0.5)==(Y[n]>0.5))ok++; } return ok*25; }\n\n/* Batch1: Python/Haskell/C# style collections + strings */\nlong long vec_contains_c(long long v,long long x){ for(long long i=0;i<dv(v)->len;i++) if(dv(v)->data[i]==x) return 1; return 0; }\nlong long vec_index_c(long long v,long long x){ for(long long i=0;i<dv(v)->len;i++) if(dv(v)->data[i]==x) return i; return -1; }\nlong long vec_count_c(long long v,long long x){ long long c=0; for(long long i=0;i<dv(v)->len;i++) if(dv(v)->data[i]==x)c++; return c; }\nlong long vec_slice_c(long long v,long long a,long long b){ if(a<0)a=0; if(b>dv(v)->len)b=dv(v)->len; long long r=vec_new(); for(long long i=a;i<b;i++) r=vec_push(r,dv(v)->data[i]); return r; }\nlong long vec_concat_c(long long a,long long b){ long long r=vec_new(); for(long long i=0;i<dv(a)->len;i++)r=vec_push(r,dv(a)->data[i]); for(long long i=0;i<dv(b)->len;i++)r=vec_push(r,dv(b)->data[i]); return r; }\nlong long range_vec_c(long long a,long long b){ long long r=vec_new(); for(long long i=a;i<b;i++)r=vec_push(r,i); return r; }\nlong long set_from_c(long long v){ long long r=vec_new(); for(long long i=0;i<dv(v)->len;i++) if(!vec_contains_c(r,dv(v)->data[i])) r=vec_push(r,dv(v)->data[i]); return r; }\nlong long set_union_c(long long a,long long b){ return set_from_c(vec_concat_c(a,b)); }\nlong long set_intersect_c(long long a,long long b){ long long r=vec_new(); for(long long i=0;i<dv(a)->len;i++) if(vec_contains_c(b,dv(a)->data[i])&&!vec_contains_c(r,dv(a)->data[i])) r=vec_push(r,dv(a)->data[i]); return r; }\nlong long set_diff_c(long long a,long long b){ long long r=vec_new(); for(long long i=0;i<dv(a)->len;i++) if(!vec_contains_c(b,dv(a)->data[i])) r=vec_push(r,dv(a)->data[i]); return r; }\nstatic long long apply_op(long long x,long long op){ switch(op){case 1:return x*x;case 2:return x*2;case 3:return -x;case 4:return x+1;case 5:return x<0?-x:x;case 6:return x*x*x;default:return x;} }\nlong long vec_map_c(long long v,long long op){ long long r=vec_new(); for(long long i=0;i<dv(v)->len;i++)r=vec_push(r,apply_op(dv(v)->data[i],op)); return r; }\nlong long vec_filter_c(long long v,long long op,long long x){ long long r=vec_new(); for(long long i=0;i<dv(v)->len;i++){ long long e=dv(v)->data[i],keep=0; switch(op){case 1:keep=e>x;break;case 2:keep=e<x;break;case 3:keep=e%2==0;break;case 4:keep=e%2!=0;break;case 5:keep=e!=x;break;case 6:keep=e==x;break;} if(keep)r=vec_push(r,e);} return r; }\nlong long vec_reduce_c(long long v,long long op){ if(op==2){ long long p=1; for(long long i=0;i<dv(v)->len;i++)p*=dv(v)->data[i]; return p; } return vec_sum_c(v); }\nlong long str_contains_c(const char*s,const char*sub){ return strstr(s,sub)!=NULL; }\nlong long starts_with_c(const char*s,const char*pre){ return strncmp(s,pre,strlen(pre))==0; }\nlong long ends_with_c(const char*s,const char*suf){ size_t a=strlen(s),b=strlen(suf); return a>=b&&strcmp(s+a-b,suf)==0; }\nstatic char rep_buf[8192];\nconst char*str_replace_c(const char*s,const char*from,const char*to){ rep_buf[0]=0; const char*p=s; size_t fl=strlen(from); if(!fl){ snprintf(rep_buf,sizeof rep_buf,"%s",s); return rep_buf; } while(1){ const char*q=strstr(p,from); if(!q){ strncat(rep_buf,p,sizeof rep_buf-strlen(rep_buf)-1); break; } strncat(rep_buf,p,q-p); strncat(rep_buf,to,sizeof rep_buf-strlen(rep_buf)-1); p=q+fl; } return rep_buf; }\nstatic char trim_buf[4096];\nconst char*str_trim_c(const char*s){ while(*s==\' \'||*s==\'\\t\'||*s==\'\\n\')s++; snprintf(trim_buf,sizeof trim_buf,"%s",s); size_t n=strlen(trim_buf); while(n&&(trim_buf[n-1]==\' \'||trim_buf[n-1]==\'\\t\'||trim_buf[n-1]==\'\\n\'))trim_buf[--n]=0; return trim_buf; }\nstatic char repeat_buf[8192];\nconst char*str_repeat_c(const char*s,long long n){ repeat_buf[0]=0; for(long long i=0;i<n;i++) strncat(repeat_buf,s,sizeof repeat_buf-strlen(repeat_buf)-1); return repeat_buf; }\nlong long split_count_c(const char*s,const char*sep){ if(!*s)return 0; long long c=1; const char*p=s; while((p=strstr(p,sep))){c++;p+=strlen(sep);} return c; }\nstatic char split_buf[4096];\nconst char*split_get_c(const char*s,const char*sep,long long idx){ const char*p=s; for(long long i=0;i<idx;i++){ p=strstr(p,sep); if(!p){split_buf[0]=0;return split_buf;} p+=strlen(sep);} const char*q=strstr(p,sep); snprintf(split_buf,sizeof split_buf,"%.*s",(int)(q?q-p:(long long)strlen(p)),p); return split_buf; }\nstatic char join_buf[8192];\nconst char*join_vec_c(long long v,const char*sep){ join_buf[0]=0; for(long long i=0;i<dv(v)->len;i++){ char tmp[32]; snprintf(tmp,sizeof tmp,"%lld",dv(v)->data[i]); if(i)strncat(join_buf,sep,sizeof join_buf-strlen(join_buf)-1); strncat(join_buf,tmp,sizeof join_buf-strlen(join_buf)-1);} return join_buf; }\nstatic char json_buf[8192];\nconst char*map_to_json_c(long long m){ strcpy(json_buf,"{"); for(long long i=0;i<dv(m)->len;i+=2){ char tmp[512]; snprintf(tmp,sizeof tmp,"%s\\"%s\\": %lld",i?", ":"",(char*)dv(m)->data[i],dv(m)->data[i+1]); strncat(json_buf,tmp,sizeof json_buf-strlen(json_buf)-1);} strncat(json_buf,"}",sizeof json_buf-strlen(json_buf)-1); return json_buf; }\nlong long json_get_int_c(const char*json,const char*key){ char pat[256]; snprintf(pat,sizeof pat,"\\"%s\\"",key); const char*p=strstr(json,pat); if(!p)return 0; p=strchr(p,\':\'); return p?atoll(p+1):0; }\nstatic int match_here(const char*s,const char*p){ if(!*p)return !*s; if(p[1]==\'*\'){ for(long long i=0;;i++){ if(match_here(s+i,p+2))return 1; if(s[i]!=p[0]&&p[0]!=\'.\')return 0; if(!s[i])return 0; } } if(*s&&(*p==\'.\'||*p==*s))return match_here(s+1,p+1); return 0; }\nlong long regex_match_c(const char*s,const char*pat){ return match_here(s,pat); }\n\n/* Batch2: R/Julia stats + matrix + more ML */\nstatic int cmp_d(const void*a,const void*b){ long long x=*(long long*)a,y=*(long long*)b; return (x>y)-(x<y); }\nstatic long long*sorted_copy(long long v){ long long n=dv(v)->len; long long*c=malloc(n*8); memcpy(c,dv(v)->data,n*8); qsort(c,n,8,cmp_d); return c; }\ndouble vec_median_c(long long v){ long long n=dv(v)->len; if(!n)return 0; long long*c=sorted_copy(v); double r=n%2?c[n/2]:(c[n/2-1]+c[n/2])/2.0; free(c); return r; }\nlong long vec_mode_c(long long v){ long long best=dv(v)->data[0],bc=0; for(long long i=0;i<dv(v)->len;i++){ long long c=vec_count_c(v,dv(v)->data[i]); if(c>bc){bc=c;best=dv(v)->data[i];} } return best; }\ndouble vec_percentile_c(long long v,long long p){ long long n=dv(v)->len; if(!n)return 0; long long*c=sorted_copy(v); double idx=(n-1)*p/100.0; long long lo=(long long)idx; double r=lo+1<n?c[lo]+(idx-lo)*(c[lo+1]-c[lo]):c[lo]; free(c); return r; }\ndouble correlation_c(long long a,long long b){ double ma=vec_mean_c(a),mb=vec_mean_c(b),num=0,da=0,db=0; long long n=dv(a)->len<dv(b)->len?dv(a)->len:dv(b)->len; for(long long i=0;i<n;i++){ num+=(dv(a)->data[i]-ma)*(dv(b)->data[i]-mb); da+=(dv(a)->data[i]-ma)*(dv(a)->data[i]-ma); db+=(dv(b)->data[i]-mb)*(dv(b)->data[i]-mb);} return da&&db?num/sqrt(da*db):0; }\nlong long vec_normalize_c(long long v){ long long mn=vec_min_c(v),mx=vec_max_c(v); long long r=vec_new(); for(long long i=0;i<dv(v)->len;i++) r=vec_push(r,mx>mn?(dv(v)->data[i]-mn)*1000/(mx-mn):0); return r; }\nlong long mat_mul_c(long long a,long long b,long long n){ long long r=vec_new(); for(long long i=0;i<n;i++)for(long long j=0;j<n;j++){ long long s=0; for(long long k=0;k<n;k++)s+=dv(a)->data[i*n+k]*dv(b)->data[k*n+j]; r=vec_push(r,s);} return r; }\nlong long mat_transpose_c(long long a,long long n){ long long r=vec_new(); for(long long i=0;i<n;i++)for(long long j=0;j<n;j++)r=vec_push(r,dv(a)->data[j*n+i]); return r; }\nlong long mat_vec_mul_c(long long a,long long x,long long n){ long long r=vec_new(); for(long long i=0;i<n;i++){ long long s=0; for(long long j=0;j<n;j++)s+=dv(a)->data[i*n+j]*dv(x)->data[j]; r=vec_push(r,s);} return r; }\nlong long knn_predict_c(long long xs,long long ys,long long x,long long k){ long long n=dv(xs)->len; long long*idx=malloc(n*8); for(long long i=0;i<n;i++)idx[i]=i; for(long long i=0;i<n;i++)for(long long j=i+1;j<n;j++) if(llabs(dv(xs)->data[idx[j]]-x)<llabs(dv(xs)->data[idx[i]]-x)){ long long t=idx[i];idx[i]=idx[j];idx[j]=t; } long long votes0=0,votes1=0; for(long long i=0;i<k&&i<n;i++){ if(dv(ys)->data[idx[i]])votes1++; else votes0++; } free(idx); return votes1>votes0?1:0; }\nstatic long long stump_t; static long long stump_dir;\nlong long stump_fit_c(long long xs,long long ys){ long long best=-1; for(long long i=0;i<dv(xs)->len;i++){ for(int dir=0;dir<2;dir++){ long long ok=0; for(long long j=0;j<dv(xs)->len;j++){ long long pred=dir?(dv(xs)->data[j]>dv(xs)->data[i]):(dv(xs)->data[j]<=dv(xs)->data[i]); if(pred==dv(ys)->data[j])ok++; } if(ok>best){best=ok;stump_t=dv(xs)->data[i];stump_dir=dir;} } } return best*100/dv(xs)->len; }\nlong long stump_predict_c(long long x){ return stump_dir?(x>stump_t):(x<=stump_t); }\ndouble accuracy_c(long long pred,long long actual){ long long n=dv(pred)->len<dv(actual)->len?dv(pred)->len:dv(actual)->len,ok=0; for(long long i=0;i<n;i++) if(dv(pred)->data[i]==dv(actual)->data[i])ok++; return n?100.0*ok/n:0; }\ndouble grad_descent_c(long long epochs){ double x=10; for(long long i=0;i<epochs;i++) x-=0.1*2*(x-3); return x; }\nstatic double log_w,log_b;\nlong long logistic_fit_c(long long xs,long long ys){ log_w=0;log_b=0; for(int e=0;e<1000;e++)for(long long i=0;i<dv(xs)->len;i++){ double p=1/(1+exp(-(log_w*dv(xs)->data[i]+log_b))); double d=p-dv(ys)->data[i]; log_w-=0.01*d*dv(xs)->data[i]; log_b-=0.01*d; } return 0; }\ndouble logistic_predict_c(long long x){ return 1/(1+exp(-(log_w*x+log_b))); }\nlong long shuffle_vec_c(long long v,long long seed){ long long r=vec_new(); for(long long i=0;i<dv(v)->len;i++)r=vec_push(r,dv(v)->data[i]); unsigned long long s=seed+1; for(long long i=dv(r)->len-1;i>0;i--){ s=s*6364136223846793005ULL+1; long long j=(s>>33)%(i+1); long long t=dv(r)->data[i];dv(r)->data[i]=dv(r)->data[j];dv(r)->data[j]=t; } return r; }\n\n/* Batch3: Rust Result, Go defer-ish helpers, JS JSON/time/http, SQL-ish, threads */\n#include <pthread.h>\nlong long clamp_c(long long x,long long lo,long long hi){ return x<lo?lo:x>hi?hi:x; }\nlong long sign_c(long long x){ return (x>0)-(x<0); }\nlong long factorial_c(long long n){ long long r=1; for(long long i=2;i<=n;i++)r*=i; return r; }\nlong long fib_fast_c(long long n){ long long a=0,b=1; for(long long i=0;i<n;i++){ long long t=a+b;a=b;b=t; } return a; }\nlong long sieve_count_c(long long n){ char*c=calloc(n+1,1); long long cnt=0; for(long long i=2;i<=n;i++) if(!c[i]){cnt++; for(long long j=i*i;j<=n;j+=i)c[j]=1;} free(c); return cnt; }\nlong long binary_search_c(long long v,long long x){ long long lo=0,hi=dv(v)->len-1; while(lo<=hi){ long long mid=(lo+hi)/2; if(dv(v)->data[mid]==x)return mid; if(dv(v)->data[mid]<x)lo=mid+1; else hi=mid-1; } return -1; }\nlong long hash_str_c(const char*s){ unsigned long long h=1469598103934665603ULL; while(*s){ h^=(unsigned char)*s++; h*=1099511628211ULL; } return (long long)(h%1000000007); }\nlong long rand_range_c(long long lo,long long hi){ static unsigned long long s=88172645463325252ULL; s^=s<<13;s^=s>>7;s^=s<<17; return hi>lo?lo+(long long)(s%(unsigned long long)(hi-lo)):lo; }\n/* Result encoded: ok = value*2, err = value*2+1 (small ints) */\nlong long ok_val_c(long long x){ return x*2; }\nlong long err_val_c(long long x){ return x*2+1; }\nlong long is_ok_c(long long r){ return (r&1)==0; }\nlong long unwrap_c(long long r){ return r/2; }\nlong long try_div_c(long long a,long long b){ return b==0?err_val_c(1):ok_val_c(a/b); }\nlong long assert_eq_c(long long a,long long b){ if(a!=b){ fprintf(stderr,"Sam++ assert failed: %lld != %lld\\n",a,b); exit(1);} return 1; }\nstatic char date_buf[64];\nconst char*date_now_c(void){ time_t t=time(NULL); struct tm*tm=localtime(&t); strftime(date_buf,sizeof date_buf,"%Y-%m-%d %H:%M:%S",tm); return date_buf; }\nconst char*env_get_c(const char*name){ const char*v=getenv(name); return v?v:""; }\nstatic char http_buf[65536];\nconst char*http_get_c(const char*url){\n#ifdef _WIN32\n char cmd[1024]; snprintf(cmd,sizeof cmd,"curl -s \\"%s\\"",url); FILE*f=_popen(cmd,"r");\n#else\n char cmd[1024]; snprintf(cmd,sizeof cmd,"curl -s \'%s\'",url); FILE*f=popen(cmd,"r");\n#endif\n if(!f){http_buf[0]=0;return http_buf;} size_t n=fread(http_buf,1,sizeof http_buf-1,f); http_buf[n]=0;\n#ifdef _WIN32\n _pclose(f);\n#else\n pclose(f);\n#endif\n return http_buf; }\nstatic char b64_buf[8192];\nconst char*base64_encode_c(const char*s){ static const char*T="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"; size_t n=strlen(s); size_t o=0; for(size_t i=0;i<n;i+=3){ int a=s[i],b=i+1<n?s[i+1]:0,c=i+2<n?s[i+2]:0; b64_buf[o++]=T[a>>2]; b64_buf[o++]=T[((a&3)<<4)|(b>>4)]; b64_buf[o++]=i+1<n?T[((b&15)<<2)|(c>>6)]:\'=\'; b64_buf[o++]=i+2<n?T[c&63]:\'=\'; } b64_buf[o]=0; return b64_buf; }\nstatic char url_buf[8192];\nconst char*url_encode_c(const char*s){ size_t o=0; for(size_t i=0;s[i]&&o<sizeof url_buf-4;i++){ unsigned char c=s[i]; if(isalnum(c)||c==\'-\'||c==\'_\'||c==\'.\')url_buf[o++]=c; else o+=snprintf(url_buf+o,4,"%%%02X",c); } url_buf[o]=0; return url_buf; }\ntypedef struct{ long long v; long long lo,hi,sum; } PSum;\nstatic void*psum_run(void*arg){ PSum*p=arg; long long s=0; for(long long i=p->lo;i<p->hi;i++)s+=dv(p->v)->data[i]; p->sum=s; return NULL; }\nlong long parallel_sum_c(long long v,long long threads){ if(threads<1)threads=1; if(threads>16)threads=16; pthread_t th[16]; PSum parts[16]; long long n=dv(v)->len; for(long long i=0;i<threads;i++){ parts[i].v=v; parts[i].lo=n*i/threads; parts[i].hi=n*(i+1)/threads; parts[i].sum=0; pthread_create(&th[i],NULL,psum_run,&parts[i]); } long long total=0; for(long long i=0;i<threads;i++){ pthread_join(th[i],NULL); total+=parts[i].sum; } return total; }\nlong long group_count_c(long long v,long long x){ return vec_count_c(v,x); }\n'
 
 
-VERSION = '1.1.0'
+VERSION = '1.2.0'
 UPDATE_REPO = 'samf12-cyber/Sampp'
-WINDOWS_RUNTIME_C = '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <ctype.h>\n#include <math.h>\n#include <time.h>\n#ifdef _WIN32\n#include <windows.h>\n#else\n#include <unistd.h>\n#endif\nstatic char *heap; static size_t heap_off;\nvoid *mem_alloc_c(long long n){ if(!heap) heap=malloc(1<<30); void*p=heap+heap_off; heap_off+=(n+15)&~15LL; return p; }\nlong long print_int_c(long long n){ printf("%lld",n); return 0; }\nlong long print_int_nl_c(long long n){ printf("%lld\\n",n); return 0; }\nlong long print_str_c(const char*s){ fputs(s,stdout); return 0; }\nlong long print_str_nl_c(const char*s){ puts(s); return 0; }\nlong long print_newline_c(void){ putchar(\'\\n\'); return 0; }\nlong long print_float_nl_c(double x){ printf("%g\\n",x); return 0; }\nlong long str_len_c(const char*s){ return strlen(s); }\nstatic char concat_buf[8192];\nconst char*str_concat_c(const char*a,const char*b){ snprintf(concat_buf,sizeof concat_buf,"%s%s",a,b); return concat_buf; }\nlong long read_int_c(void){ long long n=0; if(scanf("%lld",&n)!=1) return 0; int c; while((c=getchar())!=\'\\n\'&&c!=EOF); return n; }\nvoid panic_bounds_c(void){ fprintf(stderr,"Sam++ panic: index out of bounds\\n"); exit(1); }\nvoid panic_divzero_c(void){ fprintf(stderr,"Sam++ panic: division by zero\\n"); exit(1); }\ntypedef struct{ long long len,cap,data[]; } Vec;\nlong long vec_new_c(void){ Vec*v=mem_alloc_c(sizeof(Vec)+8*8); v->len=0; v->cap=8; return (long long)v; }\nlong long vec_push_c(long long vv,long long x){ Vec*v=(Vec*)vv; if(v->len>=v->cap){ Vec*n=mem_alloc_c(sizeof(Vec)+v->cap*16); n->len=v->len; n->cap=v->cap*2; memcpy(n->data,v->data,v->len*8); v=n; } v->data[v->len++]=x; return (long long)v; }\nlong long vec_get_c(long long vv,long long i){ Vec*v=(Vec*)vv; if(i<0||i>=v->len) panic_bounds_c(); return v->data[i]; }\nlong long vec_set_c(long long vv,long long i,long long x){ Vec*v=(Vec*)vv; if(i<0||i>=v->len) panic_bounds_c(); v->data[i]=x; return vv; }\nlong long vec_len_c(long long vv){ return ((Vec*)vv)->len; }\nlong long vec_pop_c(long long vv){ Vec*v=(Vec*)vv; if(!v->len) panic_bounds_c(); return v->data[--v->len]; }\ndouble math_sqrt_c(double x){ return sqrt(x); }\nlong long math_pow_c(long long a,long long b){ long long r=1; while(b-->0)r*=a; return r; }\nlong long math_abs_c(long long a){ return llabs(a); }\nstatic unsigned long long rs=88172645463325252ULL;\nlong long rand_int_c(long long n){ rs^=rs<<13; rs^=rs>>7; rs^=rs<<17; return n? (long long)(rs%(unsigned long long)n):0; }\nlong long now_ms_c(void){\n#ifdef _WIN32\n return GetTickCount64();\n#else\n struct timespec ts; clock_gettime(CLOCK_MONOTONIC,&ts); return ts.tv_sec*1000LL+ts.tv_nsec/1000000;\n#endif\n}\nlong long sleep_ms_c(long long ms){\n#ifdef _WIN32\n Sleep((DWORD)ms);\n#else\n usleep(ms*1000);\n#endif\n return 0; }\nlong long write_file_c(const char*p,const char*t){ FILE*f=fopen(p,"w"); if(!f)return 1; fputs(t,f); fclose(f); return 0; }\nstatic char file_buf[65536];\nconst char*read_file_c(const char*p){ FILE*f=fopen(p,"r"); if(!f){file_buf[0]=0;return file_buf;} size_t n=fread(file_buf,1,sizeof file_buf-1,f); file_buf[n]=0; fclose(f); return file_buf; }\nlong long append_file_c(const char*p,const char*t){ FILE*f=fopen(p,"a"); if(!f)return 1; fputs(t,f); fclose(f); return 0; }\nstatic char inbuf[4096]; const char*input_str_c(void){ if(!fgets(inbuf,sizeof inbuf,stdin))inbuf[0]=0; inbuf[strcspn(inbuf,"\\r\\n")]=0; return inbuf; }\nlong long str_eq_c(const char*a,const char*b){ return strcmp(a,b)==0; }\nlong long char_at_c(const char*s,long long i){ return (unsigned char)s[i]; }\nstatic char subbuf[4096]; const char*substr_c(const char*s,long long a,long long n){ snprintf(subbuf,sizeof subbuf,"%.*s",(int)n,s+a); return subbuf; }\nstatic char casebuf[4096];\nconst char*to_upper_c(const char*s){ int i; for(i=0;s[i]&&i<4095;i++)casebuf[i]=toupper((unsigned char)s[i]); casebuf[i]=0; return casebuf; }\nconst char*to_lower_c(const char*s){ int i; for(i=0;s[i]&&i<4095;i++)casebuf[i]=tolower((unsigned char)s[i]); casebuf[i]=0; return casebuf; }\nstatic char numbuf[32]; const char*to_str_c(long long n){ snprintf(numbuf,sizeof numbuf,"%lld",n); return numbuf; }\nlong long to_int_c(const char*s){ return atoll(s); }\nstatic int cmp_ll(const void*a,const void*b){ long long x=*(long long*)a,y=*(long long*)b; return (x>y)-(x<y); }\nlong long vec_sort_c(long long vv){ Vec*v=(Vec*)vv; qsort(v->data,v->len,8,cmp_ll); return vv; }\nlong long vec_reverse_c(long long vv){ Vec*v=(Vec*)vv; for(long long i=0,j=v->len-1;i<j;i++,j--){ long long t=v->data[i]; v->data[i]=v->data[j]; v->data[j]=t; } return vv; }\nlong long math_gcd_c(long long a,long long b){ while(b){ long long t=a%b; a=b; b=t; } return a; }\nlong long math_min_c(long long a,long long b){ return a<b?a:b; }\nlong long math_max_c(long long a,long long b){ return a>b?a:b; }\nlong long is_prime_c(long long n){ if(n<2)return 0; for(long long i=2;i*i<=n;i++) if(n%i==0)return 0; return 1; }\nlong long map_new_c(void){ return vec_new_c(); }\nlong long map_set_c(long long m,const char*k,long long val){ Vec*v=(Vec*)m; for(long long i=0;i<v->len;i+=2) if(strcmp((char*)v->data[i],k)==0){ v->data[i+1]=val; return m; } m=vec_push_c(m,(long long)k); return vec_push_c(m,val); }\nlong long map_get_c(long long m,const char*k){ Vec*v=(Vec*)m; for(long long i=0;i<v->len;i+=2) if(strcmp((char*)v->data[i],k)==0) return v->data[i+1]; return 0; }\nlong long map_has_c(long long m,const char*k){ Vec*v=(Vec*)m; for(long long i=0;i<v->len;i+=2) if(strcmp((char*)v->data[i],k)==0) return 1; return 0; }\n\n#include <math.h>\ntypedef struct{ long long len,cap,data[]; } DVec;\nlong long vec_new(void); long long vec_push_c(long long,long long);\nstatic DVec*dv(long long v){ return (DVec*)v; }\nlong long vec_sum_c(long long v){ long long s=0; for(long long i=0;i<dv(v)->len;i++)s+=dv(v)->data[i]; return s; }\ndouble vec_mean_c(long long v){ return dv(v)->len? (double)vec_sum_c(v)/dv(v)->len:0; }\ndouble vec_var_c(long long v){ double m=vec_mean_c(v),s=0; for(long long i=0;i<dv(v)->len;i++){ double d=dv(v)->data[i]-m; s+=d*d; } return dv(v)->len? s/dv(v)->len:0; }\ndouble vec_std_c(long long v){ return sqrt(vec_var_c(v)); }\nlong long vec_min_c(long long v){ long long m=dv(v)->data[0]; for(long long i=1;i<dv(v)->len;i++) if(dv(v)->data[i]<m)m=dv(v)->data[i]; return m; }\nlong long vec_max_c(long long v){ long long m=dv(v)->data[0]; for(long long i=1;i<dv(v)->len;i++) if(dv(v)->data[i]>m)m=dv(v)->data[i]; return m; }\nlong long dot_c(long long a,long long b){ long long s=0,n=dv(a)->len<dv(b)->len?dv(a)->len:dv(b)->len; for(long long i=0;i<n;i++)s+=dv(a)->data[i]*dv(b)->data[i]; return s; }\nlong long linspace_c(long long a,long long b,long long n){ long long v=vec_new_c(); for(long long i=0;i<n;i++) v=vec_push_c(v, n>1? a+(b-a)*i/(n-1):a); return v; }\nlong long csv_column_c(const char*path,long long col){ FILE*f=fopen(path,"r"); long long v=vec_new_c(); if(!f)return v; char line[4096]; int first=1; while(fgets(line,sizeof line,f)){ if(first){first=0; continue;} char*p=line; for(long long i=0;i<col;i++){ p=strchr(p,\',\'); if(!p)break; p++; } if(p) v=vec_push_c(v,atoll(p)); } fclose(f); return v; }\nlong long plot_ascii_c(long long v){ long long mx=vec_max_c(v); for(long long i=0;i<dv(v)->len;i++){ printf("%4lld |",dv(v)->data[i]); int bars=mx? (int)(dv(v)->data[i]*40/mx):0; for(int j=0;j<bars;j++)putchar(\'#\'); putchar(\'\\n\'); } return 0; }\nlong long svg_plot_c(const char*path,long long v){ FILE*f=fopen(path,"w"); if(!f)return 1; long long mx=vec_max_c(v); fprintf(f,"<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'640\' height=\'400\'><rect width=\'640\' height=\'400\' fill=\'#111\'/><polyline fill=\'none\' stroke=\'#4ade80\' stroke-width=\'3\' points=\'"); for(long long i=0;i<dv(v)->len;i++){ double x=dv(v)->len>1? 20+600.0*i/(dv(v)->len-1):320; double y=mx? 380-340.0*dv(v)->data[i]/mx:380; fprintf(f,"%.1f,%.1f ",x,y); } fprintf(f,"\'/></svg>"); fclose(f); return 0; }\n/* Linear regression y = slope*x + intercept, values x1000 as int */\nstatic double lr_slope, lr_intercept;\nlong long linreg_fit_c(long long xs,long long ys){ double mx=vec_mean_c(xs),my=vec_mean_c(ys),num=0,den=0; long long n=dv(xs)->len<dv(ys)->len?dv(xs)->len:dv(ys)->len; for(long long i=0;i<n;i++){ num+=(dv(xs)->data[i]-mx)*(dv(ys)->data[i]-my); den+=(dv(xs)->data[i]-mx)*(dv(xs)->data[i]-mx); } lr_slope=den?num/den:0; lr_intercept=my-lr_slope*mx; return 0; }\ndouble linreg_slope_c(void){ return lr_slope; }\ndouble linreg_intercept_c(void){ return lr_intercept; }\ndouble linreg_predict_c(long long x){ return lr_slope*x+lr_intercept; }\n/* K-means 1D, returns labels vec */\nlong long kmeans_c(long long v,long long k){ long long n=dv(v)->len; double*c=malloc(k*8); for(long long i=0;i<k;i++)c[i]=dv(v)->data[n*i/k]; long long labels=vec_new_c(); for(long long i=0;i<n;i++)labels=vec_push_c(labels,0); for(int it=0;it<100;it++){ double*sum=calloc(k,8); long long*cnt=calloc(k,8); for(long long i=0;i<n;i++){ long long best=0; double bd=1e300; for(long long j=0;j<k;j++){ double d=fabs(dv(v)->data[i]-c[j]); if(d<bd){bd=d;best=j;} } dv(labels)->data[i]=best; sum[best]+=dv(v)->data[i]; cnt[best]++; } for(long long j=0;j<k;j++) if(cnt[j])c[j]=sum[j]/cnt[j]; free(sum); free(cnt); } free(c); return labels; }\n/* Tiny MLP 2-8-1 trained on XOR-style data given as vecs, returns accuracy x100 */\nstatic double sig(double x){ return 1/(1+exp(-x)); }\nlong long mlp_xor_c(long long epochs){ double w1[2][8],b1[8],w2[8],b2=0; unsigned long long s=12345; for(int i=0;i<2;i++)for(int j=0;j<8;j++){ s=s*6364136223846793005ULL+1; w1[i][j]=((s>>33)%2000)/1000.0-1; } for(int j=0;j<8;j++){ b1[j]=0; s=s*6364136223846793005ULL+1; w2[j]=((s>>33)%2000)/1000.0-1; } double X[4][2]={{0,0},{0,1},{1,0},{1,1}},Y[4]={0,1,1,0}; for(long long e=0;e<epochs;e++)for(int n=0;n<4;n++){ double h[8]; for(int j=0;j<8;j++)h[j]=sig(X[n][0]*w1[0][j]+X[n][1]*w1[1][j]+b1[j]); double z=b2; for(int j=0;j<8;j++)z+=h[j]*w2[j]; double o=sig(z),d=(o-Y[n])*o*(1-o); for(int j=0;j<8;j++){ double dh=d*w2[j]*h[j]*(1-h[j]); w2[j]-=0.5*d*h[j]; w1[0][j]-=0.5*dh*X[n][0]; w1[1][j]-=0.5*dh*X[n][1]; b1[j]-=0.5*dh; } b2-=0.5*d; } int ok=0; for(int n=0;n<4;n++){ double h[8]; for(int j=0;j<8;j++)h[j]=sig(X[n][0]*w1[0][j]+X[n][1]*w1[1][j]+b1[j]); double z=b2; for(int j=0;j<8;j++)z+=h[j]*w2[j]; if((sig(z)>0.5)==(Y[n]>0.5))ok++; } return ok*25; }\n'
-WINDOWS_THUNKS = '.intel_syntax noprefix\n.text\n.globl mem_alloc\nmem_alloc:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call mem_alloc_c\n    leave\n    ret\n.globl print_int\nprint_int:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_int_c\n    leave\n    ret\n.globl print_int_nl\nprint_int_nl:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_int_nl_c\n    leave\n    ret\n.globl print_str\nprint_str:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_str_c\n    leave\n    ret\n.globl print_str_nl\nprint_str_nl:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_str_nl_c\n    leave\n    ret\n.globl print_newline\nprint_newline:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_newline_c\n    leave\n    ret\n.globl print_float_nl\nprint_float_nl:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_float_nl_c\n    leave\n    ret\n.globl str_len\nstr_len:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call str_len_c\n    leave\n    ret\n.globl str_concat\nstr_concat:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call str_concat_c\n    leave\n    ret\n.globl read_int\nread_int:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call read_int_c\n    leave\n    ret\n.globl panic_bounds\npanic_bounds:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call panic_bounds_c\n    leave\n    ret\n.globl panic_divzero\npanic_divzero:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call panic_divzero_c\n    leave\n    ret\n.globl vec_new\nvec_new:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_new_c\n    leave\n    ret\n.globl vec_push\nvec_push:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_push_c\n    leave\n    ret\n.globl vec_get\nvec_get:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_get_c\n    leave\n    ret\n.globl vec_set\nvec_set:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_set_c\n    leave\n    ret\n.globl vec_len\nvec_len:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_len_c\n    leave\n    ret\n.globl vec_pop\nvec_pop:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_pop_c\n    leave\n    ret\n.globl math_sqrt\nmath_sqrt:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_sqrt_c\n    leave\n    ret\n.globl math_pow\nmath_pow:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_pow_c\n    leave\n    ret\n.globl math_abs\nmath_abs:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_abs_c\n    leave\n    ret\n.globl rand_int\nrand_int:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call rand_int_c\n    leave\n    ret\n.globl now_ms\nnow_ms:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call now_ms_c\n    leave\n    ret\n.globl sleep_ms\nsleep_ms:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call sleep_ms_c\n    leave\n    ret\n.globl write_file\nwrite_file:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call write_file_c\n    leave\n    ret\n.globl read_file\nread_file:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call read_file_c\n    leave\n    ret\n.globl append_file\nappend_file:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call append_file_c\n    leave\n    ret\n.globl input_str\ninput_str:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call input_str_c\n    leave\n    ret\n.globl str_eq\nstr_eq:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call str_eq_c\n    leave\n    ret\n.globl char_at\nchar_at:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call char_at_c\n    leave\n    ret\n.globl substr\nsubstr:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call substr_c\n    leave\n    ret\n.globl to_upper\nto_upper:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call to_upper_c\n    leave\n    ret\n.globl to_lower\nto_lower:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call to_lower_c\n    leave\n    ret\n.globl to_str\nto_str:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call to_str_c\n    leave\n    ret\n.globl to_int\nto_int:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call to_int_c\n    leave\n    ret\n.globl vec_sort\nvec_sort:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_sort_c\n    leave\n    ret\n.globl vec_reverse\nvec_reverse:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_reverse_c\n    leave\n    ret\n.globl math_gcd\nmath_gcd:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_gcd_c\n    leave\n    ret\n.globl math_min\nmath_min:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_min_c\n    leave\n    ret\n.globl math_max\nmath_max:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_max_c\n    leave\n    ret\n.globl is_prime\nis_prime:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call is_prime_c\n    leave\n    ret\n.globl map_new\nmap_new:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call map_new_c\n    leave\n    ret\n.globl map_set\nmap_set:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call map_set_c\n    leave\n    ret\n.globl map_get\nmap_get:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call map_get_c\n    leave\n    ret\n.globl map_has\nmap_has:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call map_has_c\n    leave\n    ret\n.globl vec_sum\nvec_sum:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_sum_c\n    leave\n    ret\n.globl vec_mean\nvec_mean:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_mean_c\n    leave\n    ret\n.globl vec_var\nvec_var:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_var_c\n    leave\n    ret\n.globl vec_std\nvec_std:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_std_c\n    leave\n    ret\n.globl vec_min\nvec_min:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_min_c\n    leave\n    ret\n.globl vec_max\nvec_max:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_max_c\n    leave\n    ret\n.globl dot\ndot:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call dot_c\n    leave\n    ret\n.globl linspace\nlinspace:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call linspace_c\n    leave\n    ret\n.globl csv_column\ncsv_column:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call csv_column_c\n    leave\n    ret\n.globl plot_ascii\nplot_ascii:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call plot_ascii_c\n    leave\n    ret\n.globl svg_plot\nsvg_plot:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call svg_plot_c\n    leave\n    ret\n.globl linreg_fit\nlinreg_fit:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call linreg_fit_c\n    leave\n    ret\n.globl linreg_slope\nlinreg_slope:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call linreg_slope_c\n    leave\n    ret\n.globl linreg_intercept\nlinreg_intercept:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call linreg_intercept_c\n    leave\n    ret\n.globl linreg_predict\nlinreg_predict:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call linreg_predict_c\n    leave\n    ret\n.globl kmeans\nkmeans:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call kmeans_c\n    leave\n    ret\n.globl mlp_xor\nmlp_xor:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call mlp_xor_c\n    leave\n    ret\n'
+WINDOWS_RUNTIME_C = '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <ctype.h>\n#include <math.h>\n#include <time.h>\n#ifdef _WIN32\n#include <windows.h>\n#else\n#include <unistd.h>\n#endif\nstatic char *heap; static size_t heap_off;\nvoid *mem_alloc_c(long long n){ if(!heap) heap=malloc(1<<30); void*p=heap+heap_off; heap_off+=(n+15)&~15LL; return p; }\nlong long print_int_c(long long n){ printf("%lld",n); return 0; }\nlong long print_int_nl_c(long long n){ printf("%lld\\n",n); return 0; }\nlong long print_str_c(const char*s){ fputs(s,stdout); return 0; }\nlong long print_str_nl_c(const char*s){ puts(s); return 0; }\nlong long print_newline_c(void){ putchar(\'\\n\'); return 0; }\nlong long print_float_nl_c(double x){ printf("%g\\n",x); return 0; }\nlong long str_len_c(const char*s){ return strlen(s); }\nstatic char concat_buf[8192];\nconst char*str_concat_c(const char*a,const char*b){ snprintf(concat_buf,sizeof concat_buf,"%s%s",a,b); return concat_buf; }\nlong long read_int_c(void){ long long n=0; if(scanf("%lld",&n)!=1) return 0; int c; while((c=getchar())!=\'\\n\'&&c!=EOF); return n; }\nvoid panic_bounds_c(void){ fprintf(stderr,"Sam++ panic: index out of bounds\\n"); exit(1); }\nvoid panic_divzero_c(void){ fprintf(stderr,"Sam++ panic: division by zero\\n"); exit(1); }\ntypedef struct{ long long len,cap,data[]; } Vec;\nlong long vec_new_c(void){ Vec*v=mem_alloc_c(sizeof(Vec)+8*8); v->len=0; v->cap=8; return (long long)v; }\nlong long vec_push_c(long long vv,long long x){ Vec*v=(Vec*)vv; if(v->len>=v->cap){ Vec*n=mem_alloc_c(sizeof(Vec)+v->cap*16); n->len=v->len; n->cap=v->cap*2; memcpy(n->data,v->data,v->len*8); v=n; } v->data[v->len++]=x; return (long long)v; }\nlong long vec_get_c(long long vv,long long i){ Vec*v=(Vec*)vv; if(i<0||i>=v->len) panic_bounds_c(); return v->data[i]; }\nlong long vec_set_c(long long vv,long long i,long long x){ Vec*v=(Vec*)vv; if(i<0||i>=v->len) panic_bounds_c(); v->data[i]=x; return vv; }\nlong long vec_len_c(long long vv){ return ((Vec*)vv)->len; }\nlong long vec_pop_c(long long vv){ Vec*v=(Vec*)vv; if(!v->len) panic_bounds_c(); return v->data[--v->len]; }\ndouble math_sqrt_c(double x){ return sqrt(x); }\nlong long math_pow_c(long long a,long long b){ long long r=1; while(b-->0)r*=a; return r; }\nlong long math_abs_c(long long a){ return llabs(a); }\nstatic unsigned long long rs=88172645463325252ULL;\nlong long rand_int_c(long long n){ rs^=rs<<13; rs^=rs>>7; rs^=rs<<17; return n? (long long)(rs%(unsigned long long)n):0; }\nlong long now_ms_c(void){\n#ifdef _WIN32\n return GetTickCount64();\n#else\n struct timespec ts; clock_gettime(CLOCK_MONOTONIC,&ts); return ts.tv_sec*1000LL+ts.tv_nsec/1000000;\n#endif\n}\nlong long sleep_ms_c(long long ms){\n#ifdef _WIN32\n Sleep((DWORD)ms);\n#else\n usleep(ms*1000);\n#endif\n return 0; }\nlong long write_file_c(const char*p,const char*t){ FILE*f=fopen(p,"w"); if(!f)return 1; fputs(t,f); fclose(f); return 0; }\nstatic char file_buf[65536];\nconst char*read_file_c(const char*p){ FILE*f=fopen(p,"r"); if(!f){file_buf[0]=0;return file_buf;} size_t n=fread(file_buf,1,sizeof file_buf-1,f); file_buf[n]=0; fclose(f); return file_buf; }\nlong long append_file_c(const char*p,const char*t){ FILE*f=fopen(p,"a"); if(!f)return 1; fputs(t,f); fclose(f); return 0; }\nstatic char inbuf[4096]; const char*input_str_c(void){ if(!fgets(inbuf,sizeof inbuf,stdin))inbuf[0]=0; inbuf[strcspn(inbuf,"\\r\\n")]=0; return inbuf; }\nlong long str_eq_c(const char*a,const char*b){ return strcmp(a,b)==0; }\nlong long char_at_c(const char*s,long long i){ return (unsigned char)s[i]; }\nstatic char subbuf[4096]; const char*substr_c(const char*s,long long a,long long n){ snprintf(subbuf,sizeof subbuf,"%.*s",(int)n,s+a); return subbuf; }\nstatic char casebuf[4096];\nconst char*to_upper_c(const char*s){ int i; for(i=0;s[i]&&i<4095;i++)casebuf[i]=toupper((unsigned char)s[i]); casebuf[i]=0; return casebuf; }\nconst char*to_lower_c(const char*s){ int i; for(i=0;s[i]&&i<4095;i++)casebuf[i]=tolower((unsigned char)s[i]); casebuf[i]=0; return casebuf; }\nstatic char numbuf[32]; const char*to_str_c(long long n){ snprintf(numbuf,sizeof numbuf,"%lld",n); return numbuf; }\nlong long to_int_c(const char*s){ return atoll(s); }\nstatic int cmp_ll(const void*a,const void*b){ long long x=*(long long*)a,y=*(long long*)b; return (x>y)-(x<y); }\nlong long vec_sort_c(long long vv){ Vec*v=(Vec*)vv; qsort(v->data,v->len,8,cmp_ll); return vv; }\nlong long vec_reverse_c(long long vv){ Vec*v=(Vec*)vv; for(long long i=0,j=v->len-1;i<j;i++,j--){ long long t=v->data[i]; v->data[i]=v->data[j]; v->data[j]=t; } return vv; }\nlong long math_gcd_c(long long a,long long b){ while(b){ long long t=a%b; a=b; b=t; } return a; }\nlong long math_min_c(long long a,long long b){ return a<b?a:b; }\nlong long math_max_c(long long a,long long b){ return a>b?a:b; }\nlong long is_prime_c(long long n){ if(n<2)return 0; for(long long i=2;i*i<=n;i++) if(n%i==0)return 0; return 1; }\nlong long map_new_c(void){ return vec_new_c(); }\nlong long map_set_c(long long m,const char*k,long long val){ Vec*v=(Vec*)m; for(long long i=0;i<v->len;i+=2) if(strcmp((char*)v->data[i],k)==0){ v->data[i+1]=val; return m; } m=vec_push_c(m,(long long)k); return vec_push_c(m,val); }\nlong long map_get_c(long long m,const char*k){ Vec*v=(Vec*)m; for(long long i=0;i<v->len;i+=2) if(strcmp((char*)v->data[i],k)==0) return v->data[i+1]; return 0; }\nlong long map_has_c(long long m,const char*k){ Vec*v=(Vec*)m; for(long long i=0;i<v->len;i+=2) if(strcmp((char*)v->data[i],k)==0) return 1; return 0; }\n\n#include <math.h>\ntypedef struct{ long long len,cap,data[]; } DVec;\nlong long vec_new(void); long long vec_push_c(long long,long long);\nstatic DVec*dv(long long v){ return (DVec*)v; }\nlong long vec_sum_c(long long v){ long long s=0; for(long long i=0;i<dv(v)->len;i++)s+=dv(v)->data[i]; return s; }\ndouble vec_mean_c(long long v){ return dv(v)->len? (double)vec_sum_c(v)/dv(v)->len:0; }\ndouble vec_var_c(long long v){ double m=vec_mean_c(v),s=0; for(long long i=0;i<dv(v)->len;i++){ double d=dv(v)->data[i]-m; s+=d*d; } return dv(v)->len? s/dv(v)->len:0; }\ndouble vec_std_c(long long v){ return sqrt(vec_var_c(v)); }\nlong long vec_min_c(long long v){ long long m=dv(v)->data[0]; for(long long i=1;i<dv(v)->len;i++) if(dv(v)->data[i]<m)m=dv(v)->data[i]; return m; }\nlong long vec_max_c(long long v){ long long m=dv(v)->data[0]; for(long long i=1;i<dv(v)->len;i++) if(dv(v)->data[i]>m)m=dv(v)->data[i]; return m; }\nlong long dot_c(long long a,long long b){ long long s=0,n=dv(a)->len<dv(b)->len?dv(a)->len:dv(b)->len; for(long long i=0;i<n;i++)s+=dv(a)->data[i]*dv(b)->data[i]; return s; }\nlong long linspace_c(long long a,long long b,long long n){ long long v=vec_new_c(); for(long long i=0;i<n;i++) v=vec_push_c(v, n>1? a+(b-a)*i/(n-1):a); return v; }\nlong long csv_column_c(const char*path,long long col){ FILE*f=fopen(path,"r"); long long v=vec_new_c(); if(!f)return v; char line[4096]; int first=1; while(fgets(line,sizeof line,f)){ if(first){first=0; continue;} char*p=line; for(long long i=0;i<col;i++){ p=strchr(p,\',\'); if(!p)break; p++; } if(p) v=vec_push_c(v,atoll(p)); } fclose(f); return v; }\nlong long plot_ascii_c(long long v){ long long mx=vec_max_c(v); for(long long i=0;i<dv(v)->len;i++){ printf("%4lld |",dv(v)->data[i]); int bars=mx? (int)(dv(v)->data[i]*40/mx):0; for(int j=0;j<bars;j++)putchar(\'#\'); putchar(\'\\n\'); } return 0; }\nlong long svg_plot_c(const char*path,long long v){ FILE*f=fopen(path,"w"); if(!f)return 1; long long mx=vec_max_c(v); fprintf(f,"<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'640\' height=\'400\'><rect width=\'640\' height=\'400\' fill=\'#111\'/><polyline fill=\'none\' stroke=\'#4ade80\' stroke-width=\'3\' points=\'"); for(long long i=0;i<dv(v)->len;i++){ double x=dv(v)->len>1? 20+600.0*i/(dv(v)->len-1):320; double y=mx? 380-340.0*dv(v)->data[i]/mx:380; fprintf(f,"%.1f,%.1f ",x,y); } fprintf(f,"\'/></svg>"); fclose(f); return 0; }\n/* Linear regression y = slope*x + intercept, values x1000 as int */\nstatic double lr_slope, lr_intercept;\nlong long linreg_fit_c(long long xs,long long ys){ double mx=vec_mean_c(xs),my=vec_mean_c(ys),num=0,den=0; long long n=dv(xs)->len<dv(ys)->len?dv(xs)->len:dv(ys)->len; for(long long i=0;i<n;i++){ num+=(dv(xs)->data[i]-mx)*(dv(ys)->data[i]-my); den+=(dv(xs)->data[i]-mx)*(dv(xs)->data[i]-mx); } lr_slope=den?num/den:0; lr_intercept=my-lr_slope*mx; return 0; }\ndouble linreg_slope_c(void){ return lr_slope; }\ndouble linreg_intercept_c(void){ return lr_intercept; }\ndouble linreg_predict_c(long long x){ return lr_slope*x+lr_intercept; }\n/* K-means 1D, returns labels vec */\nlong long kmeans_c(long long v,long long k){ long long n=dv(v)->len; double*c=malloc(k*8); for(long long i=0;i<k;i++)c[i]=dv(v)->data[n*i/k]; long long labels=vec_new_c(); for(long long i=0;i<n;i++)labels=vec_push_c(labels,0); for(int it=0;it<100;it++){ double*sum=calloc(k,8); long long*cnt=calloc(k,8); for(long long i=0;i<n;i++){ long long best=0; double bd=1e300; for(long long j=0;j<k;j++){ double d=fabs(dv(v)->data[i]-c[j]); if(d<bd){bd=d;best=j;} } dv(labels)->data[i]=best; sum[best]+=dv(v)->data[i]; cnt[best]++; } for(long long j=0;j<k;j++) if(cnt[j])c[j]=sum[j]/cnt[j]; free(sum); free(cnt); } free(c); return labels; }\n/* Tiny MLP 2-8-1 trained on XOR-style data given as vecs, returns accuracy x100 */\nstatic double sig(double x){ return 1/(1+exp(-x)); }\nlong long mlp_xor_c(long long epochs){ double w1[2][8],b1[8],w2[8],b2=0; unsigned long long s=12345; for(int i=0;i<2;i++)for(int j=0;j<8;j++){ s=s*6364136223846793005ULL+1; w1[i][j]=((s>>33)%2000)/1000.0-1; } for(int j=0;j<8;j++){ b1[j]=0; s=s*6364136223846793005ULL+1; w2[j]=((s>>33)%2000)/1000.0-1; } double X[4][2]={{0,0},{0,1},{1,0},{1,1}},Y[4]={0,1,1,0}; for(long long e=0;e<epochs;e++)for(int n=0;n<4;n++){ double h[8]; for(int j=0;j<8;j++)h[j]=sig(X[n][0]*w1[0][j]+X[n][1]*w1[1][j]+b1[j]); double z=b2; for(int j=0;j<8;j++)z+=h[j]*w2[j]; double o=sig(z),d=(o-Y[n])*o*(1-o); for(int j=0;j<8;j++){ double dh=d*w2[j]*h[j]*(1-h[j]); w2[j]-=0.5*d*h[j]; w1[0][j]-=0.5*dh*X[n][0]; w1[1][j]-=0.5*dh*X[n][1]; b1[j]-=0.5*dh; } b2-=0.5*d; } int ok=0; for(int n=0;n<4;n++){ double h[8]; for(int j=0;j<8;j++)h[j]=sig(X[n][0]*w1[0][j]+X[n][1]*w1[1][j]+b1[j]); double z=b2; for(int j=0;j<8;j++)z+=h[j]*w2[j]; if((sig(z)>0.5)==(Y[n]>0.5))ok++; } return ok*25; }\n\n/* Batch1: Python/Haskell/C# style collections + strings */\nlong long vec_contains_c(long long v,long long x){ for(long long i=0;i<dv(v)->len;i++) if(dv(v)->data[i]==x) return 1; return 0; }\nlong long vec_index_c(long long v,long long x){ for(long long i=0;i<dv(v)->len;i++) if(dv(v)->data[i]==x) return i; return -1; }\nlong long vec_count_c(long long v,long long x){ long long c=0; for(long long i=0;i<dv(v)->len;i++) if(dv(v)->data[i]==x)c++; return c; }\nlong long vec_slice_c(long long v,long long a,long long b){ if(a<0)a=0; if(b>dv(v)->len)b=dv(v)->len; long long r=vec_new_c(); for(long long i=a;i<b;i++) r=vec_push_c(r,dv(v)->data[i]); return r; }\nlong long vec_concat_c(long long a,long long b){ long long r=vec_new_c(); for(long long i=0;i<dv(a)->len;i++)r=vec_push_c(r,dv(a)->data[i]); for(long long i=0;i<dv(b)->len;i++)r=vec_push_c(r,dv(b)->data[i]); return r; }\nlong long range_vec_c(long long a,long long b){ long long r=vec_new_c(); for(long long i=a;i<b;i++)r=vec_push_c(r,i); return r; }\nlong long set_from_c(long long v){ long long r=vec_new_c(); for(long long i=0;i<dv(v)->len;i++) if(!vec_contains_c(r,dv(v)->data[i])) r=vec_push_c(r,dv(v)->data[i]); return r; }\nlong long set_union_c(long long a,long long b){ return set_from_c(vec_concat_c(a,b)); }\nlong long set_intersect_c(long long a,long long b){ long long r=vec_new_c(); for(long long i=0;i<dv(a)->len;i++) if(vec_contains_c(b,dv(a)->data[i])&&!vec_contains_c(r,dv(a)->data[i])) r=vec_push_c(r,dv(a)->data[i]); return r; }\nlong long set_diff_c(long long a,long long b){ long long r=vec_new_c(); for(long long i=0;i<dv(a)->len;i++) if(!vec_contains_c(b,dv(a)->data[i])) r=vec_push_c(r,dv(a)->data[i]); return r; }\nstatic long long apply_op(long long x,long long op){ switch(op){case 1:return x*x;case 2:return x*2;case 3:return -x;case 4:return x+1;case 5:return x<0?-x:x;case 6:return x*x*x;default:return x;} }\nlong long vec_map_c(long long v,long long op){ long long r=vec_new_c(); for(long long i=0;i<dv(v)->len;i++)r=vec_push_c(r,apply_op(dv(v)->data[i],op)); return r; }\nlong long vec_filter_c(long long v,long long op,long long x){ long long r=vec_new_c(); for(long long i=0;i<dv(v)->len;i++){ long long e=dv(v)->data[i],keep=0; switch(op){case 1:keep=e>x;break;case 2:keep=e<x;break;case 3:keep=e%2==0;break;case 4:keep=e%2!=0;break;case 5:keep=e!=x;break;case 6:keep=e==x;break;} if(keep)r=vec_push_c(r,e);} return r; }\nlong long vec_reduce_c(long long v,long long op){ if(op==2){ long long p=1; for(long long i=0;i<dv(v)->len;i++)p*=dv(v)->data[i]; return p; } return vec_sum_c(v); }\nlong long str_contains_c(const char*s,const char*sub){ return strstr(s,sub)!=NULL; }\nlong long starts_with_c(const char*s,const char*pre){ return strncmp(s,pre,strlen(pre))==0; }\nlong long ends_with_c(const char*s,const char*suf){ size_t a=strlen(s),b=strlen(suf); return a>=b&&strcmp(s+a-b,suf)==0; }\nstatic char rep_buf[8192];\nconst char*str_replace_c(const char*s,const char*from,const char*to){ rep_buf[0]=0; const char*p=s; size_t fl=strlen(from); if(!fl){ snprintf(rep_buf,sizeof rep_buf,"%s",s); return rep_buf; } while(1){ const char*q=strstr(p,from); if(!q){ strncat(rep_buf,p,sizeof rep_buf-strlen(rep_buf)-1); break; } strncat(rep_buf,p,q-p); strncat(rep_buf,to,sizeof rep_buf-strlen(rep_buf)-1); p=q+fl; } return rep_buf; }\nstatic char trim_buf[4096];\nconst char*str_trim_c(const char*s){ while(*s==\' \'||*s==\'\\t\'||*s==\'\\n\')s++; snprintf(trim_buf,sizeof trim_buf,"%s",s); size_t n=strlen(trim_buf); while(n&&(trim_buf[n-1]==\' \'||trim_buf[n-1]==\'\\t\'||trim_buf[n-1]==\'\\n\'))trim_buf[--n]=0; return trim_buf; }\nstatic char repeat_buf[8192];\nconst char*str_repeat_c(const char*s,long long n){ repeat_buf[0]=0; for(long long i=0;i<n;i++) strncat(repeat_buf,s,sizeof repeat_buf-strlen(repeat_buf)-1); return repeat_buf; }\nlong long split_count_c(const char*s,const char*sep){ if(!*s)return 0; long long c=1; const char*p=s; while((p=strstr(p,sep))){c++;p+=strlen(sep);} return c; }\nstatic char split_buf[4096];\nconst char*split_get_c(const char*s,const char*sep,long long idx){ const char*p=s; for(long long i=0;i<idx;i++){ p=strstr(p,sep); if(!p){split_buf[0]=0;return split_buf;} p+=strlen(sep);} const char*q=strstr(p,sep); snprintf(split_buf,sizeof split_buf,"%.*s",(int)(q?q-p:(long long)strlen(p)),p); return split_buf; }\nstatic char join_buf[8192];\nconst char*join_vec_c(long long v,const char*sep){ join_buf[0]=0; for(long long i=0;i<dv(v)->len;i++){ char tmp[32]; snprintf(tmp,sizeof tmp,"%lld",dv(v)->data[i]); if(i)strncat(join_buf,sep,sizeof join_buf-strlen(join_buf)-1); strncat(join_buf,tmp,sizeof join_buf-strlen(join_buf)-1);} return join_buf; }\nstatic char json_buf[8192];\nconst char*map_to_json_c(long long m){ strcpy(json_buf,"{"); for(long long i=0;i<dv(m)->len;i+=2){ char tmp[512]; snprintf(tmp,sizeof tmp,"%s\\"%s\\": %lld",i?", ":"",(char*)dv(m)->data[i],dv(m)->data[i+1]); strncat(json_buf,tmp,sizeof json_buf-strlen(json_buf)-1);} strncat(json_buf,"}",sizeof json_buf-strlen(json_buf)-1); return json_buf; }\nlong long json_get_int_c(const char*json,const char*key){ char pat[256]; snprintf(pat,sizeof pat,"\\"%s\\"",key); const char*p=strstr(json,pat); if(!p)return 0; p=strchr(p,\':\'); return p?atoll(p+1):0; }\nstatic int match_here(const char*s,const char*p){ if(!*p)return !*s; if(p[1]==\'*\'){ for(long long i=0;;i++){ if(match_here(s+i,p+2))return 1; if(s[i]!=p[0]&&p[0]!=\'.\')return 0; if(!s[i])return 0; } } if(*s&&(*p==\'.\'||*p==*s))return match_here(s+1,p+1); return 0; }\nlong long regex_match_c(const char*s,const char*pat){ return match_here(s,pat); }\n\n/* Batch2: R/Julia stats + matrix + more ML */\nstatic int cmp_d(const void*a,const void*b){ long long x=*(long long*)a,y=*(long long*)b; return (x>y)-(x<y); }\nstatic long long*sorted_copy(long long v){ long long n=dv(v)->len; long long*c=malloc(n*8); memcpy(c,dv(v)->data,n*8); qsort(c,n,8,cmp_d); return c; }\ndouble vec_median_c(long long v){ long long n=dv(v)->len; if(!n)return 0; long long*c=sorted_copy(v); double r=n%2?c[n/2]:(c[n/2-1]+c[n/2])/2.0; free(c); return r; }\nlong long vec_mode_c(long long v){ long long best=dv(v)->data[0],bc=0; for(long long i=0;i<dv(v)->len;i++){ long long c=vec_count_c(v,dv(v)->data[i]); if(c>bc){bc=c;best=dv(v)->data[i];} } return best; }\ndouble vec_percentile_c(long long v,long long p){ long long n=dv(v)->len; if(!n)return 0; long long*c=sorted_copy(v); double idx=(n-1)*p/100.0; long long lo=(long long)idx; double r=lo+1<n?c[lo]+(idx-lo)*(c[lo+1]-c[lo]):c[lo]; free(c); return r; }\ndouble correlation_c(long long a,long long b){ double ma=vec_mean_c(a),mb=vec_mean_c(b),num=0,da=0,db=0; long long n=dv(a)->len<dv(b)->len?dv(a)->len:dv(b)->len; for(long long i=0;i<n;i++){ num+=(dv(a)->data[i]-ma)*(dv(b)->data[i]-mb); da+=(dv(a)->data[i]-ma)*(dv(a)->data[i]-ma); db+=(dv(b)->data[i]-mb)*(dv(b)->data[i]-mb);} return da&&db?num/sqrt(da*db):0; }\nlong long vec_normalize_c(long long v){ long long mn=vec_min_c(v),mx=vec_max_c(v); long long r=vec_new_c(); for(long long i=0;i<dv(v)->len;i++) r=vec_push_c(r,mx>mn?(dv(v)->data[i]-mn)*1000/(mx-mn):0); return r; }\nlong long mat_mul_c(long long a,long long b,long long n){ long long r=vec_new_c(); for(long long i=0;i<n;i++)for(long long j=0;j<n;j++){ long long s=0; for(long long k=0;k<n;k++)s+=dv(a)->data[i*n+k]*dv(b)->data[k*n+j]; r=vec_push_c(r,s);} return r; }\nlong long mat_transpose_c(long long a,long long n){ long long r=vec_new_c(); for(long long i=0;i<n;i++)for(long long j=0;j<n;j++)r=vec_push_c(r,dv(a)->data[j*n+i]); return r; }\nlong long mat_vec_mul_c(long long a,long long x,long long n){ long long r=vec_new_c(); for(long long i=0;i<n;i++){ long long s=0; for(long long j=0;j<n;j++)s+=dv(a)->data[i*n+j]*dv(x)->data[j]; r=vec_push_c(r,s);} return r; }\nlong long knn_predict_c(long long xs,long long ys,long long x,long long k){ long long n=dv(xs)->len; long long*idx=malloc(n*8); for(long long i=0;i<n;i++)idx[i]=i; for(long long i=0;i<n;i++)for(long long j=i+1;j<n;j++) if(llabs(dv(xs)->data[idx[j]]-x)<llabs(dv(xs)->data[idx[i]]-x)){ long long t=idx[i];idx[i]=idx[j];idx[j]=t; } long long votes0=0,votes1=0; for(long long i=0;i<k&&i<n;i++){ if(dv(ys)->data[idx[i]])votes1++; else votes0++; } free(idx); return votes1>votes0?1:0; }\nstatic long long stump_t; static long long stump_dir;\nlong long stump_fit_c(long long xs,long long ys){ long long best=-1; for(long long i=0;i<dv(xs)->len;i++){ for(int dir=0;dir<2;dir++){ long long ok=0; for(long long j=0;j<dv(xs)->len;j++){ long long pred=dir?(dv(xs)->data[j]>dv(xs)->data[i]):(dv(xs)->data[j]<=dv(xs)->data[i]); if(pred==dv(ys)->data[j])ok++; } if(ok>best){best=ok;stump_t=dv(xs)->data[i];stump_dir=dir;} } } return best*100/dv(xs)->len; }\nlong long stump_predict_c(long long x){ return stump_dir?(x>stump_t):(x<=stump_t); }\ndouble accuracy_c(long long pred,long long actual){ long long n=dv(pred)->len<dv(actual)->len?dv(pred)->len:dv(actual)->len,ok=0; for(long long i=0;i<n;i++) if(dv(pred)->data[i]==dv(actual)->data[i])ok++; return n?100.0*ok/n:0; }\ndouble grad_descent_c(long long epochs){ double x=10; for(long long i=0;i<epochs;i++) x-=0.1*2*(x-3); return x; }\nstatic double log_w,log_b;\nlong long logistic_fit_c(long long xs,long long ys){ log_w=0;log_b=0; for(int e=0;e<1000;e++)for(long long i=0;i<dv(xs)->len;i++){ double p=1/(1+exp(-(log_w*dv(xs)->data[i]+log_b))); double d=p-dv(ys)->data[i]; log_w-=0.01*d*dv(xs)->data[i]; log_b-=0.01*d; } return 0; }\ndouble logistic_predict_c(long long x){ return 1/(1+exp(-(log_w*x+log_b))); }\nlong long shuffle_vec_c(long long v,long long seed){ long long r=vec_new_c(); for(long long i=0;i<dv(v)->len;i++)r=vec_push_c(r,dv(v)->data[i]); unsigned long long s=seed+1; for(long long i=dv(r)->len-1;i>0;i--){ s=s*6364136223846793005ULL+1; long long j=(s>>33)%(i+1); long long t=dv(r)->data[i];dv(r)->data[i]=dv(r)->data[j];dv(r)->data[j]=t; } return r; }\n\n/* Batch3: Rust Result, Go defer-ish helpers, JS JSON/time/http, SQL-ish, threads */\n#include <pthread.h>\nlong long clamp_c(long long x,long long lo,long long hi){ return x<lo?lo:x>hi?hi:x; }\nlong long sign_c(long long x){ return (x>0)-(x<0); }\nlong long factorial_c(long long n){ long long r=1; for(long long i=2;i<=n;i++)r*=i; return r; }\nlong long fib_fast_c(long long n){ long long a=0,b=1; for(long long i=0;i<n;i++){ long long t=a+b;a=b;b=t; } return a; }\nlong long sieve_count_c(long long n){ char*c=calloc(n+1,1); long long cnt=0; for(long long i=2;i<=n;i++) if(!c[i]){cnt++; for(long long j=i*i;j<=n;j+=i)c[j]=1;} free(c); return cnt; }\nlong long binary_search_c(long long v,long long x){ long long lo=0,hi=dv(v)->len-1; while(lo<=hi){ long long mid=(lo+hi)/2; if(dv(v)->data[mid]==x)return mid; if(dv(v)->data[mid]<x)lo=mid+1; else hi=mid-1; } return -1; }\nlong long hash_str_c(const char*s){ unsigned long long h=1469598103934665603ULL; while(*s){ h^=(unsigned char)*s++; h*=1099511628211ULL; } return (long long)(h%1000000007); }\nlong long rand_range_c(long long lo,long long hi){ static unsigned long long s=88172645463325252ULL; s^=s<<13;s^=s>>7;s^=s<<17; return hi>lo?lo+(long long)(s%(unsigned long long)(hi-lo)):lo; }\n/* Result encoded: ok = value*2, err = value*2+1 (small ints) */\nlong long ok_val_c(long long x){ return x*2; }\nlong long err_val_c(long long x){ return x*2+1; }\nlong long is_ok_c(long long r){ return (r&1)==0; }\nlong long unwrap_c(long long r){ return r/2; }\nlong long try_div_c(long long a,long long b){ return b==0?err_val_c(1):ok_val_c(a/b); }\nlong long assert_eq_c(long long a,long long b){ if(a!=b){ fprintf(stderr,"Sam++ assert failed: %lld != %lld\\n",a,b); exit(1);} return 1; }\nstatic char date_buf[64];\nconst char*date_now_c(void){ time_t t=time(NULL); struct tm*tm=localtime(&t); strftime(date_buf,sizeof date_buf,"%Y-%m-%d %H:%M:%S",tm); return date_buf; }\nconst char*env_get_c(const char*name){ const char*v=getenv(name); return v?v:""; }\nstatic char http_buf[65536];\nconst char*http_get_c(const char*url){\n#ifdef _WIN32\n char cmd[1024]; snprintf(cmd,sizeof cmd,"curl -s \\"%s\\"",url); FILE*f=_popen(cmd,"r");\n#else\n char cmd[1024]; snprintf(cmd,sizeof cmd,"curl -s \'%s\'",url); FILE*f=popen(cmd,"r");\n#endif\n if(!f){http_buf[0]=0;return http_buf;} size_t n=fread(http_buf,1,sizeof http_buf-1,f); http_buf[n]=0;\n#ifdef _WIN32\n _pclose(f);\n#else\n pclose(f);\n#endif\n return http_buf; }\nstatic char b64_buf[8192];\nconst char*base64_encode_c(const char*s){ static const char*T="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"; size_t n=strlen(s); size_t o=0; for(size_t i=0;i<n;i+=3){ int a=s[i],b=i+1<n?s[i+1]:0,c=i+2<n?s[i+2]:0; b64_buf[o++]=T[a>>2]; b64_buf[o++]=T[((a&3)<<4)|(b>>4)]; b64_buf[o++]=i+1<n?T[((b&15)<<2)|(c>>6)]:\'=\'; b64_buf[o++]=i+2<n?T[c&63]:\'=\'; } b64_buf[o]=0; return b64_buf; }\nstatic char url_buf[8192];\nconst char*url_encode_c(const char*s){ size_t o=0; for(size_t i=0;s[i]&&o<sizeof url_buf-4;i++){ unsigned char c=s[i]; if(isalnum(c)||c==\'-\'||c==\'_\'||c==\'.\')url_buf[o++]=c; else o+=snprintf(url_buf+o,4,"%%%02X",c); } url_buf[o]=0; return url_buf; }\ntypedef struct{ long long v; long long lo,hi,sum; } PSum;\nstatic void*psum_run(void*arg){ PSum*p=arg; long long s=0; for(long long i=p->lo;i<p->hi;i++)s+=dv(p->v)->data[i]; p->sum=s; return NULL; }\nlong long parallel_sum_c(long long v,long long threads){ if(threads<1)threads=1; if(threads>16)threads=16; pthread_t th[16]; PSum parts[16]; long long n=dv(v)->len; for(long long i=0;i<threads;i++){ parts[i].v=v; parts[i].lo=n*i/threads; parts[i].hi=n*(i+1)/threads; parts[i].sum=0; pthread_create(&th[i],NULL,psum_run,&parts[i]); } long long total=0; for(long long i=0;i<threads;i++){ pthread_join(th[i],NULL); total+=parts[i].sum; } return total; }\nlong long group_count_c(long long v,long long x){ return vec_count_c(v,x); }\n'
+WINDOWS_THUNKS = '.intel_syntax noprefix\n.text\n.globl mem_alloc\nmem_alloc:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call mem_alloc_c\n    leave\n    ret\n.globl print_int\nprint_int:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_int_c\n    leave\n    ret\n.globl print_int_nl\nprint_int_nl:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_int_nl_c\n    leave\n    ret\n.globl print_str\nprint_str:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_str_c\n    leave\n    ret\n.globl print_str_nl\nprint_str_nl:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_str_nl_c\n    leave\n    ret\n.globl print_newline\nprint_newline:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_newline_c\n    leave\n    ret\n.globl print_float_nl\nprint_float_nl:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call print_float_nl_c\n    leave\n    ret\n.globl str_len\nstr_len:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call str_len_c\n    leave\n    ret\n.globl str_concat\nstr_concat:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call str_concat_c\n    leave\n    ret\n.globl read_int\nread_int:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call read_int_c\n    leave\n    ret\n.globl panic_bounds\npanic_bounds:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call panic_bounds_c\n    leave\n    ret\n.globl panic_divzero\npanic_divzero:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call panic_divzero_c\n    leave\n    ret\n.globl vec_new\nvec_new:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_new_c\n    leave\n    ret\n.globl vec_push\nvec_push:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_push_c\n    leave\n    ret\n.globl vec_get\nvec_get:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_get_c\n    leave\n    ret\n.globl vec_set\nvec_set:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_set_c\n    leave\n    ret\n.globl vec_len\nvec_len:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_len_c\n    leave\n    ret\n.globl vec_pop\nvec_pop:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_pop_c\n    leave\n    ret\n.globl math_sqrt\nmath_sqrt:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_sqrt_c\n    leave\n    ret\n.globl math_pow\nmath_pow:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_pow_c\n    leave\n    ret\n.globl math_abs\nmath_abs:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_abs_c\n    leave\n    ret\n.globl rand_int\nrand_int:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call rand_int_c\n    leave\n    ret\n.globl now_ms\nnow_ms:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call now_ms_c\n    leave\n    ret\n.globl sleep_ms\nsleep_ms:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call sleep_ms_c\n    leave\n    ret\n.globl write_file\nwrite_file:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call write_file_c\n    leave\n    ret\n.globl read_file\nread_file:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call read_file_c\n    leave\n    ret\n.globl append_file\nappend_file:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call append_file_c\n    leave\n    ret\n.globl input_str\ninput_str:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call input_str_c\n    leave\n    ret\n.globl str_eq\nstr_eq:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call str_eq_c\n    leave\n    ret\n.globl char_at\nchar_at:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call char_at_c\n    leave\n    ret\n.globl substr\nsubstr:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call substr_c\n    leave\n    ret\n.globl to_upper\nto_upper:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call to_upper_c\n    leave\n    ret\n.globl to_lower\nto_lower:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call to_lower_c\n    leave\n    ret\n.globl to_str\nto_str:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call to_str_c\n    leave\n    ret\n.globl to_int\nto_int:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call to_int_c\n    leave\n    ret\n.globl vec_sort\nvec_sort:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_sort_c\n    leave\n    ret\n.globl vec_reverse\nvec_reverse:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_reverse_c\n    leave\n    ret\n.globl math_gcd\nmath_gcd:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_gcd_c\n    leave\n    ret\n.globl math_min\nmath_min:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_min_c\n    leave\n    ret\n.globl math_max\nmath_max:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call math_max_c\n    leave\n    ret\n.globl is_prime\nis_prime:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call is_prime_c\n    leave\n    ret\n.globl map_new\nmap_new:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call map_new_c\n    leave\n    ret\n.globl map_set\nmap_set:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call map_set_c\n    leave\n    ret\n.globl map_get\nmap_get:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call map_get_c\n    leave\n    ret\n.globl map_has\nmap_has:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call map_has_c\n    leave\n    ret\n.globl vec_sum\nvec_sum:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_sum_c\n    leave\n    ret\n.globl vec_mean\nvec_mean:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_mean_c\n    leave\n    ret\n.globl vec_var\nvec_var:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_var_c\n    leave\n    ret\n.globl vec_std\nvec_std:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_std_c\n    leave\n    ret\n.globl vec_min\nvec_min:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_min_c\n    leave\n    ret\n.globl vec_max\nvec_max:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_max_c\n    leave\n    ret\n.globl dot\ndot:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call dot_c\n    leave\n    ret\n.globl linspace\nlinspace:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call linspace_c\n    leave\n    ret\n.globl csv_column\ncsv_column:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call csv_column_c\n    leave\n    ret\n.globl plot_ascii\nplot_ascii:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call plot_ascii_c\n    leave\n    ret\n.globl svg_plot\nsvg_plot:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call svg_plot_c\n    leave\n    ret\n.globl linreg_fit\nlinreg_fit:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call linreg_fit_c\n    leave\n    ret\n.globl linreg_slope\nlinreg_slope:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call linreg_slope_c\n    leave\n    ret\n.globl linreg_intercept\nlinreg_intercept:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call linreg_intercept_c\n    leave\n    ret\n.globl linreg_predict\nlinreg_predict:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call linreg_predict_c\n    leave\n    ret\n.globl kmeans\nkmeans:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call kmeans_c\n    leave\n    ret\n.globl mlp_xor\nmlp_xor:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call mlp_xor_c\n    leave\n    ret\n.globl vec_contains\nvec_contains:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_contains_c\n    leave\n    ret\n.globl vec_index\nvec_index:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_index_c\n    leave\n    ret\n.globl vec_count\nvec_count:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_count_c\n    leave\n    ret\n.globl vec_slice\nvec_slice:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_slice_c\n    leave\n    ret\n.globl vec_concat\nvec_concat:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_concat_c\n    leave\n    ret\n.globl range_vec\nrange_vec:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call range_vec_c\n    leave\n    ret\n.globl set_from\nset_from:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call set_from_c\n    leave\n    ret\n.globl set_union\nset_union:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call set_union_c\n    leave\n    ret\n.globl set_intersect\nset_intersect:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call set_intersect_c\n    leave\n    ret\n.globl set_diff\nset_diff:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call set_diff_c\n    leave\n    ret\n.globl vec_map\nvec_map:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_map_c\n    leave\n    ret\n.globl vec_filter\nvec_filter:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_filter_c\n    leave\n    ret\n.globl vec_reduce\nvec_reduce:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_reduce_c\n    leave\n    ret\n.globl str_contains\nstr_contains:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call str_contains_c\n    leave\n    ret\n.globl starts_with\nstarts_with:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call starts_with_c\n    leave\n    ret\n.globl ends_with\nends_with:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call ends_with_c\n    leave\n    ret\n.globl str_replace\nstr_replace:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call str_replace_c\n    leave\n    ret\n.globl str_trim\nstr_trim:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call str_trim_c\n    leave\n    ret\n.globl str_repeat\nstr_repeat:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call str_repeat_c\n    leave\n    ret\n.globl split_count\nsplit_count:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call split_count_c\n    leave\n    ret\n.globl split_get\nsplit_get:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call split_get_c\n    leave\n    ret\n.globl join_vec\njoin_vec:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call join_vec_c\n    leave\n    ret\n.globl map_to_json\nmap_to_json:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call map_to_json_c\n    leave\n    ret\n.globl json_get_int\njson_get_int:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call json_get_int_c\n    leave\n    ret\n.globl regex_match\nregex_match:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call regex_match_c\n    leave\n    ret\n.globl vec_median\nvec_median:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_median_c\n    movq rax, xmm0\n    leave\n    ret\n.globl vec_mode\nvec_mode:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_mode_c\n    leave\n    ret\n.globl vec_percentile\nvec_percentile:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_percentile_c\n    movq rax, xmm0\n    leave\n    ret\n.globl correlation\ncorrelation:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call correlation_c\n    movq rax, xmm0\n    leave\n    ret\n.globl vec_normalize\nvec_normalize:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call vec_normalize_c\n    leave\n    ret\n.globl mat_mul\nmat_mul:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call mat_mul_c\n    leave\n    ret\n.globl mat_transpose\nmat_transpose:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call mat_transpose_c\n    leave\n    ret\n.globl mat_vec_mul\nmat_vec_mul:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call mat_vec_mul_c\n    leave\n    ret\n.globl knn_predict\nknn_predict:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call knn_predict_c\n    leave\n    ret\n.globl stump_fit\nstump_fit:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call stump_fit_c\n    leave\n    ret\n.globl stump_predict\nstump_predict:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call stump_predict_c\n    leave\n    ret\n.globl accuracy\naccuracy:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call accuracy_c\n    movq rax, xmm0\n    leave\n    ret\n.globl grad_descent\ngrad_descent:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call grad_descent_c\n    movq rax, xmm0\n    leave\n    ret\n.globl logistic_fit\nlogistic_fit:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call logistic_fit_c\n    leave\n    ret\n.globl logistic_predict\nlogistic_predict:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call logistic_predict_c\n    movq rax, xmm0\n    leave\n    ret\n.globl shuffle_vec\nshuffle_vec:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call shuffle_vec_c\n    leave\n    ret\n.globl clamp\nclamp:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call clamp_c\n    leave\n    ret\n.globl sign\nsign:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call sign_c\n    leave\n    ret\n.globl factorial\nfactorial:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call factorial_c\n    leave\n    ret\n.globl fib_fast\nfib_fast:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call fib_fast_c\n    leave\n    ret\n.globl sieve_count\nsieve_count:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call sieve_count_c\n    leave\n    ret\n.globl binary_search\nbinary_search:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call binary_search_c\n    leave\n    ret\n.globl hash_str\nhash_str:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call hash_str_c\n    leave\n    ret\n.globl rand_range\nrand_range:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call rand_range_c\n    leave\n    ret\n.globl ok_val\nok_val:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call ok_val_c\n    leave\n    ret\n.globl err_val\nerr_val:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call err_val_c\n    leave\n    ret\n.globl is_ok\nis_ok:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call is_ok_c\n    leave\n    ret\n.globl unwrap\nunwrap:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call unwrap_c\n    leave\n    ret\n.globl try_div\ntry_div:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call try_div_c\n    leave\n    ret\n.globl assert_eq\nassert_eq:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call assert_eq_c\n    leave\n    ret\n.globl date_now\ndate_now:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call date_now_c\n    leave\n    ret\n.globl env_get\nenv_get:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call env_get_c\n    leave\n    ret\n.globl http_get\nhttp_get:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call http_get_c\n    leave\n    ret\n.globl base64_encode\nbase64_encode:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call base64_encode_c\n    leave\n    ret\n.globl url_encode\nurl_encode:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call url_encode_c\n    leave\n    ret\n.globl parallel_sum\nparallel_sum:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call parallel_sum_c\n    leave\n    ret\n.globl group_count\ngroup_count:\n    push rbp\n    mov rbp, rsp\n    and rsp, -16\n    sub rsp, 32\n    mov r9, rcx\n    mov r8, rdx\n    mov rdx, rsi\n    mov rcx, rdi\n    call group_count_c\n    leave\n    ret\n'
 
 
 class CompileError(Exception):
@@ -1009,7 +1515,7 @@ class CodeGen:
             raise CompileError('expected ) in call')
         builtins = {'vec': ('vec_new', 'vec', 0), 'push': ('vec_push', 'vec', 2),
                     'get': ('vec_get', 'int', 2), 'set': ('vec_set', 'vec', 3),
-                    'len': ('vec_len', 'int', 1), 'pop': ('vec_pop', 'int', 1), 'sqrt': ('math_sqrt', 'float', 1), 'pow': ('math_pow', 'int', 2), 'abs': ('math_abs', 'int', 1), 'random': ('rand_int', 'int', 1), 'now': ('now_ms', 'int', 0), 'sleep': ('sleep_ms', 'int', 1), 'slen': ('str_len', 'int', 1), 'write_file': ('write_file', 'int', 2), 'read_file': ('read_file', 'str', 1), 'append_file': ('append_file', 'int', 2), 'str_eq': ('str_eq', 'int', 2), 'char_at': ('char_at', 'int', 2), 'substr': ('substr', 'str', 3), 'upper': ('to_upper', 'str', 1), 'lower': ('to_lower', 'str', 1), 'to_str': ('to_str', 'str', 1), 'to_int': ('to_int', 'int', 1), 'sort': ('vec_sort', 'vec', 1), 'reverse': ('vec_reverse', 'vec', 1), 'gcd': ('math_gcd', 'int', 2), 'min': ('math_min', 'int', 2), 'max': ('math_max', 'int', 2), 'is_prime': ('is_prime', 'int', 1), 'map': ('map_new', 'vec', 0), 'map_set': ('map_set', 'vec', 3), 'map_get': ('map_get', 'int', 2), 'map_has': ('map_has', 'int', 2), 'vec_sum': ('vec_sum', 'int', 1), 'vec_mean': ('vec_mean', 'float', 1), 'vec_var': ('vec_var', 'float', 1), 'vec_std': ('vec_std', 'float', 1), 'vec_min': ('vec_min', 'int', 1), 'vec_max': ('vec_max', 'int', 1), 'dot': ('dot', 'int', 2), 'linspace': ('linspace', 'vec', 3), 'csv_column': ('csv_column', 'vec', 2), 'plot_ascii': ('plot_ascii', 'int', 1), 'svg_plot': ('svg_plot', 'int', 2), 'linreg_fit': ('linreg_fit', 'int', 2), 'linreg_slope': ('linreg_slope', 'float', 0), 'linreg_intercept': ('linreg_intercept', 'float', 0), 'linreg_predict': ('linreg_predict', 'float', 1), 'kmeans': ('kmeans', 'vec', 2), 'mlp_xor': ('mlp_xor', 'int', 1)}
+                    'len': ('vec_len', 'int', 1), 'pop': ('vec_pop', 'int', 1), 'sqrt': ('math_sqrt', 'float', 1), 'pow': ('math_pow', 'int', 2), 'abs': ('math_abs', 'int', 1), 'random': ('rand_int', 'int', 1), 'now': ('now_ms', 'int', 0), 'sleep': ('sleep_ms', 'int', 1), 'slen': ('str_len', 'int', 1), 'write_file': ('write_file', 'int', 2), 'read_file': ('read_file', 'str', 1), 'append_file': ('append_file', 'int', 2), 'str_eq': ('str_eq', 'int', 2), 'char_at': ('char_at', 'int', 2), 'substr': ('substr', 'str', 3), 'upper': ('to_upper', 'str', 1), 'lower': ('to_lower', 'str', 1), 'to_str': ('to_str', 'str', 1), 'to_int': ('to_int', 'int', 1), 'sort': ('vec_sort', 'vec', 1), 'reverse': ('vec_reverse', 'vec', 1), 'gcd': ('math_gcd', 'int', 2), 'min': ('math_min', 'int', 2), 'max': ('math_max', 'int', 2), 'is_prime': ('is_prime', 'int', 1), 'map': ('map_new', 'vec', 0), 'map_set': ('map_set', 'vec', 3), 'map_get': ('map_get', 'int', 2), 'map_has': ('map_has', 'int', 2), 'vec_sum': ('vec_sum', 'int', 1), 'vec_mean': ('vec_mean', 'float', 1), 'vec_var': ('vec_var', 'float', 1), 'vec_std': ('vec_std', 'float', 1), 'vec_min': ('vec_min', 'int', 1), 'vec_max': ('vec_max', 'int', 1), 'dot': ('dot', 'int', 2), 'linspace': ('linspace', 'vec', 3), 'csv_column': ('csv_column', 'vec', 2), 'plot_ascii': ('plot_ascii', 'int', 1), 'svg_plot': ('svg_plot', 'int', 2), 'linreg_fit': ('linreg_fit', 'int', 2), 'linreg_slope': ('linreg_slope', 'float', 0), 'linreg_intercept': ('linreg_intercept', 'float', 0), 'linreg_predict': ('linreg_predict', 'float', 1), 'kmeans': ('kmeans', 'vec', 2), 'mlp_xor': ('mlp_xor', 'int', 1), 'vec_contains': ('vec_contains', 'int', 2), 'vec_index': ('vec_index', 'int', 2), 'vec_count': ('vec_count', 'int', 2), 'vec_slice': ('vec_slice', 'vec', 3), 'vec_concat': ('vec_concat', 'vec', 2), 'range_vec': ('range_vec', 'vec', 2), 'set_from': ('set_from', 'vec', 1), 'set_union': ('set_union', 'vec', 2), 'set_intersect': ('set_intersect', 'vec', 2), 'set_diff': ('set_diff', 'vec', 2), 'vec_map': ('vec_map', 'vec', 2), 'vec_filter': ('vec_filter', 'vec', 3), 'vec_reduce': ('vec_reduce', 'int', 2), 'str_contains': ('str_contains', 'int', 2), 'starts_with': ('starts_with', 'int', 2), 'ends_with': ('ends_with', 'int', 2), 'str_replace': ('str_replace', 'str', 3), 'str_trim': ('str_trim', 'str', 1), 'str_repeat': ('str_repeat', 'str', 2), 'split_count': ('split_count', 'int', 2), 'split_get': ('split_get', 'str', 3), 'join_vec': ('join_vec', 'str', 2), 'map_to_json': ('map_to_json', 'str', 1), 'json_get_int': ('json_get_int', 'int', 2), 'regex_match': ('regex_match', 'int', 2), 'vec_median': ('vec_median', 'float', 1), 'vec_mode': ('vec_mode', 'int', 1), 'vec_percentile': ('vec_percentile', 'float', 2), 'correlation': ('correlation', 'float', 2), 'vec_normalize': ('vec_normalize', 'vec', 1), 'mat_mul': ('mat_mul', 'vec', 3), 'mat_transpose': ('mat_transpose', 'vec', 2), 'mat_vec_mul': ('mat_vec_mul', 'vec', 3), 'knn_predict': ('knn_predict', 'int', 4), 'stump_fit': ('stump_fit', 'int', 2), 'stump_predict': ('stump_predict', 'int', 1), 'accuracy': ('accuracy', 'float', 2), 'grad_descent': ('grad_descent', 'float', 1), 'logistic_fit': ('logistic_fit', 'int', 2), 'logistic_predict': ('logistic_predict', 'float', 1), 'shuffle_vec': ('shuffle_vec', 'vec', 2), 'clamp': ('clamp', 'int', 3), 'sign': ('sign', 'int', 1), 'factorial': ('factorial', 'int', 1), 'fib_fast': ('fib_fast', 'int', 1), 'sieve_count': ('sieve_count', 'int', 1), 'binary_search': ('binary_search', 'int', 2), 'hash_str': ('hash_str', 'int', 1), 'rand_range': ('rand_range', 'int', 2), 'ok_val': ('ok_val', 'int', 1), 'err_val': ('err_val', 'int', 1), 'is_ok': ('is_ok', 'int', 1), 'unwrap': ('unwrap', 'int', 1), 'try_div': ('try_div', 'int', 2), 'assert_eq': ('assert_eq', 'int', 2), 'date_now': ('date_now', 'str', 0), 'env_get': ('env_get', 'str', 1), 'http_get': ('http_get', 'str', 1), 'base64_encode': ('base64_encode', 'str', 1), 'url_encode': ('url_encode', 'str', 1), 'parallel_sum': ('parallel_sum', 'int', 2), 'group_count': ('group_count', 'int', 2)}
         if name in builtins and len(args) != builtins[name][2]:
             raise CompileError(f'{name} needs {builtins[name][2]} arguments, got {len(args)}')
         code = []
@@ -1830,6 +2336,48 @@ def self_update():
     return 1
 
 
+def preprocess_source(source, base_dir=None):
+    # imports: import "lib.spp";  (inlined at compile time)
+    if base_dir is not None:
+        def isub(m):
+            path = pathlib.Path(base_dir) / m.group(1)
+            return preprocess_source(path.read_text(encoding='utf-8'), path.parent)
+        source = re.sub(r'import\s+"([^"]+)"\s*;', isub, source)
+    # match is switch with a Rust name
+    source = re.sub(r'\bmatch\s+', 'switch ', source)
+    # defer: run statement at end of program (Go style, LIFO)
+    deferred = []
+    def dsub(m):
+        deferred.append(m.group(1))
+        return ''
+    source = re.sub(r'(?m)^\s*defer\s+(.+);\s*$', dsub, source)
+    if deferred:
+        source += '\n' + '\n'.join(f'{d};' for d in reversed(deferred)) + '\n'
+    # f-strings: f"score={score} name={name}" -> concat with to_str for ints
+    def fsub(m):
+        body = m.group(1)
+        parts = re.split(r'\{([A-Za-z_]\w*)\}', body)
+        out = []
+        for i, part in enumerate(parts):
+            if i % 2 == 0:
+                if part:
+                    out.append(f'"{part}"')
+            else:
+                out.append(f'to_str({part})')
+        return '(' + ' + '.join(out or ['""']) + ')'
+    source = re.sub(r'f"([^"]*)"', fsub, source)
+    # comprehensions in let/assign: let v = [x*x for x in a if x > 0];
+    def csub(m):
+        indent, name, expr, var, vec, cond = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(6)
+        push = f'{name} = push({name}, {expr});'
+        if cond:
+            push = f'if {cond} {{ {push} }}'
+        return (f'{indent}let {name} = vec();\n{indent}foreach {var} in {vec} {{ {push} }}')
+    source = re.sub(r'(?m)^(\s*)(?:let\s+)?([A-Za-z_]\w*)\s*=\s*\[([^\]]+?)\s+for\s+([A-Za-z_]\w*)\s+in\s+([^\]]+?)(?:\s+if\s+([^\]]+?))?\]\s*;',
+                    csub, source)
+    return source
+
+
 def main():
     args = sys.argv[1:]
     if args and args[0] in ('--version', '-v'):
@@ -1842,7 +2390,7 @@ def main():
         return 1
     src_path = Path(args[0])
     out_path = Path(args[args.index('-o') + 1]) if '-o' in args else src_path.with_suffix('')
-    source = src_path.read_text(encoding='utf-8')
+    source = preprocess_source(src_path.read_text(encoding='utf-8'), src_path.parent)
     for m in re.finditer(r'\bstruct\s+([A-Za-z_]\w*)\s*\{([^}]*)\}', source):
         STRUCTS[m.group(1)] = [f.strip().rstrip(';') for f in m.group(2).split(';') if f.strip()]
     chunks = split_chunks(source)
@@ -1920,7 +2468,7 @@ def main():
         (CACHE / 'runtime_extra.c').write_text(RUNTIME_C, encoding='utf-8')
         subprocess.run([cc, '-O2', '-c', str(CACHE / 'runtime_extra.c'), '-o', str(CACHE / 'runtime_extra.o')], check=True)
     subprocess.run([cc, '-O2', '-s', str(CACHE / 'main.o'), str(CACHE / 'runtime.o'), str(CACHE / 'runtime_extra.o')]
-                   + [str(o) for o in objects] + ['-o', str(out_path)] + ['-lm'], check=True)
+                   + [str(o) for o in objects] + ['-o', str(out_path)] + ['-lm', '-pthread'], check=True)
 
     print(f'Sam++: {len(chunks)} chunks | compiled: {compiled or "none"} | cached: {cached or "none"}')
     print(f'binary: {out_path}')
