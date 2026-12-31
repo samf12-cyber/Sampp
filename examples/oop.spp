@@ -1,0 +1,26 @@
+interface Speaker { fn speak() -> str; }
+class Animal {
+    name;
+    fn init(n) { this.name = n; }
+    fn speak() -> str { return "..."; }
+    fn describe() -> str { return "animal"; }
+}
+class Dog extends Animal implements Speaker {
+    good;
+    fn init(n, g) { super.init(n); this.good = g; }
+    fn speak() -> str { return "woof"; }
+    fn parent_speak() -> str { return super.speak(); }
+}
+fn greet(name: str) -> str { return "Hello " + name; }
+fn area(r) -> float { return 3.14 * r * r; }
+fn inferred() { return "inferred str"; }
+let d = Dog(7, 1);
+print d.speak();
+print d.parent_speak();
+print d.describe();
+print d.name;
+print d.good;
+print greet("Sam");
+print area(2);
+print inferred();
+print "woof";

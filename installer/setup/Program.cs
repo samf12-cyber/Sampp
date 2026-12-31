@@ -13,7 +13,7 @@ namespace SamPlusPlusSetup;
 
 static class Program
 {
-    public const string Version = "1.4.1";
+    public const string Version = "1.5.0";
     public static string Dest => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SamPlusPlus");
 
