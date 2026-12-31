@@ -1,0 +1,9 @@
+{
+  "packages": {
+    "hello_pkg": {
+      "version": "1.0.0",
+      "description": "Example Sam++ package",
+      "url": "https://raw.githubusercontent.com/samf12-cyber/Sampp/main/packages/hello_pkg.spp"
+    }
+  }
+}

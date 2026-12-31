@@ -1,0 +1,35 @@
+# Changelog
+
+## 1.5.0
+- Inheritance (`extends`), interfaces (`implements`), `super.method()`
+- Typed function/method returns (`-> str`, `-> float`) and typed params,
+  with return-type inference
+- Exact compile-error line inside multi-line blocks
+- Package manager: `sampp install/list/remove/search`, `import "pkg/x.spp";`
+- Fix: strings ending in `f` (e.g. `"woof"`) were corrupted by f-strings
+- LICENSE (MIT), CONTRIBUTING, CHANGELOG
+
+## 1.4.1
+- Sam++ Studio no longer crashes before install; finds Python/compiler
+  beside itself, in the install folder, or on PATH
+- Real Windows installer: SamPlusPlus-Setup.exe
+
+## 1.4.0
+- Classes and methods, typed vectors, standard library imports
+- Compile-error line numbers, checked integer arithmetic (`--checked`)
+- Larger string buffers
+
+## 1.3.1
+- Hardening round 2: string-aware comments, INT_MIN/-1, const enforced,
+  inf/nan printing, defined shifts
+
+## 1.3.0
+- Comprehensions, f-strings, sets, JSON/regex/HTTP, matrix, more ML,
+  Result-style errors, defer, match, import, threads, game math
+
+## 1.1.0
+- Data analysis and AI/ML builtins
+
+## 1.0.0
+- Windows compiler target, Sam++ Studio, VS Code extension, installer,
+  self-update

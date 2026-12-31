@@ -1,0 +1,1 @@
+fn hello_pkg() -> str { return "hello from package"; }
