@@ -171,7 +171,7 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
   (needs mingw gcc; installer bundles llvm-mingw and sets `SAMPP_CC`).
 - `sampp --version` and `sampp --update` (checks GitHub Releases of private repo
   `samf12-cyber/Sampp`; needs `SAMPP_GITHUB_TOKEN`).
-- Sam++ Studio (`studio/Program.cs`, WinForms): editor, Compile & Run, Check for updates.
+- Seditor (`studio/Program.cs`, WinForms): editor, Compile & Run, Check for updates.
 - VS Code extension (`vscode-extension/`): `.spp` highlighting, Compile & Run, Check for Updates.
 - Installer (`installer/install.ps1`): installs to `%LOCALAPPDATA%\SamPlusPlus`, PATH,
   Desktop shortcut, VS Code extension.

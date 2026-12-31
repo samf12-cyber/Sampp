@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.1
+- Editor renamed: Sam++ Studio is now **Seditor** (`Seditor.exe`), with a
+  navy-on-white S++ icon; Setup and shortcuts use the new name/icon
+- `.spp` files get the S++ file icon in Windows and open in Seditor
+  (per-user association, removed on uninstall)
+- VS Code extension: S++ file icon for `.spp`, extension icon
+
 ## 1.5.0
 - Inheritance (`extends`), interfaces (`implements`), `super.method()`
 - Typed function/method returns (`-> str`, `-> float`) and typed params,
