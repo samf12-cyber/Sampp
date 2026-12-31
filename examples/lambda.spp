@@ -1,0 +1,20 @@
+# Sam++ lambdas and closures (v1.6)
+let square = fn(x) { return x * x; };
+print square(9);
+let cube = fn(x) => x * x * x;
+print cube(3);
+let factor = 10;
+let scale = fn(x) => x * factor;
+factor = 99;
+print scale(4);
+let v = [1, 2, 3, 4];
+print vec_sum(vec_map(v, square));
+print vec_sum(vec_map(v, fn(x) => x + 100));
+print vec_sum(vec_filter(v, fn(x) => x % 2 == 0));
+print vec_reduce(v, 0, fn(acc, x) => acc + x);
+print vec_reduce(v, fn(acc, x) => acc + x * x);
+fn apply(f, x) { return f(x); }
+print apply(fn(x) => x + 1, 41);
+let add = fn(a, b) { return a + b; };
+print add(20, 22);
+print vec_sum(vec_map([1, 2, 3], 1));

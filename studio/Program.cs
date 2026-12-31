@@ -16,7 +16,7 @@ static class Program
 
 class MainForm : Form
 {
-    const string Version = "1.5.4";
+    const string Version = "1.6.0";
     const string Repo = "samf12-cyber/Sampp";
     readonly RichTextBox editor = new() { Dock = DockStyle.Fill, Font = new Font("Consolas", 12), BackColor = Color.FromArgb(18,18,24), ForeColor = Color.White, AcceptsTab = true };
     readonly TextBox output = new() { Dock = DockStyle.Bottom, Height = 180, Multiline = true, ReadOnly = true, Font = new Font("Consolas", 11), BackColor = Color.FromArgb(10,10,14), ForeColor = Color.LightGreen };
