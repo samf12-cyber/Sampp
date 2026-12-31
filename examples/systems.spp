@@ -1,0 +1,16 @@
+# Rust Result, Go-style helpers, JS time/http, threads
+print clamp(150, 0, 100);
+print factorial(5);
+print fib_fast(20);
+print sieve_count(100);
+print binary_search([1, 3, 5, 7, 9], 7);
+let r = try_div(10, 0);
+print is_ok(r);
+print unwrap(try_div(10, 2));
+assert_eq(2 + 2, 4);
+print "assert ok";
+print slen(date_now());
+print base64_encode("Sam");
+print url_encode("a b");
+print parallel_sum(range_vec(0, 100000), 4);
+print group_count([1, 1, 2, 1], 1);
