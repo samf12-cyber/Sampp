@@ -1,0 +1,136 @@
+using System.Diagnostics;
+using System.Net.Http.Headers;
+using System.Text.Json;
+
+namespace SamPlusPlusStudio;
+
+static class Program
+{
+    [STAThread]
+    static void Main()
+    {
+        ApplicationConfiguration.Initialize();
+        Application.Run(new MainForm());
+    }
+}
+
+class MainForm : Form
+{
+    const string Version = "1.0.0";
+    const string Repo = "samf12-cyber/Sampp";
+    readonly RichTextBox editor = new() { Dock = DockStyle.Fill, Font = new Font("Consolas", 12), BackColor = Color.FromArgb(18,18,24), ForeColor = Color.White, AcceptsTab = true };
+    readonly TextBox output = new() { Dock = DockStyle.Bottom, Height = 180, Multiline = true, ReadOnly = true, Font = new Font("Consolas", 11), BackColor = Color.FromArgb(10,10,14), ForeColor = Color.LightGreen };
+    readonly TextBox stdinBox = new() { Dock = DockStyle.Bottom, Height = 28, Font = new Font("Consolas", 11), PlaceholderText = "Program input (for input / input_str)" };
+    string? filePath;
+
+    public MainForm()
+    {
+        Text = $"Sam++ Studio {Version}";
+        Width = 1000; Height = 750;
+        var bar = new ToolStrip();
+        bar.Items.Add("Open", null, async (_, _) => await OpenFile());
+        bar.Items.Add("Save", null, async (_, _) => await SaveFile());
+        bar.Items.Add("▶ Compile & Run", null, async (_, _) => await CompileRun());
+        bar.Items.Add("Check for updates", null, async (_, _) => await CheckUpdate());
+        Controls.Add(editor);
+        Controls.Add(stdinBox);
+        Controls.Add(output);
+        Controls.Add(bar);
+        editor.Text = "# Sam++ demo\ninput NUM;\nloopwhile i = 2; i * i <= NUM; i += 1 {\n    if NUM % i == 0 {\n        print \"not prime\";\n        end;\n    }\n}\nprint \"prime\";\n";
+        stdinBox.Text = "97";
+    }
+
+    string InstallDir => AppContext.BaseDirectory;
+
+    async Task OpenFile()
+    {
+        using var d = new OpenFileDialog { Filter = "Sam++ (*.spp)|*.spp|All files|*.*" };
+        if (d.ShowDialog() == DialogResult.OK)
+        {
+            filePath = d.FileName;
+            editor.Text = await File.ReadAllTextAsync(filePath);
+            Text = $"Sam++ Studio — {Path.GetFileName(filePath)}";
+        }
+    }
+
+    async Task SaveFile()
+    {
+        if (filePath == null)
+        {
+            using var d = new SaveFileDialog { Filter = "Sam++ (*.spp)|*.spp", FileName = "program.spp" };
+            if (d.ShowDialog() != DialogResult.OK) return;
+            filePath = d.FileName;
+        }
+        await File.WriteAllTextAsync(filePath, editor.Text);
+        output.Text = $"Saved {filePath}";
+    }
+
+    async Task<string> RunProcess(string exe, string args, string? stdin = null, string? workDir = null, Dictionary<string,string>? env = null)
+    {
+        var psi = new ProcessStartInfo(exe, args)
+        {
+            RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = true,
+            UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = workDir ?? InstallDir
+        };
+        if (env != null) foreach (var kv in env) psi.Environment[kv.Key] = kv.Value;
+        using var p = Process.Start(psi)!;
+        if (stdin != null) { await p.StandardInput.WriteLineAsync(stdin); }
+        p.StandardInput.Close();
+        var text = await p.StandardOutput.ReadToEndAsync() + await p.StandardError.ReadToEndAsync();
+        await p.WaitForExitAsync();
+        return text;
+    }
+
+    async Task CompileRun()
+    {
+        await SaveFile();
+        if (filePath == null) return;
+        output.Text = "Compiling...";
+        var python = Path.Combine(InstallDir, "python", "python.exe");
+        var compiler = Path.Combine(InstallDir, "sampp.py");
+        var cc = Path.Combine(InstallDir, "toolchain", "bin", "x86_64-w64-mingw32-gcc.exe");
+        var exe = Path.ChangeExtension(filePath, ".exe");
+        var env = new Dictionary<string,string> { ["SAMPP_CC"] = cc };
+        var log = await RunProcess(python, $"\"{compiler}\" \"{filePath}\" -o \"{exe}\" --target windows", null, Path.GetDirectoryName(filePath), env);
+        output.Text = log;
+        if (File.Exists(exe))
+            output.Text += "\r\n--- Output ---\r\n" + await RunProcess(exe, "", stdinBox.Text, Path.GetDirectoryName(filePath));
+    }
+
+    async Task CheckUpdate()
+    {
+        output.Text = "Checking for updates...";
+        try
+        {
+            using var http = new HttpClient();
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("SamPlusPlusStudio");
+            var token = Environment.GetEnvironmentVariable("SAMPP_GITHUB_TOKEN");
+            if (!string.IsNullOrEmpty(token))
+                http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            var json = await http.GetStringAsync($"https://api.github.com/repos/{Repo}/releases/latest");
+            using var doc = JsonDocument.Parse(json);
+            var tag = doc.RootElement.GetProperty("tag_name").GetString()?.TrimStart('v') ?? "";
+            if (string.Compare(tag, Version, StringComparison.Ordinal) <= 0)
+            {
+                output.Text = $"Sam++ {Version} is up to date (latest {tag}).";
+                return;
+            }
+            var asset = doc.RootElement.GetProperty("assets").EnumerateArray()
+                .FirstOrDefault(a => a.GetProperty("name").GetString()?.EndsWith(".zip") == true);
+            if (asset.ValueKind == JsonValueKind.Undefined) { output.Text = "No update package found."; return; }
+            var url = asset.GetProperty("browser_download_url").GetString();
+            var zip = Path.Combine(Path.GetTempPath(), "sampp-update.zip");
+            await File.WriteAllBytesAsync(zip, await http.GetByteArrayAsync(url));
+            var dir = Path.Combine(Path.GetTempPath(), "sampp-update");
+            if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            System.IO.Compression.ZipFile.ExtractToDirectory(zip, dir);
+            var newCompiler = Directory.GetFiles(dir, "sampp.py", SearchOption.AllDirectories).FirstOrDefault();
+            if (newCompiler != null) File.Copy(newCompiler, Path.Combine(InstallDir, "sampp.py"), true);
+            output.Text = $"Updated Sam++ to {tag}. Restart Sam++ Studio to use it.";
+        }
+        catch (Exception ex)
+        {
+            output.Text = $"Update check failed: {ex.Message}\r\nThe repo is private: set SAMPP_GITHUB_TOKEN or sign in with gh.";
+        }
+    }
+}
