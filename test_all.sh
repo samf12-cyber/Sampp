@@ -68,4 +68,9 @@ grep -qx "a" /tmp/out.txt
 python3 sampp.py /tmp/sampp_run.spp --check > /tmp/out.txt
 grep -q "check ok" /tmp/out.txt
 [ ! -e /tmp/sampp_run ] && [ ! -e /tmp/sampp_run.exe ]
+python3 sampp.py lambda.spp -o lambda >/dev/null && ./lambda > /tmp/out.txt
+grep -qx "81" /tmp/out.txt
+grep -qx "40" /tmp/out.txt
+grep -qx "410" /tmp/out.txt
+grep -qx "14" /tmp/out.txt
 echo ALL TESTS PASS
