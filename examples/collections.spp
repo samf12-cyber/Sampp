@@ -1,0 +1,20 @@
+# Python/Haskell/C# style collections, compiled
+let a = [1, 2, 2, 3, 4, 5];
+print len(set_from(a));
+print vec_sum(set_union([1, 2], [2, 3]));
+print vec_sum(set_intersect([1, 2, 3], [2, 3, 4]));
+print vec_sum(set_diff([1, 2, 3], [2]));
+print vec_sum(vec_map([1, 2, 3], 1));
+print vec_sum(vec_filter(range_vec(0, 10), 3, 0));
+print vec_reduce([1, 2, 3, 4], 2);
+print vec_sum(vec_slice([10, 20, 30, 40], 1, 3));
+print join_vec([442, 700], "-");
+print str_replace("hello sam", "sam", "Sam++");
+print split_get("a,b,c", ",", 1);
+print str_contains("SamPlusPlus", "Plus");
+print starts_with("Sam++", "Sam");
+print regex_match("saaam", "sa*m");
+let m = map();
+m = map_set(m, "chess", 700);
+print map_to_json(m);
+print json_get_int(map_to_json(m), "chess");
