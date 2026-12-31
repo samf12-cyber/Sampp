@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <AssemblyName>SamPlusPlus-Setup</AssemblyName>
-    <Version>1.5.1</Version>
+    <Version>1.5.2</Version>
     <ApplicationIcon>..\..\icons\seditor.ico</ApplicationIcon>
     <Product>Sam++ Setup</Product>
     <PublishSingleFile>true</PublishSingleFile>

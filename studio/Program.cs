@@ -16,7 +16,7 @@ static class Program
 
 class MainForm : Form
 {
-    const string Version = "1.5.1";
+    const string Version = "1.5.2";
     const string Repo = "samf12-cyber/Sampp";
     readonly RichTextBox editor = new() { Dock = DockStyle.Fill, Font = new Font("Consolas", 12), BackColor = Color.FromArgb(18,18,24), ForeColor = Color.White, AcceptsTab = true };
     readonly TextBox output = new() { Dock = DockStyle.Bottom, Height = 180, Multiline = true, ReadOnly = true, Font = new Font("Consolas", 11), BackColor = Color.FromArgb(10,10,14), ForeColor = Color.LightGreen };
@@ -152,12 +152,15 @@ class MainForm : Form
                 $"Missing: {missing}\nPlease run install.ps1 first (PowerShell: powershell -ExecutionPolicy Bypass -File .\\install.ps1) so Python and the toolchain get installed, then open Seditor from the Desktop.");
             return;
         }
-        var exe = Path.ChangeExtension(filePath, ".exe");
+        var exe = Path.Combine(Path.GetTempPath(), "sampp-" + Path.GetFileNameWithoutExtension(filePath) + "-" + Environment.ProcessId + ".exe");
         var env = new Dictionary<string,string> { ["SAMPP_CC"] = cc };
         var log = await RunProcess(python, $"\"{compiler}\" \"{filePath}\" -o \"{exe}\" --target windows", null, Path.GetDirectoryName(filePath), env);
         output.Text = log;
         if (File.Exists(exe))
+        {
             output.Text += "\r\n--- Output ---\r\n" + await RunProcess(exe, "", stdinBox.Text, Path.GetDirectoryName(filePath));
+            try { File.Delete(exe); } catch { }
+        }
     }
 
     async Task CheckUpdate()

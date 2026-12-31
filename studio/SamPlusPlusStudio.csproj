@@ -7,6 +7,6 @@
     <AssemblyName>Seditor</AssemblyName>
     <ApplicationIcon>..\icons\seditor.ico</ApplicationIcon>
     <Product>Seditor</Product>
-    <Version>1.5.1</Version><EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Version>1.5.2</Version><EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
 </Project>
