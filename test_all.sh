@@ -19,4 +19,6 @@ grep -q "seven" /tmp/out.txt
 python3 sampp.py data_ai.spp -o data_ai >/dev/null && ./data_ai > /tmp/out.txt
 grep -q "675" /tmp/out.txt
 rm -f data.csv scores.svg
+for f in collections ml2 systems syntax2 syntax3; do python3 sampp.py $f.spp -o $f >/dev/null && ./$f > /tmp/out.txt || exit 1; done
+grep -q "cleanup done" /tmp/out.txt
 echo ALL TESTS PASS
