@@ -195,3 +195,18 @@ print "Hello " + name;
 - توابع آماده جدید: `sort` `reverse` `gcd` `min` `max` `is_prime` `str_eq` `char_at` `substr` `upper` `lower` `to_str` `to_int` `append_file`
 - مپ با کلید رشته‌ای: `map` و `map_set` و `map_get` و `map_has`
 - حلقه `do { } while cond;` هم هست.
+
+## آنالیز دیتا و هوش مصنوعی
+```
+let scores = [442, 510, 580, 640, 700];
+print vec_mean(scores);
+print vec_std(scores);
+plot_ascii(scores);
+svg_plot("scores.svg", scores);
+linreg_fit([1, 2, 3, 4, 5], [3, 5, 7, 9, 11]);
+print linreg_predict(10);
+print mlp_xor(3000);
+```
+- آمار: `vec_sum` و `vec_mean` و `vec_var` و `vec_std` و `vec_min` و `vec_max` و `dot` و `linspace`
+- دیتا: `csv_column` و `plot_ascii` و `svg_plot`
+- یادگیری ماشین: `linreg_fit` و `linreg_predict` و `kmeans` و `mlp_xor` (شبکه عصبی)
