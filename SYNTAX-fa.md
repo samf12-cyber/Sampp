@@ -1,0 +1,197 @@
+# راهنمای سینتکس Sam++
+
+## متغیر
+```
+let score = 442;
+score = score + 10;
+```
+- `let` فقط بار اول لازم است.
+- نوع متغیر از مقدارش فهمیده می‌شود: عدد یا رشته.
+
+## چاپ
+```
+print score;
+print "Hello Sam";
+print "Score: " + score;
+```
+- هر `print` یک خط چاپ می‌کند و خودش به خط بعد می‌رود.
+- با `+` می‌توانی رشته و عدد را به هم بچسبانی.
+
+## ریاضی
+```
+let a = 10;
+let b = 3;
+print a + b;
+print a - b;
+print a * b;
+print a / b;
+print a % b;
+print (a + b) * 2;
+```
+- اولویت عملگرها مثل ریاضی است: اول `*` و `/` و `%`، بعد `+` و `-`.
+- تقسیم، تقسیم صحیح است: `10 / 3` می‌شود `3`.
+- `%` باقی‌مانده است: `10 % 3` می‌شود `1`.
+
+## شرط
+```
+if score < 700 {
+    print "road to 700";
+}
+```
+- آخر هر دستور `;` می‌آید.
+- بدنه داخل آکولاد `{ }` است؛ تورفتگی مهم نیست، هرطور خواستی بنویس.
+- مقایسه‌ها: `==` `!=` `>` `<` `>=` `<=`
+
+## حلقه loopwhile
+```
+loopwhile i = 0; i < 3; i = i + 1 {
+    print i;
+}
+```
+- سه بخش دارد، مثل `for` در C++: شروع؛ شرط؛ قدم.
+- متغیر حلقه همان‌جا ساخته می‌شود و `let` نمی‌خواهد.
+- تا وقتی شرط درست است، بدنه اجرا می‌شود.
+
+## کامنت
+```
+# این خط اجرا نمی‌شود
+```
+
+## برنامه کامل
+```
+let name = "Sam"
+let score = 442
+print "Hello " + name
+print score + 258
+if score < 700 {
+    print "road to 700";
+}
+loopwhile i = 0; i < 3; i = i + 1 {
+    score = score + 10;
+    print score;
+}
+```
+
+خروجی:
+```
+Hello Sam
+700
+road to 700
+452
+462
+472
+```
+
+
+## تابع
+```
+fn fib(n) {
+    if n < 2 {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+print fib(20);
+```
+- تابع می‌تواند خودش را صدا بزند (بازگشت).
+- تا ۶ پارامتر.
+
+## وکتور
+```
+let v = vec();
+v = push(v, 10);
+v = push(v, 20);
+print len(v);
+print get(v, 0);
+set(v, 0, 99);
+print pop(v);
+```
+- `vec()` وکتور خالی می‌سازد؛ خودش بزرگ می‌شود.
+- `push` را همیشه با انتساب بنویس: `v = push(v, x);` چون موقع بزرگ شدن ممکن است جابه‌جا شود.
+- `get` و `set` با اندیس از صفر، `len` طول، `pop` آخرین عضو را برمی‌دارد.
+
+## while و else
+```
+let x = 0;
+while x < 3 {
+    x = x + 1;
+}
+if x == 3 {
+    print "three";
+} else {
+    print "other";
+}
+```
+
+## ورودی
+```
+input y;
+print y * 2;
+```
+- یک عدد صحیح از کاربر می‌خواند.
+
+
+## چیزهای جدید سطح متوسط
+```
+const PI = 3.14;
+print PI * 2.0;
+print sqrt(16.0);
+let a = [5, 3, 8, 1];
+foreach x in a {
+    print x;
+}
+let i = 0;
+while true {
+    i++;
+    if i == 3 { continue; }
+    if i > 5 { break; }
+}
+if i > 3 && i < 10 || false {
+    print "ok";
+}
+print pow(2, 10);
+print abs(0 - 42);
+print slen("Sam++");
+print random(100);
+write_file("out.txt", "hello");
+print read_file("out.txt");
+```
+- عدد اعشاری با نقطه نوشته می‌شود: `3.14`
+- `const` ثابت، `true` و `false`، کامنت با `#` یا `//`
+- عملگرها: `&&` `||` `!` و `+=` `-=` `*=` `/=` `%=` و `x++` و `x--`
+- آرایه آماده: `[5, 3, 8, 1]` و حلقه `foreach x in a { }`
+- `break` و `continue` داخل حلقه‌ها
+- توابع آماده: `sqrt` `pow` `abs` `random` `slen` `now` `sleep` `write_file` `read_file`
+
+- `end;` یا `exit;` برنامه را همان‌جا تمام می‌کند.
+- `input NUM;` خودش متغیر را می‌سازد؛ قبلش `let` لازم نیست.
+
+## استراکت، مپ و چیزهای شخصی سام
+```
+struct Player {
+    hp;
+    score;
+}
+let p = Player(100, 442);
+p.score += 258;
+print p.score;
+let m = map();
+m = map_set(m, "chess", 700);
+print map_get(m, "chess");
+let a = sort([9, 3, 7, 1]);
+print gcd(48, 36);
+print is_prime(97);
+print upper("sam");
+print substr("SamPlusPlus", 3, 4);
+let x = 7;
+print x > 5 ? "big" : "small";
+switch x {
+    case 7 { print "seven"; }
+    default { print "other"; }
+}
+input_str name;
+print "Hello " + name;
+```
+- توابع آماده جدید: `sort` `reverse` `gcd` `min` `max` `is_prime` `str_eq` `char_at` `substr` `upper` `lower` `to_str` `to_int` `append_file`
+- مپ با کلید رشته‌ای: `map` و `map_set` و `map_get` و `map_has`
+- حلقه `do { } while cond;` هم هست.
