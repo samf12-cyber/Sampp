@@ -1,0 +1,8 @@
+import "lib.spp";
+defer print "cleanup done";
+print double_it(21);
+let x = 7;
+match x {
+    case 7 { print "seven"; }
+    default { print "other"; }
+}
