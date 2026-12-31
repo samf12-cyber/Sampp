@@ -1,0 +1,19 @@
+# Sam++ stdlib: math helpers (import "std/math.spp";)
+fn square(n) { return n * n; }
+fn cube(n) { return n * n * n; }
+fn sum_to(n) { return n * (n + 1) / 2; }
+fn is_even(n) { return n % 2 == 0; }
+fn is_odd(n) { return n % 2 != 0; }
+fn percent(part, total) { if total == 0 { return 0; } return part * 100 / total; }
+fn digit_sum(n) {
+    let s = 0;
+    let x = abs(n);
+    while x > 0 { s += x % 10; x = x / 10; }
+    return s;
+}
+fn reverse_int(n) {
+    let r = 0;
+    let x = n;
+    while x > 0 { r = r * 10 + x % 10; x = x / 10; }
+    return r;
+}

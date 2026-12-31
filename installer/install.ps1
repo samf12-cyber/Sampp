@@ -11,6 +11,8 @@ foreach ($f in 'hello.spp','features.spp','medium.spp','personal.spp','prime.spp
   if (Test-Path "$PSScriptRoot\$f") { Copy-Item "$PSScriptRoot\$f" $dest -Force }
 }
 
+if (Test-Path "$PSScriptRoot\std") { Copy-Item "$PSScriptRoot\std" $dest -Recurse -Force }
+
 if (-not (Test-Path "$dest\python\python.exe")) {
   Write-Host 'Downloading Python (embeddable)...'
   Invoke-WebRequest 'https://www.python.org/ftp/python/3.12.8/python-3.12.8-embed-amd64.zip' -OutFile "$env:TEMP\python-embed.zip"

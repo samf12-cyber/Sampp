@@ -1,0 +1,16 @@
+# Sam++ stdlib: game helpers (import "std/game.spp";)
+class Vec2 {
+    x;
+    y;
+    fn init(px, py) { this.x = px; this.y = py; }
+    fn move(dx, dy) { this.x += dx; this.y += dy; return this.x; }
+    fn length2() { return this.x * this.x + this.y * this.y; }
+}
+class Health {
+    hp;
+    max_hp;
+    fn init(m) { this.hp = m; this.max_hp = m; }
+    fn damage(n) { this.hp -= n; if this.hp < 0 { this.hp = 0; } return this.hp; }
+    fn heal(n) { this.hp += n; if this.hp > this.max_hp { this.hp = this.max_hp; } return this.hp; }
+    fn alive() { return this.hp > 0; }
+}

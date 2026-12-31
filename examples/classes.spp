@@ -1,0 +1,27 @@
+import "std/math.spp";
+import "std/game.spp";
+class Player {
+    hp;
+    score;
+    fn init(h, s) { this.hp = h; this.score = s; }
+    fn heal(n) { this.hp += n; return this.hp; }
+    fn bonus() { this.score += 258; return this.score; }
+}
+let p = Player(100, 442);
+print p.heal(10);
+print p.bonus();
+let names = str_vec();
+names = push_str(names, "Sam");
+names = push_str(names, "Lucy");
+print get_str(names, 1);
+foreach n in names { print n; }
+let xs = float_vec();
+xs = push_f(xs, 1.5);
+xs = push_f(xs, 2.5);
+print get_f(xs, 0) + get_f(xs, 1);
+print square(12);
+let h = Health(100);
+print h.damage(30);
+print checked_add(40, 2);
+let big = str_repeat("abcd", 20000);
+print slen(big);

@@ -1,0 +1,13 @@
+# Sam++ stdlib: data helpers (import "std/data.spp";)
+fn vec_avg_int(v) { if len(v) == 0 { return 0; } return vec_sum(v) / len(v); }
+fn vec_range(v) { if len(v) == 0 { return 0; } return vec_max(v) - vec_min(v); }
+fn count_positive(v) {
+    let c = 0;
+    foreach x in v { if x > 0 { c += 1; } }
+    return c;
+}
+fn count_negative(v) {
+    let c = 0;
+    foreach x in v { if x < 0 { c += 1; } }
+    return c;
+}
