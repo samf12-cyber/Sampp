@@ -16,4 +16,7 @@ grep -q 4999999950000000 /tmp/out.txt
 python3 sampp.py personal.spp -o personal >/dev/null && echo Sam | ./personal > /tmp/out.txt
 grep -q "Hello Sam" /tmp/out.txt
 grep -q "seven" /tmp/out.txt
+python3 sampp.py data_ai.spp -o data_ai >/dev/null && ./data_ai > /tmp/out.txt
+grep -q "675" /tmp/out.txt
+rm -f data.csv scores.svg
 echo ALL TESTS PASS
