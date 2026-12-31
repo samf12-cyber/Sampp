@@ -2,30 +2,30 @@ using System.Diagnostics;
 using System.Net.Http.Headers;
 using System.Text.Json;
 
-namespace SamPlusPlusStudio;
+namespace Seditor;
 
 static class Program
 {
     [STAThread]
-    static void Main()
+    static void Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
-        Application.Run(new MainForm());
+        Application.Run(new MainForm(args.Length > 0 ? args[0] : null));
     }
 }
 
 class MainForm : Form
 {
-    const string Version = "1.5.0";
+    const string Version = "1.5.1";
     const string Repo = "samf12-cyber/Sampp";
     readonly RichTextBox editor = new() { Dock = DockStyle.Fill, Font = new Font("Consolas", 12), BackColor = Color.FromArgb(18,18,24), ForeColor = Color.White, AcceptsTab = true };
     readonly TextBox output = new() { Dock = DockStyle.Bottom, Height = 180, Multiline = true, ReadOnly = true, Font = new Font("Consolas", 11), BackColor = Color.FromArgb(10,10,14), ForeColor = Color.LightGreen };
     readonly TextBox stdinBox = new() { Dock = DockStyle.Bottom, Height = 28, Font = new Font("Consolas", 11), PlaceholderText = "Program input (for input / input_str)" };
     string? filePath;
 
-    public MainForm()
+    public MainForm(string? openPath = null)
     {
-        Text = $"Sam++ Studio {Version}";
+        Text = $"Seditor {Version}";
         Width = 1000; Height = 750;
         var bar = new ToolStrip();
         bar.Items.Add("Open", null, async (_, _) => await OpenFile());
@@ -38,6 +38,12 @@ class MainForm : Form
         Controls.Add(bar);
         editor.Text = "# Sam++ demo\ninput NUM;\nloopwhile i = 2; i * i <= NUM; i += 1 {\n    if NUM % i == 0 {\n        print \"not prime\";\n        end;\n    }\n}\nprint \"prime\";\n";
         stdinBox.Text = "97";
+        if (openPath != null && File.Exists(openPath))
+        {
+            filePath = openPath;
+            editor.Text = File.ReadAllText(openPath);
+            Text = $"Seditor — {Path.GetFileName(openPath)}";
+        }
     }
 
     string InstallDir => AppContext.BaseDirectory;
@@ -75,7 +81,7 @@ class MainForm : Form
     void ShowFriendlyError(string fa, string en)
     {
         output.Text = fa + "\r\n" + en;
-        MessageBox.Show(fa + "\n\n" + en, "Sam++ Studio", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        MessageBox.Show(fa + "\n\n" + en, "Seditor", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
 
     async Task OpenFile()
@@ -85,7 +91,7 @@ class MainForm : Form
         {
             filePath = d.FileName;
             editor.Text = await File.ReadAllTextAsync(filePath);
-            Text = $"Sam++ Studio — {Path.GetFileName(filePath)}";
+            Text = $"Seditor — {Path.GetFileName(filePath)}";
         }
     }
 
@@ -142,8 +148,8 @@ class MainForm : Form
                 compiler == null ? "sampp.py" : null,
                 cc == null ? "Windows toolchain (gcc)" : null }.Where(x => x != null));
             ShowFriendlyError(
-                $"بعضی بخش‌ها پیدا نشدن: {missing}\nلطفاً اول install.ps1 رو اجرا کن (پاورشل: powershell -ExecutionPolicy Bypass -File .\\install.ps1) تا Python و تول‌چین نصب بشن، بعد Sam++ Studio رو از دسکتاپ باز کن.",
-                $"Missing: {missing}\nPlease run install.ps1 first (PowerShell: powershell -ExecutionPolicy Bypass -File .\\install.ps1) so Python and the toolchain get installed, then open Sam++ Studio from the Desktop.");
+                $"بعضی بخش‌ها پیدا نشدن: {missing}\nلطفاً اول install.ps1 رو اجرا کن (پاورشل: powershell -ExecutionPolicy Bypass -File .\\install.ps1) تا Python و تول‌چین نصب بشن، بعد Seditor رو از دسکتاپ باز کن.",
+                $"Missing: {missing}\nPlease run install.ps1 first (PowerShell: powershell -ExecutionPolicy Bypass -File .\\install.ps1) so Python and the toolchain get installed, then open Seditor from the Desktop.");
             return;
         }
         var exe = Path.ChangeExtension(filePath, ".exe");
@@ -160,7 +166,7 @@ class MainForm : Form
         try
         {
             using var http = new HttpClient();
-            http.DefaultRequestHeaders.UserAgent.ParseAdd("SamPlusPlusStudio");
+            http.DefaultRequestHeaders.UserAgent.ParseAdd("Seditor");
             var token = Environment.GetEnvironmentVariable("SAMPP_GITHUB_TOKEN");
             if (!string.IsNullOrEmpty(token))
                 http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
@@ -183,7 +189,7 @@ class MainForm : Form
             System.IO.Compression.ZipFile.ExtractToDirectory(zip, dir);
             var newCompiler = Directory.GetFiles(dir, "sampp.py", SearchOption.AllDirectories).FirstOrDefault();
             if (newCompiler != null) File.Copy(newCompiler, ResolveCompiler() ?? Path.Combine(InstallDir, "sampp.py"), true);
-            output.Text = $"Updated Sam++ to {tag}. Restart Sam++ Studio to use it.";
+            output.Text = $"Updated Sam++ to {tag}. Restart Seditor to use it.";
         }
         catch (Exception ex)
         {

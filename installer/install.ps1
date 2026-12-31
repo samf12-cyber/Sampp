@@ -3,10 +3,10 @@ $ErrorActionPreference = 'Stop'
 $dest = Join-Path $env:LOCALAPPDATA 'SamPlusPlus'
 New-Item -ItemType Directory -Force $dest | Out-Null
 Write-Host "Installing Sam++ to $dest"
-Write-Host 'IMPORTANT: run this installer first; do not run SamPlusPlusStudio.exe directly from Downloads.'
+Write-Host 'IMPORTANT: run this installer first; do not run Seditor.exe directly from Downloads.'
 
 Copy-Item "$PSScriptRoot\sampp.py" $dest -Force
-Copy-Item "$PSScriptRoot\SamPlusPlusStudio.exe" $dest -Force
+Copy-Item "$PSScriptRoot\Seditor.exe" $dest -Force
 if (Test-Path "$PSScriptRoot\sampp-vscode.vsix") { Copy-Item "$PSScriptRoot\sampp-vscode.vsix" $dest -Force }
 foreach ($f in (Get-ChildItem "$PSScriptRoot\*.spp" -ErrorAction SilentlyContinue | ForEach-Object Name) + @('SKILL.md','SYNTAX-fa.md','README.md')) {
   if (Test-Path "$PSScriptRoot\$f") { Copy-Item "$PSScriptRoot\$f" $dest -Force }
@@ -42,8 +42,8 @@ if ($userPath -notlike "*$dest*") {
 
 # Desktop shortcut
 $shell = New-Object -ComObject WScript.Shell
-$link = $shell.CreateShortcut("$env:USERPROFILE\Desktop\Sam++ Studio.lnk")
-$link.TargetPath = "$dest\SamPlusPlusStudio.exe"
+$link = $shell.CreateShortcut("$env:USERPROFILE\Desktop\Seditor.lnk")
+$link.TargetPath = "$dest\Seditor.exe"
 $link.Save()
 
 # VS Code extension
@@ -56,5 +56,5 @@ if ($code -and (Test-Path "$dest\sampp-vscode.vsix")) {
 }
 
 Write-Host ''
-Write-Host 'Sam++ installed. Open Sam++ Studio from the Desktop, or run: sampp hello.spp -o hello --target windows'
-Write-Host 'Update anytime: sampp --update  (or Check for updates in Sam++ Studio)'
+Write-Host 'Sam++ installed. Open Seditor from the Desktop, or run: sampp hello.spp -o hello --target windows'
+Write-Host 'Update anytime: sampp --update  (or Check for updates in Seditor)'

@@ -13,7 +13,7 @@ namespace SamPlusPlusSetup;
 
 static class Program
 {
-    public const string Version = "1.5.0";
+    public const string Version = "1.5.1";
     public static string Dest => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SamPlusPlus");
 
@@ -109,13 +109,13 @@ static class Program
         Prog(88);
 
         // 5) Shortcuts: Desktop + Start Menu
-        string studio = Path.Combine(Dest, "SamPlusPlusStudio.exe");
+        string studio = Path.Combine(Dest, "Seditor.exe");
         MakeShortcut(Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "Sam++ Studio.lnk"), studio);
+            Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "Seditor.lnk"), studio);
         string startMenu = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.StartMenu), "Programs");
         Directory.CreateDirectory(startMenu);
-        MakeShortcut(Path.Combine(startMenu, "Sam++ Studio.lnk"), studio);
+        MakeShortcut(Path.Combine(startMenu, "Seditor.lnk"), studio);
         Log("Created Desktop and Start Menu shortcuts.");
         Prog(93);
 
@@ -134,6 +134,24 @@ static class Program
             key.SetValue("NoRepair", 1);
         }
 
+        // 6b) .spp file association (HKCU, no admin): S++ icon + open with Seditor
+        try
+        {
+            string fileIcon = Path.Combine(Dest, "icons", "spp-file.ico");
+            using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Classes\.spp"))
+                k.SetValue("", "SamPlusPlus.SourceFile");
+            using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Classes\SamPlusPlus.SourceFile"))
+            {
+                k.SetValue("", "Sam++ Source File (S++)");
+                using var iconKey = k.CreateSubKey("DefaultIcon");
+                iconKey.SetValue("", $"\"{fileIcon}\",0");
+                using var cmdKey = k.CreateSubKey(@"shell\open\command");
+                cmdKey.SetValue("", $"\"{studio}\" \"%1\"");
+            }
+            Log("Registered .spp files to open in Seditor.");
+        }
+        catch { Log("Could not register .spp file association."); }
+
         // 7) VS Code extension if code CLI exists
         string vsix = Path.Combine(Dest, "sampp-vscode.vsix");
         if (File.Exists(vsix))
@@ -150,7 +168,7 @@ static class Program
             catch { Log("VS Code CLI not found; install sampp-vscode.vsix manually."); }
         }
         Prog(100);
-        Log("Sam++ installed. Open Sam++ Studio from the Desktop, or run: sampp --version");
+        Log("Sam++ installed. Open Seditor from the Desktop, or run: sampp --version");
     }
 
     static async Task DownloadAsync(string url, string path, Action<int> prog, int from, int to)
@@ -203,7 +221,10 @@ static class Program
             EnvironmentVariableTarget.User);
         foreach (var link in new[]
         {
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "Seditor.lnk"),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "Sam++ Studio.lnk"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.StartMenu),
+                "Programs", "Seditor.lnk"),
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.StartMenu),
                 "Programs", "Sam++ Studio.lnk")
         })
@@ -214,6 +235,10 @@ static class Program
         {
             Registry.CurrentUser.DeleteSubKeyTree(
                 @"Software\Microsoft\Windows\CurrentVersion\Uninstall\SamPlusPlus", false);
+            Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\SamPlusPlus.SourceFile", false);
+            using var ext = Registry.CurrentUser.OpenSubKey(@"Software\Classes\.spp", true);
+            if (ext?.GetValue("") as string == "SamPlusPlus.SourceFile")
+                Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\.spp", false);
         }
         catch { }
         // Delete install dir last (uninstaller lives inside it: schedule via cmd)
@@ -263,7 +288,7 @@ class SetupForm : Form
                 await Program.InstallAsync(
                     s => BeginInvoke(() => logBox.AppendText(s + Environment.NewLine)),
                     p => BeginInvoke(() => bar.Value = Math.Clamp(p, 0, 100)));
-                MessageBox.Show("Sam++ installed!\nOpen Sam++ Studio from the Desktop.\nنصب شد!",
+                MessageBox.Show("Sam++ installed!\nOpen Seditor from the Desktop.\nنصب شد!",
                     "Sam++ Setup", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Close();
             }
