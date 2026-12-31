@@ -175,3 +175,11 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 - VS Code extension (`vscode-extension/`): `.spp` highlighting, Compile & Run, Check for Updates.
 - Installer (`installer/install.ps1`): installs to `%LOCALAPPDATA%\SamPlusPlus`, PATH,
   Desktop shortcut, VS Code extension.
+
+## Data analysis + AI (v1.1)
+- Stats: `vec_sum(v)` `vec_mean(v)` `vec_var(v)` `vec_std(v)` `vec_min(v)` `vec_max(v)` `dot(a,b)` `linspace(a,b,n)`
+- Data: `csv_column("file.csv", col)` -> vec (skips header), `plot_ascii(v)`, `svg_plot("out.svg", v)`
+- ML: `linreg_fit(xs, ys)` then `linreg_slope()` `linreg_intercept()` `linreg_predict(x)`;
+  `kmeans(v, k)` -> labels vec; `mlp_xor(epochs)` trains a 2-8-1 neural net, returns accuracy %.
+- String escapes `\n` and `\t` work in string literals.
+- Example: `data_ai.spp`. All native compiled code, no interpreter overhead.
