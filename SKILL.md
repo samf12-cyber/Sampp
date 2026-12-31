@@ -1,0 +1,177 @@
+---
+name: sampp
+description: Sam++ programming language and compiler. Read before changing the compiler, syntax, runtime, or examples.
+---
+
+# Sam++ Skill
+
+Sam++ is Sam's own programming language. It is compiled, optimized, and safe.
+Syntax is C++-style: semicolons and braces. No Python indentation rules.
+
+## Golden rule
+
+Every change to the compiler or language MUST also update this file
+(`SKILL.md`) and `SYNTAX-fa.md` in the same change. If the code and this
+file disagree, the change is not finished.
+
+## Files
+
+- `sampp.py` — the whole compiler (parser, codegen, assembly runtime).
+- `hello.spp` — small demo. `features.spp` — functions/vector/input demo.
+  `medium.spp` — floats/logic/foreach/file demo. `bench.spp` — speed test.
+- `SYNTAX-fa.md` — Persian syntax guide for Sam.
+- `.sampp-cache/` — incremental compile cache. Safe to delete.
+
+## How it works
+
+1. Source `.spp` is split into top-level chunks (one statement or block each).
+2. Each chunk is compiled directly to x86-64 assembly (Intel syntax).
+   There is no C++ intermediate step.
+3. Chunks are cached by hash. The hash includes dependency hashes, so
+   editing a chunk recompiles only it and chunks that depend on it.
+4. Objects are linked with `gcc -O2 -s` into a native binary (~14 KB).
+
+Run: `python3 sampp.py program.spp -o program && ./program`
+
+## Language
+
+```cpp
+const PI = 3.14;
+let name = "Sam";
+let score = 442;
+score += 10;
+score++;
+print "Hello " + name;
+print score;
+print PI * 2.0;
+
+if score < 700 {
+    print "road to 700";
+} else if score == 700 {
+    print "there";
+} else {
+    print "past";
+}
+
+loopwhile i = 0; i < 3; i = i + 1 {
+    print i;
+}
+while score < 500 {
+    score += 10;
+    if score == 480 { continue; }
+    if score > 490 { break; }
+}
+
+fn fib(n) {
+    if n < 2 { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+print fib(20);
+
+let v = vec();
+v = push(v, 10);
+let a = [5, 3, 8, 1];
+foreach x in a {
+    print x;
+}
+print len(a);
+print get(a, 0);
+set(a, 0, 99);
+print pop(a);
+
+input y;
+print y * 2;
+```
+
+### Types
+- `int` — 64-bit signed. Division is integer division. `%` is remainder.
+- `float` — 64-bit double, written with a dot: `3.14`, `2.0`.
+  Mixing int and float promotes to float. No `%` on floats.
+- `str` — `"text"`. `+` concatenates. `slen(s)` gives length.
+- `vec` — growable vector of int64. `vec()`, `push`, `get`, `set`,
+  `len`, `pop`, array literal `[1, 2, 3]`, `foreach x in v { }`.
+- `true` / `false` are 1 / 0.
+
+### Operators
+- Math: `+ - * / %`, parentheses. Unary `-` and `!`.
+- Compare: `== != > < >= <=`
+- Logic: `&&`, `||`, `!`
+- Assign: `=`, `+=`, `-=`, `*=`, `/=`, `%=`, `x++`, `x--`
+- Comments: `# ...` or `// ...`
+
+### Built-in functions
+- Vector: `vec()` `push(v, x)` `get(v, i)` `set(v, i, x)` `len(v)` `pop(v)`
+- Math: `sqrt(x)` (float) `pow(a, b)` `abs(x)` `random(n)` -> 0..n-1
+- String: `slen(s)`
+- Time: `now()` (ms) `sleep(ms)`
+- File: `write_file(path, text)` `append_file(path, text)` `read_file(path)` -> str
+- String: `str_eq(a,b)` `char_at(s,i)` `substr(s,start,len)` `upper(s)` `lower(s)` `to_str(n)` `to_int(s)`
+- Vector extra: `sort(v)` `reverse(v)` (in place, return v)
+- Olympiad math: `gcd(a,b)` `min(a,b)` `max(a,b)` `is_prime(n)`
+- Map (string keys): `let m = map(); m = map_set(m, "k", v); map_get(m, "k")` `map_has(m, "k")`
+- Struct: `struct Player { hp; score; }` then `let p = Player(100, 442); p.score += 10; print p.hp;`
+- Control: ternary `cond ? a : b`, `switch x { case 1 { } default { } }`, `do { } while cond;`
+- `input_str name;` reads a line of text and declares name.
+- Input: `input x;` reads one integer from stdin (declares x itself).
+- `end;` or `exit;` stops the program immediately with exit code 0.
+
+### Rules that keep it safe
+- `push` must be assigned: `v = push(v, x);` — compile error otherwise.
+- Vector index out of bounds -> `Sam++ panic: index out of bounds`, exit 1.
+  Never a segfault.
+- Division/modulo by zero -> `Sam++ panic: division by zero`, exit 1.
+- Compile errors for: unknown variable, wrong argument count,
+  printing a vector, arithmetic on a vector, `%` on floats,
+  `break`/`continue` outside a loop, missing `;` or `}`.
+- Functions: `fn name(a, b) { return expr; }`, up to 6 params, recursion OK.
+  Params and locals live in registers; globals live in `.bss`.
+
+## Compiler internals (for agents editing sampp.py)
+
+- `RUNTIME_ASM` — hand-written assembly runtime: print int/str/float,
+  string concat, vector ops, bump allocator over a 1 GB mmap,
+  `read_int`, panic handlers, math/random/time/file helpers.
+  WARNING: after any `.section .rodata` or `.bss`, switch back to `.text`
+  before emitting code, or the binary segfaults.
+- `CodeGen` — expression codegen. Result in `rax`; floats are bit patterns
+  in `rax`, converted to `xmm0/xmm1` only for float ops.
+- `StmtParser` — statement parser (`let/const/print/if/else/while/
+  loopwhile/foreach/fn/return/input/break/continue`, compound assign).
+- `gen_chunk` — one chunk -> one assembly function. Variables are kept in
+  callee-saved registers (`rbx, r12-r15`) inside a chunk and written back
+  to globals at chunk end. Function chunks skip global load/store.
+- Optimizations: register allocation, constant folding, direct-operand
+  ops (no push/pop), self-op peephole (`x = x + 1` -> `inc`), direct
+  conditional jumps, inline `push` fast path, multiply-by-power-of-two
+  shifts, print-with-newline single call, stripped binary.
+- Benchmark: sum 0..100M in ~0.055s, same as g++ -O2 C++.
+
+## Testing a change
+
+```bash
+cd ~/workspace/sampp
+rm -rf .sampp-cache
+python3 sampp.py medium.spp -o medium && ./medium
+python3 sampp.py features.spp -o features && echo 21 | ./features
+python3 sampp.py hello.spp -o hello && ./hello
+python3 sampp.py bench.spp -o bench && time ./bench
+```
+
+All four must pass. Then update this file and `SYNTAX-fa.md`.
+
+## Not yet implemented
+
+- Strings/floats inside vectors (int64 only; pointers fit but print as numbers)
+- Classes/methods
+- String input, string compare/index
+- Modules/imports, error line numbers
+
+## Windows, app, VS Code, update
+- Windows target: `python sampp.py program.spp -o program --target windows` makes `program.exe`
+  (needs mingw gcc; installer bundles llvm-mingw and sets `SAMPP_CC`).
+- `sampp --version` and `sampp --update` (checks GitHub Releases of private repo
+  `samf12-cyber/Sampp`; needs `SAMPP_GITHUB_TOKEN`).
+- Sam++ Studio (`studio/Program.cs`, WinForms): editor, Compile & Run, Check for updates.
+- VS Code extension (`vscode-extension/`): `.spp` highlighting, Compile & Run, Check for Updates.
+- Installer (`installer/install.ps1`): installs to `%LOCALAPPDATA%\SamPlusPlus`, PATH,
+  Desktop shortcut, VS Code extension.
