@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.5.3
+- Fix (important): stale incremental-cache chunks could make a fixed program
+  keep running old code (e.g. the prime test still printed both "not prime"
+  and "prime" after the 1.5.2 `end;` fix, because cached chunks from the old
+  compiler were reused). The chunk cache key now includes a hash of the
+  compiler file itself plus version, target (windows/linux) and `--checked`,
+  so any compiler change recompiles every chunk; stale `chunk_*.o` files are
+  pruned automatically. Deleting `.sampp-cache` once after updating is still
+  a good idea.
+- Fix: `sampp --update` and Seditor compare versions numerically
+  (1.5.10 > 1.5.3), not as strings
+- VS Code Compile & Run now uses `sampp --run` (temp exe, deleted) unless
+  `sampp.keepExe` is true; Seditor already ran from temp
+- Repo is now public: updates no longer need a GitHub token
+
 ## 1.5.2
 - Fix: `end;`/`exit;` did not exit on Windows (it emitted a Linux syscall);
   now calls a runtime exit on both targets. Prime test: input 4 prints only

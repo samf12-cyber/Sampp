@@ -169,14 +169,15 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 ## Windows, app, VS Code, update
 - Windows target: `python sampp.py program.spp -o program --target windows` makes `program.exe`
   (needs mingw gcc; installer bundles llvm-mingw and sets `SAMPP_CC`).
-- `sampp --version` and `sampp --update` (checks GitHub Releases of private repo
-  `samf12-cyber/Sampp`; needs `SAMPP_GITHUB_TOKEN`).
+- `sampp --version` (1.5.3) and `sampp --update` (checks GitHub Releases of
+  public repo `samf12-cyber/Sampp`; token optional). Version compare is
+  numeric/tuple-based, never string compare.
 - `end;`/`exit;` call runtime `exit_prog` (Linux syscall / Windows exit(0) with flush); never emit a raw syscall in codegen (Windows ignores it).
 - `sampp program.spp --run` compiles to temp, runs, deletes exe (no exe beside
   source); `--check` validates only, leaves no exe.
 - Seditor (`studio/Program.cs`, WinForms): editor, Compile & Run (temp exe,
   deleted after run), Check for updates.
-- VS Code extension (`vscode-extension/`): `.spp` highlighting (incl. end/exit/class/extends/interface/super/match/defer/foreach/loopwhile + all builtins), Compile & Run from temp (setting `sampp.keepExe`, default false), Check for Updates.
+- VS Code extension (`vscode-extension/`): `.spp` highlighting (incl. end/exit/class/extends/interface/super/match/defer/foreach/loopwhile + all builtins), Compile & Run via `sampp --run` (temp exe, deleted; setting `sampp.keepExe`, default false, keeps exe beside source), Check for Updates.
 - Installer (`installer/install.ps1`): installs to `%LOCALAPPDATA%\SamPlusPlus`, PATH,
   Desktop shortcut, VS Code extension.
 
@@ -240,8 +241,15 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 - Defined shifts: `shift_left(a,b<0 or >=64)` -> 0; `shift_right` saturates
   to 0 / -1. `lcm(0,0)` -> 0, `gcd` always non-negative,
   `vec_min/vec_max` of empty vec -> 0.
-- Chunk cache hash includes compiler VERSION, so compiler fixes invalidate
-  stale cached chunks. Regression: `hardening2.spp` (in test_all.sh).
+- Chunk cache key (v1.5.3): hash of the compiler file bytes + VERSION +
+  target (windows/linux) + `--checked` flag + chunk text + dependency hashes.
+  ANY compiler change (even same VERSION, e.g. a hotfix via --update)
+  recompiles all chunks; stale `chunk_*.o` are pruned. Root cause of the
+  1.5.2 prime bug report: cache key was only VERSION+checked+chunk, so chunks
+  compiled by the pre-fix compiler survived the fix and old code kept running
+  ("not prime" then "prime"). Regression: `hardening2.spp` (in test_all.sh);
+  manual check: prime input 4 -> only "not prime", input 5 -> "prime", and
+  touching sampp.py forces compiled [0,1,2] on the next run.
 
 ## Weakness fixes (v1.4)
 - Compile errors carry the source line: `Compile error: unknown variable zzz (line 3)`
