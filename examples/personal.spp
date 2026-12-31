@@ -1,0 +1,40 @@
+struct Player {
+    hp;
+    score;
+}
+let p = Player(100, 442);
+p.score += 258;
+print p.hp;
+print p.score;
+let m = map();
+m = map_set(m, "chess", 700);
+m = map_set(m, "physics", 20);
+print map_get(m, "chess");
+print map_has(m, "math");
+let a = [9, 3, 7, 1];
+a = sort(a);
+print get(a, 0);
+print get(a, 3);
+a = reverse(a);
+print get(a, 0);
+print gcd(48, 36);
+print is_prime(97);
+print min(5, 9) + max(5, 9);
+print upper("sam");
+print substr("SamPlusPlus", 3, 4);
+print to_int("42") + 8;
+print "score=" + to_str(700);
+let x = 7;
+print x > 5 ? "big" : "small";
+switch x {
+    case 1 { print "one"; }
+    case 7 { print "seven"; }
+    default { print "other"; }
+}
+let i = 0;
+do {
+    i++;
+} while i < 3;
+print i;
+input_str name;
+print "Hello " + name;
