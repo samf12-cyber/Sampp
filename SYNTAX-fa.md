@@ -291,3 +291,9 @@ print area(2);
 - نوع برگشتی با `-> str` و `-> float` مشخص می‌شود؛ بدون آن هم از روی `return` فهمیده می‌شود. پارامتر تایپ‌دار: `name: str`.
 - شماره خط خطا حالا دقیقاً خط همان دستور داخل بلوک چندخطی است.
 - پکیج‌منیجر: `sampp install hello_pkg` و `sampp list` و `sampp remove hello_pkg` و `sampp search`؛ بعد در برنامه: `import "pkg/hello_pkg.spp";`. رجیستری یک فایل ساده `registry.json` است و سرور مرکزی ندارد؛ تا وقتی ریپو خصوصی است با `--registry` فایل محلی بده یا مستقیم فایل `.spp` نصب کن.
+
+
+## اجرا بدون ساختن exe (نسخه ۱.۵.۲)
+- `sampp program.spp --run` کامپایل می‌کند، اجرا می‌کند و exe موقت را پاک می‌کند؛ کنار فایلت exe نمی‌سازد.
+- `sampp program.spp --check` فقط خطاها را چک می‌کند و exe نمی‌سازد.
+- در VS Code و Seditor هم Compile & Run از پوشه موقت اجرا می‌شود؛ در VS Code تنظیم `sampp.keepExe` را true کن اگر exe را کنار فایل می‌خواهی.

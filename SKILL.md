@@ -171,8 +171,12 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
   (needs mingw gcc; installer bundles llvm-mingw and sets `SAMPP_CC`).
 - `sampp --version` and `sampp --update` (checks GitHub Releases of private repo
   `samf12-cyber/Sampp`; needs `SAMPP_GITHUB_TOKEN`).
-- Seditor (`studio/Program.cs`, WinForms): editor, Compile & Run, Check for updates.
-- VS Code extension (`vscode-extension/`): `.spp` highlighting, Compile & Run, Check for Updates.
+- `end;`/`exit;` call runtime `exit_prog` (Linux syscall / Windows exit(0) with flush); never emit a raw syscall in codegen (Windows ignores it).
+- `sampp program.spp --run` compiles to temp, runs, deletes exe (no exe beside
+  source); `--check` validates only, leaves no exe.
+- Seditor (`studio/Program.cs`, WinForms): editor, Compile & Run (temp exe,
+  deleted after run), Check for updates.
+- VS Code extension (`vscode-extension/`): `.spp` highlighting (incl. end/exit/class/extends/interface/super/match/defer/foreach/loopwhile + all builtins), Compile & Run from temp (setting `sampp.keepExe`, default false), Check for Updates.
 - Installer (`installer/install.ps1`): installs to `%LOCALAPPDATA%\SamPlusPlus`, PATH,
   Desktop shortcut, VS Code extension.
 

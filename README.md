@@ -18,7 +18,13 @@ sampp hello.spp -o hello --target windows
 .\hello.exe
 sampp --version
 sampp --update
+sampp hello.spp --run    # compile to temp, run, delete exe (nothing beside source)
+sampp hello.spp --check  # validate only, no exe
 ```
+
+VS Code **Sam++: Compile & Run** and Seditor also run from a temp folder and
+delete the exe; set `sampp.keepExe` to `true` in VS Code settings to keep the
+`.exe` beside your `.spp` file.
 
 ## Update
 `sampp --update` or **Check for updates** in Seditor / VS Code.

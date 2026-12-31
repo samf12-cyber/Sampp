@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.2
+- Fix: `end;`/`exit;` did not exit on Windows (it emitted a Linux syscall);
+  now calls a runtime exit on both targets. Prime test: input 4 prints only
+  "not prime", input 5 prints "prime"
+- Fix: silenced `windows_runtime.c` empty-body compiler warning
+- `sampp program.spp --run`: compile to a temp folder, run, delete the exe
+  (no `.exe` beside your source); `--check`: validate only, no exe left
+- VS Code Compile & Run and Seditor now run from temp and delete the exe;
+  VS Code setting `sampp.keepExe` (default false) keeps it beside the source
+- VS Code highlighting: `end`/`exit`/`class`/`extends`/`implements`/
+  `interface`/`super`/`this`/`match`/`defer`/`foreach`/`loopwhile` and the
+  full builtin list are recognized
+
 ## 1.5.1
 - Editor renamed: Sam++ Studio is now **Seditor** (`Seditor.exe`), with a
   navy-on-white S++ icon; Setup and shortcuts use the new name/icon
