@@ -210,3 +210,22 @@ print mlp_xor(3000);
 - آمار: `vec_sum` و `vec_mean` و `vec_var` و `vec_std` و `vec_min` و `vec_max` و `dot` و `linspace`
 - دیتا: `csv_column` و `plot_ascii` و `svg_plot`
 - یادگیری ماشین: `linreg_fit` و `linreg_predict` و `kmeans` و `mlp_xor` (شبکه عصبی)
+
+## قابلیت‌های گرفته‌شده از زبان‌های دیگر (۱.۲)
+```
+let squares = [x * x for x in [1, 2, 3, 4, 5] if x % 2 == 1];
+print vec_sum(squares);
+let score = 700;
+print f"score={score}";
+defer print "cleanup done";
+match score {
+    case 700 { print "there"; }
+    default { print "road"; }
+}
+```
+- مجموعه و تابعی: `set_from` و `set_union` و `vec_map` و `vec_filter` و `vec_reduce` و `range_vec`
+- رشته و JSON: `str_replace` و `split_get` و `join_vec` و `map_to_json` و `regex_match`
+- آمار و ماتریس: `vec_median` و `correlation` و `mat_mul` و `mat_transpose`
+- ML بیشتر: `knn_predict` و `logistic_fit` و `accuracy` و `shuffle_vec`
+- خطای امن Rust: `try_div` و `is_ok` و `unwrap`؛ موازی Go: `parallel_sum` و `defer`
+- ماژول: `import "lib.spp";`
