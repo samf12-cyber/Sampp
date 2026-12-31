@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.4
+- Fix: `.spp` files now show the S++ file icon in Explorer. The installer
+  wrote `DefaultIcon` as a quoted path, which Explorer ignores; it now
+  writes an unquoted `%LOCALAPPDATA%\SamPlusPlus\spp-file.ico,0`, copies
+  the icon to the install root, uses ProgID `SamPlusPlus.Source`, adds
+  OpenWithProgids, removes the old ProgID, and notifies the shell
+  (SHChangeNotify + ie4uinit -show). Uninstall removes the association.
+  If the icon still looks stale, restart Explorer or sign out/in once.
+- Fix: Seditor/`sampp --update` update check uses a 15s timeout with one
+  retry and a correct message (repo is public; network/GitHub unreachable),
+  instead of a 100s timeout and a misleading private-repo message
+
 ## 1.5.3
 - Fix (important): stale incremental-cache chunks could make a fixed program
   keep running old code (e.g. the prime test still printed both "not prime"

@@ -3,7 +3,7 @@
 Sam's own programming language: a compiled language with direct x86-64 assembly backend,
 Blood-style incremental compilation, a dedicated Windows editor (**Seditor**) with an S++ icon and a VS Code extension.
 
-**Current version: 1.5.3**
+**Current version: 1.5.4**
 
 ## Install (Windows)
 Download **SamPlusPlus-Setup.exe** from the latest release and double-click it.

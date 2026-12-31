@@ -169,7 +169,7 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 ## Windows, app, VS Code, update
 - Windows target: `python sampp.py program.spp -o program --target windows` makes `program.exe`
   (needs mingw gcc; installer bundles llvm-mingw and sets `SAMPP_CC`).
-- `sampp --version` (1.5.3) and `sampp --update` (checks GitHub Releases of
+- `sampp --version` (1.5.4) and `sampp --update` (checks GitHub Releases of
   public repo `samf12-cyber/Sampp`; token optional). Version compare is
   numeric/tuple-based, never string compare.
 - `end;`/`exit;` call runtime `exit_prog` (Linux syscall / Windows exit(0) with flush); never emit a raw syscall in codegen (Windows ignores it).
@@ -311,3 +311,5 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 - Bug fix: f-string transform no longer eats strings ending in f
   (`print "woof";` was corrupted before v1.5).
 - Example: `oop.spp` (in test_all.sh, incl. exact-line and package tests).
+
+- v1.5.4: .spp Explorer icon fixed (unquoted DefaultIcon `spp-file.ico,0`, ProgID `SamPlusPlus.Source`, SHChangeNotify); Seditor/`--update` 15s timeout + retry, no private-repo message.

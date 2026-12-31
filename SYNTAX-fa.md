@@ -304,3 +304,5 @@ print area(2);
 - بعد از نصب نسخهٔ جدید، یک بار پوشهٔ `.sampp-cache` کنار برنامه‌ات و `program.exe` قدیمی روی دسکتاپ را پاک کن.
 - در VS Code دکمهٔ Compile & Run با `--run` اجرا می‌شود (exe موقت و پاک‌شونده)؛ فقط اگر تنظیم `sampp.keepExe` را true کنی exe کنار فایل می‌ماند. Seditor هم از پوشهٔ موقت اجرا می‌کند.
 - مخزن گیت‌هاب عمومی شد؛ آپدیت دیگر توکن نمی‌خواهد.
+
+- v1.5.4: .spp Explorer icon fixed (unquoted DefaultIcon, ProgID SamPlusPlus.Source, shell notify); update check 15s timeout + retry, public-repo message.
