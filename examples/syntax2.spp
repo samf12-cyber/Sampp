@@ -1,0 +1,7 @@
+# Python comprehension + f-string, compiled
+let a = [1, 2, 3, 4, 5];
+let squares = [x * x for x in a if x % 2 == 1];
+print vec_sum(squares);
+print len(squares);
+let score = 700;
+print f"score={score} road done";
