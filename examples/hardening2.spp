@@ -1,0 +1,12 @@
+# regression: morning hardening round (v1.3.1)
+print "http://example.com/a#b";
+let x = -9223372036854775807 - 1;
+print x / -1;
+print x % -1;
+print random(0);
+print pow_mod(2, 10, 0);
+sleep(-5);
+print 1.0 / 0.0;
+print sqrt(-1.0);
+const PI = 3;
+print PI;
