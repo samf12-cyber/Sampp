@@ -12,24 +12,32 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
-      - name: Build Sam++ Studio
+      - name: Decode icons (stored as base64 text in repo)
+        shell: pwsh
+        run: |
+          foreach ($f in 'icons/seditor.png','icons/seditor.ico','icons/spp-file.png','icons/spp-file.ico','vscode-extension/icons/icon.png','vscode-extension/icons/spp-file.png') {
+            [IO.File]::WriteAllBytes($f, [Convert]::FromBase64String((Get-Content "$f.b64" -Raw)))
+          }
+      - name: Build Seditor
         run: dotnet publish studio/SamPlusPlusStudio.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist
       - name: Build VS Code extension
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force vsix/extension/syntaxes | Out-Null
+          New-Item -ItemType Directory -Force vsix/extension/syntaxes, vsix/extension/icons | Out-Null
           Copy-Item vscode-extension/package.json, vscode-extension/extension.js, vscode-extension/language-configuration.json vsix/extension/
           Copy-Item vscode-extension/syntaxes/sampp.tmLanguage.json vsix/extension/syntaxes/
+          Copy-Item vscode-extension/icons/*.png vsix/extension/icons/
           Copy-Item "vscode-extension/[Content_Types].xml", vscode-extension/extension.vsixmanifest vsix/
           Compress-Archive vsix/* sampp-vscode.vsix -Force
       - name: Build installer payload
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force installer/setup/payload/examples, installer/setup/payload/std | Out-Null
+          New-Item -ItemType Directory -Force installer/setup/payload/examples, installer/setup/payload/std, installer/setup/payload/icons | Out-Null
           Copy-Item sampp.py, SKILL.md, SYNTAX-fa.md, README.md, LICENSE, CHANGELOG.md, registry.json installer/setup/payload/
           Copy-Item std/*.spp installer/setup/payload/std/
           Copy-Item examples/*.spp installer/setup/payload/examples/
-          Copy-Item dist/SamPlusPlusStudio.exe installer/setup/payload/
+          Copy-Item icons/*.png, icons/*.ico installer/setup/payload/icons/
+          Copy-Item dist/Seditor.exe installer/setup/payload/
           if (Test-Path sampp-vscode.vsix) { Copy-Item sampp-vscode.vsix installer/setup/payload/ }
           Compress-Archive installer/setup/payload/* installer/setup/payload.zip -Force
       - name: Build Setup installer
@@ -39,6 +47,8 @@ jobs:
         run: |
           Copy-Item sampp.py, SKILL.md, SYNTAX-fa.md, README.md, LICENSE, CHANGELOG.md, CONTRIBUTING.md, registry.json dist/
           Copy-Item std dist/std -Recurse
+          New-Item -ItemType Directory -Force dist/icons | Out-Null
+          Copy-Item icons/*.png, icons/*.ico dist/icons/
           if (Test-Path sampp-vscode.vsix) { Copy-Item sampp-vscode.vsix dist/ }
           Copy-Item examples/*.spp dist/
           Copy-Item setup-dist/SamPlusPlus-Setup.exe dist/
