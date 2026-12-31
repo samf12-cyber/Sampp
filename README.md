@@ -4,18 +4,12 @@ Sam's own programming language: a compiled language with direct x86-64 assembly 
 Blood-style incremental compilation, a dedicated Windows app (Sam++ Studio) and a VS Code extension.
 
 ## Install (Windows)
-Download the latest release zip, extract it, and run `install.ps1` in PowerShell:
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1
-```
-**Do not run `SamPlusPlusStudio.exe` directly from the extracted Downloads folder** —
-Python and the Windows toolchain are not in the zip; the installer downloads them.
-Run `install.ps1` first, then open Sam++ Studio from the Desktop shortcut.
-(Studio 1.4.1+ also finds an existing install in `%LOCALAPPDATA%\SamPlusPlus`
-or a system Python, and shows a friendly message instead of crashing.)
-
-It installs to `%LOCALAPPDATA%\SamPlusPlus`, adds the `sampp` command, creates a Desktop
-shortcut for Sam++ Studio, and installs the VS Code extension.
+Download **SamPlusPlus-Setup.exe** from the latest release and double-click it.
+No admin needed. It installs to `%LOCALAPPDATA%\SamPlusPlus`, downloads Python
+and the Windows toolchain, adds the `sampp` command to PATH, creates Desktop
+and Start Menu shortcuts for Sam++ Studio, installs the VS Code extension,
+and registers an uninstaller (Settings > Apps > Sam++).
+Silent install: `SamPlusPlus-Setup.exe /S`
 
 ## Use
 ```
