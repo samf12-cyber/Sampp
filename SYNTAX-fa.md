@@ -306,3 +306,9 @@ print area(2);
 - مخزن گیت‌هاب عمومی شد؛ آپدیت دیگر توکن نمی‌خواهد.
 
 - v1.5.4: .spp Explorer icon fixed (unquoted DefaultIcon, ProgID SamPlusPlus.Source, shell notify); update check 15s timeout + retry, public-repo message.
+
+## لامبدا و کلوزر (نسخه ۱.۶)
+- `let f = fn(x) { return x*x; };` و شکل کوتاه `let f = fn(x) => x*x;` و صدا زدن با `f(3)`.
+- کلوزر متغیرهای بیرونی را **با مقدار** می‌گیرد؛ تغییر بعدی متغیر بیرونی روی کلوزر اثر ندارد.
+- استفاده در `vec_map(v, f)` و `vec_filter(v, f)` و `vec_reduce(v, 0, fn(acc, x) => acc + x)`.
+- کدهای عددی قدیمی مثل `vec_map(v, 1)` هنوز کار می‌کنند ولی منسوخ‌اند؛ لامبدا بهتر است.

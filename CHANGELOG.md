@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.6.0
+- Lambdas & closures: `let f = fn(x) { return x*x; };` and arrow form
+  `let f = fn(x) => x*x;`; call with `f(3)`, immediate call
+  `(fn(x) => x*2)(21)`, nested lambdas, and returning a lambda from a
+  function all work
+- Closures capture outer variables **by value** at creation; changing the
+  outer variable afterwards does not affect the closure
+- `vec_map(v, f)`, `vec_filter(v, f)`, `vec_reduce(v, init, f)` and
+  `vec_reduce(v, f)` (init 0) accept a lambda (inline or stored in a variable)
+- Old numeric op codes (`vec_map(v, 1)`) still work but are deprecated;
+  prefer lambdas
+- New example `examples/lambda.spp`; Seditor, Setup and the VS Code
+  extension are version 1.6.0, and the VS Code grammar highlights `fn`
+  and the `=>` arrow
+
 ## 1.5.4
 - Fix: `.spp` files now show the S++ file icon in Explorer. The installer
   wrote `DefaultIcon` as a quoted path, which Explorer ignores; it now

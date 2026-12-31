@@ -169,7 +169,7 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 ## Windows, app, VS Code, update
 - Windows target: `python sampp.py program.spp -o program --target windows` makes `program.exe`
   (needs mingw gcc; installer bundles llvm-mingw and sets `SAMPP_CC`).
-- `sampp --version` (1.5.4) and `sampp --update` (checks GitHub Releases of
+- `sampp --version` (1.6.0) and `sampp --update` (checks GitHub Releases of
   public repo `samf12-cyber/Sampp`; token optional). Version compare is
   numeric/tuple-based, never string compare.
 - `end;`/`exit;` call runtime `exit_prog` (Linux syscall / Windows exit(0) with flush); never emit a raw syscall in codegen (Windows ignores it).
@@ -313,3 +313,10 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 - Example: `oop.spp` (in test_all.sh, incl. exact-line and package tests).
 
 - v1.5.4: .spp Explorer icon fixed (unquoted DefaultIcon `spp-file.ico,0`, ProgID `SamPlusPlus.Source`, SHChangeNotify); Seditor/`--update` 15s timeout + retry, no private-repo message.
+
+## Lambdas & closures (v1.6.0)
+- `let f = fn(x) { return x*x; };` and arrow `let f = fn(x) => x*x;`; call `f(3)`; immediate `(fn(x) => x*2)(21)`.
+- Closures capture outer variables **by value** at creation: later changes to the outer variable do not affect the closure. Nested lambdas and returning a lambda from a function work (`fn make_adder(n) { return fn(x) => x+n; }`).
+- Pass lambdas to `vec_map(v, f)`, `vec_filter(v, f)`, `vec_reduce(v, init, f)` or `vec_reduce(v, f)` (init 0). Inline `vec_map(v, fn(x) => x+1)` works.
+- Old numeric op codes (`vec_map(v, 1)`) still work but are **deprecated**; prefer lambdas.
+- Lambda parameters/returns are int by default; `fn(x) -> str => "hi"` / string-return inference supported. Captured values are int-typed.

@@ -3,7 +3,7 @@
 Sam's own programming language: a compiled language with direct x86-64 assembly backend,
 Blood-style incremental compilation, a dedicated Windows editor (**Seditor**) with an S++ icon and a VS Code extension.
 
-**Current version: 1.5.4**
+**Current version: 1.6.0**
 
 ## Install (Windows)
 Download **SamPlusPlus-Setup.exe** from the latest release and double-click it.
@@ -33,7 +33,7 @@ delete the exe; set `sampp.keepExe` to `true` in VS Code settings to keep the
 The repo is public, so updates work without a token (`SAMPP_GITHUB_TOKEN` is still honored if set).
 
 Standard library: `import "std/math.spp";` (also `std/data.spp`, `std/game.spp`).
-Classes with inheritance and interfaces, typed returns (`-> str` / `-> float`),
+Lambdas & closures (`let f = fn(x) => x*x;`, capture by value, `vec_map`/`vec_filter`/`vec_reduce` with a lambda; see `examples/lambda.spp`), classes with inheritance and interfaces, typed returns (`-> str` / `-> float`),
 typed vectors (`str_vec`/`float_vec`), `--checked` overflow mode, exact
 compile-error lines, data analysis + ML builtins, and a package manager:
 
