@@ -8,6 +8,12 @@ Download the latest release zip, extract it, and run `install.ps1` in PowerShell
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
+**Do not run `SamPlusPlusStudio.exe` directly from the extracted Downloads folder** —
+Python and the Windows toolchain are not in the zip; the installer downloads them.
+Run `install.ps1` first, then open Sam++ Studio from the Desktop shortcut.
+(Studio 1.4.1+ also finds an existing install in `%LOCALAPPDATA%\SamPlusPlus`
+or a system Python, and shows a friendly message instead of crashing.)
+
 It installs to `%LOCALAPPDATA%\SamPlusPlus`, adds the `sampp` command, creates a Desktop
 shortcut for Sam++ Studio, and installs the VS Code extension.
 

@@ -16,7 +16,7 @@ static class Program
 
 class MainForm : Form
 {
-    const string Version = "1.0.0";
+    const string Version = "1.4.1";
     const string Repo = "samf12-cyber/Sampp";
     readonly RichTextBox editor = new() { Dock = DockStyle.Fill, Font = new Font("Consolas", 12), BackColor = Color.FromArgb(18,18,24), ForeColor = Color.White, AcceptsTab = true };
     readonly TextBox output = new() { Dock = DockStyle.Bottom, Height = 180, Multiline = true, ReadOnly = true, Font = new Font("Consolas", 11), BackColor = Color.FromArgb(10,10,14), ForeColor = Color.LightGreen };
@@ -41,6 +41,42 @@ class MainForm : Form
     }
 
     string InstallDir => AppContext.BaseDirectory;
+    static string LocalInstallDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SamPlusPlus");
+
+    static string? FirstExisting(params string[] paths) => paths.FirstOrDefault(File.Exists);
+
+    static string? FindOnPath(params string[] names)
+    {
+        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
+        {
+            if (string.IsNullOrWhiteSpace(dir)) continue;
+            foreach (var name in names)
+            {
+                try { var c = Path.Combine(dir.Trim(), name); if (File.Exists(c)) return c; } catch { }
+            }
+        }
+        return null;
+    }
+
+    string? ResolvePython() => FirstExisting(
+            Path.Combine(InstallDir, "python", "python.exe"),
+            Path.Combine(LocalInstallDir, "python", "python.exe"))
+        ?? FindOnPath("python.exe", "py.exe", "python3.exe");
+
+    string? ResolveCompiler() => FirstExisting(
+        Path.Combine(InstallDir, "sampp.py"),
+        Path.Combine(LocalInstallDir, "sampp.py"));
+
+    string? ResolveToolchain() => FirstExisting(
+            Path.Combine(InstallDir, "toolchain", "bin", "x86_64-w64-mingw32-gcc.exe"),
+            Path.Combine(LocalInstallDir, "toolchain", "bin", "x86_64-w64-mingw32-gcc.exe"))
+        ?? FindOnPath("x86_64-w64-mingw32-gcc.exe", "gcc.exe");
+
+    void ShowFriendlyError(string fa, string en)
+    {
+        output.Text = fa + "\r\n" + en;
+        MessageBox.Show(fa + "\n\n" + en, "Sam++ Studio", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+    }
 
     async Task OpenFile()
     {
@@ -73,7 +109,17 @@ class MainForm : Form
             UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = workDir ?? InstallDir
         };
         if (env != null) foreach (var kv in env) psi.Environment[kv.Key] = kv.Value;
-        using var p = Process.Start(psi)!;
+        Process? proc;
+        try { proc = Process.Start(psi); }
+        catch (Exception ex)
+        {
+            ShowFriendlyError(
+                $"نمی‌تونم این برنامه رو اجرا کنم: {exe}\nدلیل: {ex.Message}\nاول install.ps1 رو اجرا کن تا Sam++ کامل نصب بشه.",
+                $"Could not start: {exe}\nReason: {ex.Message}\nRun install.ps1 first so Sam++ is fully installed.");
+            return "";
+        }
+        if (proc == null) { ShowFriendlyError($"اجرا نشد: {exe}", $"Could not start: {exe}"); return ""; }
+        using var p = proc;
         if (stdin != null) { await p.StandardInput.WriteLineAsync(stdin); }
         p.StandardInput.Close();
         var text = await p.StandardOutput.ReadToEndAsync() + await p.StandardError.ReadToEndAsync();
@@ -86,9 +132,20 @@ class MainForm : Form
         await SaveFile();
         if (filePath == null) return;
         output.Text = "Compiling...";
-        var python = Path.Combine(InstallDir, "python", "python.exe");
-        var compiler = Path.Combine(InstallDir, "sampp.py");
-        var cc = Path.Combine(InstallDir, "toolchain", "bin", "x86_64-w64-mingw32-gcc.exe");
+        var python = ResolvePython();
+        var compiler = ResolveCompiler();
+        var cc = ResolveToolchain();
+        if (python == null || compiler == null || cc == null)
+        {
+            var missing = string.Join(", ", new[] {
+                python == null ? "Python" : null,
+                compiler == null ? "sampp.py" : null,
+                cc == null ? "Windows toolchain (gcc)" : null }.Where(x => x != null));
+            ShowFriendlyError(
+                $"بعضی بخش‌ها پیدا نشدن: {missing}\nلطفاً اول install.ps1 رو اجرا کن (پاورشل: powershell -ExecutionPolicy Bypass -File .\\install.ps1) تا Python و تول‌چین نصب بشن، بعد Sam++ Studio رو از دسکتاپ باز کن.",
+                $"Missing: {missing}\nPlease run install.ps1 first (PowerShell: powershell -ExecutionPolicy Bypass -File .\\install.ps1) so Python and the toolchain get installed, then open Sam++ Studio from the Desktop.");
+            return;
+        }
         var exe = Path.ChangeExtension(filePath, ".exe");
         var env = new Dictionary<string,string> { ["SAMPP_CC"] = cc };
         var log = await RunProcess(python, $"\"{compiler}\" \"{filePath}\" -o \"{exe}\" --target windows", null, Path.GetDirectoryName(filePath), env);
@@ -125,7 +182,7 @@ class MainForm : Form
             if (Directory.Exists(dir)) Directory.Delete(dir, true);
             System.IO.Compression.ZipFile.ExtractToDirectory(zip, dir);
             var newCompiler = Directory.GetFiles(dir, "sampp.py", SearchOption.AllDirectories).FirstOrDefault();
-            if (newCompiler != null) File.Copy(newCompiler, Path.Combine(InstallDir, "sampp.py"), true);
+            if (newCompiler != null) File.Copy(newCompiler, ResolveCompiler() ?? Path.Combine(InstallDir, "sampp.py"), true);
             output.Text = $"Updated Sam++ to {tag}. Restart Sam++ Studio to use it.";
         }
         catch (Exception ex)

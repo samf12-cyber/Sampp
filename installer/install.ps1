@@ -3,11 +3,12 @@ $ErrorActionPreference = 'Stop'
 $dest = Join-Path $env:LOCALAPPDATA 'SamPlusPlus'
 New-Item -ItemType Directory -Force $dest | Out-Null
 Write-Host "Installing Sam++ to $dest"
+Write-Host 'IMPORTANT: run this installer first; do not run SamPlusPlusStudio.exe directly from Downloads.'
 
 Copy-Item "$PSScriptRoot\sampp.py" $dest -Force
 Copy-Item "$PSScriptRoot\SamPlusPlusStudio.exe" $dest -Force
-Copy-Item "$PSScriptRoot\sampp-vscode.vsix" $dest -Force
-foreach ($f in 'hello.spp','features.spp','medium.spp','personal.spp','prime.spp','SKILL.md','SYNTAX-fa.md') {
+if (Test-Path "$PSScriptRoot\sampp-vscode.vsix") { Copy-Item "$PSScriptRoot\sampp-vscode.vsix" $dest -Force }
+foreach ($f in (Get-ChildItem "$PSScriptRoot\*.spp" -ErrorAction SilentlyContinue | ForEach-Object Name) + @('SKILL.md','SYNTAX-fa.md','README.md')) {
   if (Test-Path "$PSScriptRoot\$f") { Copy-Item "$PSScriptRoot\$f" $dest -Force }
 }
 
@@ -47,7 +48,7 @@ $link.Save()
 
 # VS Code extension
 $code = Get-Command code -ErrorAction SilentlyContinue
-if ($code) {
+if ($code -and (Test-Path "$dest\sampp-vscode.vsix")) {
   Write-Host 'Installing VS Code extension...'
   & code --install-extension "$dest\sampp-vscode.vsix" --force
 } else {
