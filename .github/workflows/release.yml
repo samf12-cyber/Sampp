@@ -14,6 +14,18 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Build Sam++ Studio
         run: dotnet publish studio/SamPlusPlusStudio.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist
+      - name: Build installer payload
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force installer/setup/payload/examples, installer/setup/payload/std | Out-Null
+          Copy-Item sampp.py, SKILL.md, SYNTAX-fa.md, README.md installer/setup/payload/
+          Copy-Item std/*.spp installer/setup/payload/std/
+          Copy-Item examples/*.spp installer/setup/payload/examples/
+          Copy-Item dist/SamPlusPlusStudio.exe installer/setup/payload/
+          if (Test-Path sampp-vscode.vsix) { Copy-Item sampp-vscode.vsix installer/setup/payload/ }
+          Compress-Archive installer/setup/payload/* installer/setup/payload.zip -Force
+      - name: Build Setup installer
+        run: dotnet publish installer/setup/SamPlusPlusSetup.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o setup-dist
       - name: Package
         shell: pwsh
         run: |
@@ -21,8 +33,10 @@ jobs:
           Copy-Item std dist/std -Recurse
           if (Test-Path sampp-vscode.vsix) { Copy-Item sampp-vscode.vsix dist/ }
           Copy-Item examples/*.spp dist/
-          Copy-Item installer/install.ps1 dist/
+          Copy-Item setup-dist/SamPlusPlus-Setup.exe dist/
           Compress-Archive dist/* "SamPlusPlus-$env:GITHUB_REF_NAME.zip"
       - uses: softprops/action-gh-release@v2
         with:
-          files: SamPlusPlus-*.zip
+          files: |
+            SamPlusPlus-*.zip
+            setup-dist/SamPlusPlus-Setup.exe
