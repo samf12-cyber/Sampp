@@ -1,0 +1,29 @@
+fn fib(n) {
+    if n < 2 {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+print fib(20);
+let v = vec();
+loopwhile i = 0; i < 5; i = i + 1 {
+    v = push(v, i * i);
+}
+print len(v);
+print get(v, 3);
+set(v, 3, 99);
+print get(v, 3);
+print pop(v);
+print len(v);
+let x = 0;
+while x < 3 {
+    x = x + 1;
+}
+print x;
+if x == 3 {
+    print "three";
+} else {
+    print "other";
+}
+input y;
+print y * 2;

@@ -1,0 +1,12 @@
+# Sam++ demo
+let name = "Sam";
+let score = 442;
+print "Hello " + name;
+print score + 258;
+if score < 700 {
+    print "road to 700";
+}
+loopwhile i = 0; i < 3; i = i + 1 {
+    score = score + 10;
+    print score;
+}

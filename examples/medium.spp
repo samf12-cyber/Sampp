@@ -1,0 +1,32 @@
+const PI = 3.14;
+let r = 2.0;
+print PI * r * r;
+print 10.0 / 4;
+print sqrt(16.0);
+let a = [5, 3, 8, 1];
+let total = 0;
+foreach x in a {
+    total += x;
+}
+print total;
+print len(a);
+let i = 0;
+while true {
+    i++;
+    if i == 3 {
+        continue;
+    }
+    if i > 5 {
+        break;
+    }
+    print i;
+}
+if total > 10 && len(a) == 4 || false {
+    print "logic ok";
+}
+print pow(2, 10);
+print abs(0 - 42);
+print slen("Sam++");
+write_file("out.txt", "hello file");
+print read_file("out.txt");
+print random(100) < 100;
