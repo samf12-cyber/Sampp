@@ -8,12 +8,13 @@ using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Microsoft.Win32;
+using System.Runtime.InteropServices;
 
 namespace SamPlusPlusSetup;
 
 static class Program
 {
-    public const string Version = "1.5.3";
+    public const string Version = "1.5.4";
     public static string Dest => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SamPlusPlus");
 
@@ -134,21 +135,37 @@ static class Program
             key.SetValue("NoRepair", 1);
         }
 
-        // 6b) .spp file association (HKCU, no admin): S++ icon + open with Seditor
+        // 6b) .spp file association (HKCU, no admin): S++ icon + open with Seditor.
+        // DefaultIcon must be an UNQUOTED "path,0" value; a quoted path makes
+        // Explorer silently fall back to a blank/default icon (the 1.5.3 bug:
+        // Seditor icon showed, .spp files did not).
         try
         {
-            string fileIcon = Path.Combine(Dest, "icons", "spp-file.ico");
+            string payloadIcon = Path.Combine(Dest, "icons", "spp-file.ico");
+            string fileIcon = Path.Combine(Dest, "spp-file.ico");
+            if (File.Exists(payloadIcon)) File.Copy(payloadIcon, fileIcon, true);
             using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Classes\.spp"))
-                k.SetValue("", "SamPlusPlus.SourceFile");
-            using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Classes\SamPlusPlus.SourceFile"))
+            {
+                k.SetValue("", "SamPlusPlus.Source");
+                using var ow = k.CreateSubKey("OpenWithProgids");
+                ow.SetValue("SamPlusPlus.Source", "");
+            }
+            using (var k = Registry.CurrentUser.CreateSubKey(@"Software\Classes\SamPlusPlus.Source"))
             {
                 k.SetValue("", "Sam++ Source File (S++)");
+                k.SetValue("FriendlyTypeName", "Sam++ Source File (S++)");
                 using var iconKey = k.CreateSubKey("DefaultIcon");
-                iconKey.SetValue("", $"\"{fileIcon}\",0");
+                iconKey.SetValue("", fileIcon + ",0");
+                using var shellKey = k.CreateSubKey(@"shell\open");
+                shellKey.SetValue("", "Open with Seditor");
                 using var cmdKey = k.CreateSubKey(@"shell\open\command");
                 cmdKey.SetValue("", $"\"{studio}\" \"%1\"");
             }
-            Log("Registered .spp files to open in Seditor.");
+            // Drop the old 1.5.3 ProgID so Explorer cannot keep its stale icon.
+            try { Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\SamPlusPlus.Source", false);
+            Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\SamPlusPlus.SourceFile", false); } catch { }
+            NotifyShellAssocChanged();
+            Log("Registered .spp files with the S++ icon to open in Seditor.");
         }
         catch { Log("Could not register .spp file association."); }
 
@@ -169,6 +186,22 @@ static class Program
         }
         Prog(100);
         Log("Sam++ installed. Open Seditor from the Desktop, or run: sampp --version");
+    }
+
+    [DllImport("shell32.dll")]
+    static extern void SHChangeNotify(int wEventId, uint uFlags, IntPtr dwItem1, IntPtr dwItem2);
+
+    static void NotifyShellAssocChanged()
+    {
+        try { SHChangeNotify(0x08000000 /*SHCNE_ASSOCCHANGED*/, 0x1000 /*SHCNF_IDLIST*/, IntPtr.Zero, IntPtr.Zero); }
+        catch { }
+        try
+        {
+            var psi = new ProcessStartInfo("ie4uinit.exe", "-show")
+            { UseShellExecute = false, CreateNoWindow = true };
+            Process.Start(psi)?.WaitForExit(5000);
+        }
+        catch { }
     }
 
     static async Task DownloadAsync(string url, string path, Action<int> prog, int from, int to)
@@ -235,12 +268,14 @@ static class Program
         {
             Registry.CurrentUser.DeleteSubKeyTree(
                 @"Software\Microsoft\Windows\CurrentVersion\Uninstall\SamPlusPlus", false);
+            Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\SamPlusPlus.Source", false);
             Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\SamPlusPlus.SourceFile", false);
             using var ext = Registry.CurrentUser.OpenSubKey(@"Software\Classes\.spp", true);
-            if (ext?.GetValue("") as string == "SamPlusPlus.SourceFile")
+            if (ext?.GetValue("") as string is "SamPlusPlus.Source" or "SamPlusPlus.SourceFile")
                 Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\.spp", false);
         }
         catch { }
+        NotifyShellAssocChanged();
         // Delete install dir last (uninstaller lives inside it: schedule via cmd)
         try
         {

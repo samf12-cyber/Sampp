@@ -16,7 +16,7 @@ static class Program
 
 class MainForm : Form
 {
-    const string Version = "1.5.3";
+    const string Version = "1.5.4";
     const string Repo = "samf12-cyber/Sampp";
     readonly RichTextBox editor = new() { Dock = DockStyle.Fill, Font = new Font("Consolas", 12), BackColor = Color.FromArgb(18,18,24), ForeColor = Color.White, AcceptsTab = true };
     readonly TextBox output = new() { Dock = DockStyle.Bottom, Height = 180, Multiline = true, ReadOnly = true, Font = new Font("Consolas", 11), BackColor = Color.FromArgb(10,10,14), ForeColor = Color.LightGreen };
@@ -168,13 +168,18 @@ class MainForm : Form
         output.Text = "Checking for updates...";
         try
         {
-            using var http = new HttpClient();
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
             http.DefaultRequestHeaders.UserAgent.ParseAdd("Seditor");
             var token = Environment.GetEnvironmentVariable("SAMPP_GITHUB_TOKEN");
             if (!string.IsNullOrEmpty(token))
                 http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-            var json = await http.GetStringAsync($"https://api.github.com/repos/{Repo}/releases/latest");
-            using var doc = JsonDocument.Parse(json);
+            string? json = null;
+            for (int attempt = 0; attempt < 2 && json == null; attempt++)
+            {
+                try { json = await http.GetStringAsync($"https://api.github.com/repos/{Repo}/releases/latest"); }
+                catch when (attempt == 0) { await Task.Delay(1000); }
+            }
+            using var doc = JsonDocument.Parse(json!);
             var tag = doc.RootElement.GetProperty("tag_name").GetString()?.TrimStart('v') ?? "";
             static int[] V(string s) => s.Split('.').Select(x => int.TryParse(x, out var n) ? n : 0).ToArray();
             var tv = V(tag); var cv = V(Version);
@@ -201,7 +206,7 @@ class MainForm : Form
         }
         catch (Exception ex)
         {
-            output.Text = $"Update check failed: {ex.Message}\r\nCheck your internet connection and try again.";
+            output.Text = $"Update check failed: {ex.Message}\r\nNetwork problem or GitHub is unreachable (the repo is public, no token needed). Check your internet and try again, or download SamPlusPlus-Setup.exe from the GitHub release.";
         }
     }
 }
