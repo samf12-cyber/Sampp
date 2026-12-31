@@ -183,3 +183,24 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
   `kmeans(v, k)` -> labels vec; `mlp_xor(epochs)` trains a 2-8-1 neural net, returns accuracy %.
 - String escapes `\n` and `\t` work in string literals.
 - Example: `data_ai.spp`. All native compiled code, no interpreter overhead.
+
+## Language strengths borrowed (v1.2)
+- Python/Haskell/C#: `set_from/set_union/set_intersect/set_diff`, `vec_map(v,op)`
+  (1 square 2 double 3 neg 4 inc 5 abs 6 cube), `vec_filter(v,op,x)`
+  (1 >x 2 <x 3 even 4 odd 5 !=x 6 ==x), `vec_reduce(v,op)` (1 sum 2 product),
+  `vec_slice/concat/contains/index/count`, `range_vec(a,b)`.
+- Comprehension: `let s = [x * x for x in a if x % 2 == 1];`
+- f-string: `print f"score={score}";` (int vars via to_str).
+- Strings/JS: `str_contains/starts_with/ends_with/str_replace/str_trim/str_repeat`,
+  `split_count/split_get/join_vec`, `map_to_json(m)`, `json_get_int(json,key)`,
+  `regex_match(s,pat)` (`.` and `*`), `date_now()`, `env_get(name)`,
+  `http_get(url)` (curl), `base64_encode`, `url_encode`.
+- R/Julia stats+matrix: `vec_median/mode/percentile`, `correlation`, `vec_normalize`
+  (0..1000), `mat_mul(a,b,n)`, `mat_transpose(a,n)`, `mat_vec_mul(a,x,n)` (flat row-major).
+- More ML: `knn_predict(xs,ys,x,k)`, `stump_fit/predict`, `accuracy(pred,actual)`,
+  `grad_descent(epochs)`, `logistic_fit/predict`, `shuffle_vec(v,seed)`.
+- Rust Result: `ok_val/err_val/is_ok/unwrap/try_div` (encoded int), `assert_eq(a,b)`.
+- Go: `defer stmt;` runs at program end LIFO; `parallel_sum(v,threads)` real threads.
+- `match x { case 1 { } default { } }` alias of switch. `import "lib.spp";` inlines a module.
+- Helpers: `clamp/sign/factorial/fib_fast/sieve_count/binary_search/hash_str/rand_range/group_count`.
+- Examples: `collections.spp`, `ml2.spp`, `systems.spp`, `syntax2.spp`, `syntax3.spp` (+`lib.spp`).
