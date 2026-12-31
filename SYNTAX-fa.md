@@ -229,3 +229,11 @@ match score {
 - ML بیشتر: `knn_predict` و `logistic_fit` و `accuracy` و `shuffle_vec`
 - خطای امن Rust: `try_div` و `is_ok` و `unwrap`؛ موازی Go: `parallel_sum` و `defer`
 - ماژول: `import "lib.spp";`
+- ریاضی بازی و المپیاد: `math_sin` و `lerp` و `dist` و `circle_hit` و `noise1d` و `pow_mod` و `chess_knight_moves`
+- ایندکس: `x[1]` مثل `get(x, 1)` کار می‌کند. بازگشت عمیق‌تر از ۱۰۰۰۰ با پیام panic متوقف می‌شود، کرش نمی‌کند.
+
+## سخت‌گیری نسخه ۱.۳.۱
+- داخل رشته، `//` و `#` کامنت حساب نمی‌شوند: `print "http://example.com/a#b";` درست کار می‌کند.
+- تقسیم و باقیمانده بر ‎-۱‎ دیگر کرش نمی‌کند؛ `random(0)` و `pow_mod(2, 10, 0)` صفر می‌دهند و `sleep` منفی فوری برمی‌گردد.
+- چاپ اعشاری خاص: `inf` و `-inf` و `nan` با همین اسم چاپ می‌شوند.
+- `const` واقعی شد: تغییر دادن مقدار ثابت خطای کامپایل می‌دهد.

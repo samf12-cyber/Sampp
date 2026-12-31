@@ -204,3 +204,36 @@ All four must pass. Then update this file and `SYNTAX-fa.md`.
 - `match x { case 1 { } default { } }` alias of switch. `import "lib.spp";` inlines a module.
 - Helpers: `clamp/sign/factorial/fib_fast/sieve_count/binary_search/hash_str/rand_range/group_count`.
 - Examples: `collections.spp`, `ml2.spp`, `systems.spp`, `syntax2.spp`, `syntax3.spp` (+`lib.spp`).
+- Game/olympiad math: `math_sin/cos/tan(deg)`, `math_log/exp`, `lerp(a,b,t1000)`,
+  `dist/circle_hit/rect_hit/noise1d`, bits `bit_and/or/xor/not/shift_left/shift_right`,
+  `lcm`, `pow_mod`, `chess_knight_moves(x,y)`. Example `game_math.spp`.
+
+## Hardening (v1.3, brutal testing)
+- Fixed: float literal in comparisons, `sqrt(int)`, split with empty separator
+  (infinite loop), `char_at`/`substr` out of bounds, `kmeans k<=0`, `vec_mode([])`,
+  matrix size larger than data, percentile outside 0..100, `http_get` command
+  injection (only http/https, no shell metacharacters), unknown function now a
+  compile error, import cycles detected.
+- Recursion depth limit 10000 -> `Sam++ panic: stack overflow (recursion too deep)`.
+- Index syntax: `x[1]` works like `get(x, 1)`.
+- Fuzz: 60 random arithmetic expressions matched Python exactly.
+- Regression example: `hardening.spp` (in test_all.sh).
+- Known limits: int64 overflow wraps (like C), factorial(100) overflows,
+  string buffers cap at ~8KB (truncated, never overflow), file paths are the
+  program's own responsibility (native program, like C/Python).
+
+## Hardening round 2 (v1.3.1, morning brutal tests)
+- Comment stripping is string-aware: `print "http://x/#y";` works
+  (before, `//`/`#` inside any string broke compilation, incl. http_get URLs).
+- `INT_MIN / -1` and `INT_MIN % -1` no longer SIGFPE: division by -1
+  negates (wraps for INT_MIN, documented), modulo by -1 is 0.
+- `random(n<=0)` -> 0, `pow_mod(a,e,m<=0)` and negative exponent -> 0,
+  `sleep(ms<=0)` returns immediately (before: crash / hang).
+- Float printing: `inf`, `-inf`, `nan` print as words, not garbage digits.
+- `const` is enforced: assigning/`++`/`input`/`foreach`/`loopwhile` over a
+  const name is a compile error.
+- Defined shifts: `shift_left(a,b<0 or >=64)` -> 0; `shift_right` saturates
+  to 0 / -1. `lcm(0,0)` -> 0, `gcd` always non-negative,
+  `vec_min/vec_max` of empty vec -> 0.
+- Chunk cache hash includes compiler VERSION, so compiler fixes invalidate
+  stale cached chunks. Regression: `hardening2.spp` (in test_all.sh).
